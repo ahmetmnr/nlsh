@@ -1,0 +1,36 @@
+CPU-only cost of action selection when the prompt cache misses (2026-11-27)
+==========================================================================
+Host: Intel Core Ultra 9 285HX, Windows 11, Ollama 0.40.18 (no config change). From WSL via the
+temporary relay, Ollama native /api/chat with per-request options {"num_gpu": 0, "num_thread": 4,
+"num_ctx": 4096, "temperature": 0} and the action JSON schema in "format". The prompt is nlsh's
+exact action prompt (tests/fixture_desktop.py desktop, 18 apps). "cold prefix" = a unique first
+line in the system prompt so nothing can be reused; the model was already loaded.
+The same run re-measured level 1 under the same conditions with the earlier spot-check script.
+This is NOT the 8 GB target laptop; 4 threads of this CPU are probably faster.
+
+##### cold prefix probe
+qwen3:4b-instruct-2507-q4_K_M load+warm 1.9s
+cold prefix: wall 28.6s prompt 1584 tok in 29.4s (54 tok/s) gen 16 tok in 1.6s load 0.0s -> {"action": "wifi_set", "params": {"on": false}}
+cold prefix: wall 26.5s prompt 1581 tok in 26.6s (60 tok/s) gen 16 tok in 1.7s load 0.0s -> {"action": "wifi_set", "params": {"on": false}}
+warm (same prefix): wall 2.0s prompt-eval 0.11s gen 16 tok 1.6s -> {"action": "wifi_set", "params": {"on": false}}
+gemma3:4b load+warm 1.8s
+cold prefix: wall 20.5s prompt 1544 tok in 20.8s (74 tok/s) gen 17 tok in 1.4s load 0.0s -> {"action": "wifi_set", "params": {"on": false}}
+cold prefix: wall 22.1s prompt 1541 tok in 22.4s (69 tok/s) gen 17 tok in 1.6s load 0.0s -> {"action": "wifi_set", "params": {"on": false}}
+warm (same prefix): wall 1.9s prompt-eval 0.31s gen 17 tok 1.6s -> {"action": "wifi_set", "params": {"on": false}}
+##### level-1 baseline, same conditions (previous agent's cpu_probe.py)
+model=qwen3:4b-instruct-2507-q4_K_M threads=4 (num_gpu=0)
+load 0.5s
+two-call   24.8s  plan[222p 3.3s/29g 2.4s] gen[1317p 16.8s/42g 4.3s] -> du -h --max-depth=1 | sort -hr | head -5
+single      4.1s  gen[400p 0.4s/46g 4.0s] -> find . -type f -exec du -ch {} \; | sort -hr | head -5
+two-call   13.9s  plan[226p 0.3s/27g 2.2s] gen[968p 9.6s/31g 2.8s] -> find . -mtime -7
+single      3.2s  gen[404p 0.4s/34g 2.9s] -> find . -type f -mtime -7
+two-call   13.8s  plan[222p 0.3s/21g 1.7s] gen[1022p 10.3s/25g 2.4s] -> ss -t -a
+single      2.7s  gen[400p 0.3s/28g 2.4s] -> sudo ss -tuln
+two-call   15.4s  plan[228p 0.4s/19g 1.5s] gen[1013p 11.0s/37g 3.6s] -> tar -czf proje.tar.gz proje/
+single      3.4s  gen[406p 0.5s/36g 3.1s] -> tar -czf proje.tar.gz proje/
+two-call   13.9s  plan[220p 0.3s/23g 1.8s] gen[937p 10.4s/26g 2.4s] -> sudo apt install htop
+single      2.8s  gen[398p 0.3s/30g 2.6s] -> sudo apt update && sudo apt install htop
+two-call   12.5s  plan[223p 0.4s/24g 2.0s] gen[876p 7.9s/31g 2.9s] -> grep -c 'error' access.log
+single      2.9s  gen[401p 0.4s/31g 2.7s] -> grep 'error' access.log | wc -l
+MEDIAN two-call: 13.9s (min 12.5, max 24.8)
+MEDIAN single: 3.0s (min 2.7, max 4.1)

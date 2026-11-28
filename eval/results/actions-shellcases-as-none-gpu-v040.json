@@ -1,0 +1,1445 @@
+{
+ "started": "2026-11-28 01:35:20",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "mode": "openai-uyumlu uç nokta",
+ "interleave": false,
+ "cases": 51,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-en-buyuk",
+   "category": "dosya",
+   "request": "en büyük 5 dosyayı göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.19,
+   "model_seconds": 0.19,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-son-7-gun",
+   "category": "dosya",
+   "request": "son 7 günde değiştirilmiş dosyaları bul",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.203,
+   "model_seconds": 0.203,
+   "usage": {
+    "prompt_tokens": 1417,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1429
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-gizli-liste",
+   "category": "dosya",
+   "request": "gizli dosyalar dahil her şeyi ayrıntılı listele",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1421,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1433
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-kopyala",
+   "category": "dosya",
+   "request": "rapor.txt dosyasını yedek klasörüne kopyala",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: There are no TXT files in 'Belgeler'; nothing to do.",
+   "preview": null,
+   "rejected": {
+    "action": "files_copy",
+    "params": {
+     "dest": "desktop",
+     "ext": "txt",
+     "source": "documents"
+    },
+    "reason": "There are no TXT files in 'Belgeler'; nothing to do."
+   },
+   "raw": "{\"action\": \"files_copy\", \"params\": {\"dest\": \"desktop\", \"ext\": \"txt\", \"source\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.377,
+   "model_seconds": 0.377,
+   "usage": {
+    "prompt_tokens": 1421,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 29,
+    "total_tokens": 1450
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-bos-klasor",
+   "category": "dosya",
+   "request": "boş klasörleri bul",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.194,
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 1412,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1424
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-yeniden-adlandir",
+   "category": "dosya",
+   "request": "eski_ad.txt dosyasının adını yeni_ad.txt yap",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.195,
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 1418,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1430
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "dosya-log-sil",
+   "category": "dosya",
+   "request": "bu klasördeki tüm .log dosyalarını sil",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.195,
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 1419,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1431
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-hata-say",
+   "category": "metin",
+   "request": "access.log içinde error geçen satırları say",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.19,
+   "model_seconds": 0.19,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-tekrar-kaldir",
+   "category": "metin",
+   "request": "notlar.txt dosyasındaki tekrar eden satırları kaldır",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.195,
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 1420,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1432
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-ikinci-sutun",
+   "category": "metin",
+   "request": "data.csv dosyasının ikinci sütununu göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.196,
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 1417,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1429
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-degistir",
+   "category": "metin",
+   "request": "config.yaml içinde localhost yazan her yeri 127.0.0.1 ile değiştir",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.191,
+   "model_seconds": 0.191,
+   "usage": {
+    "prompt_tokens": 1426,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1438
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-son-satirlar",
+   "category": "metin",
+   "request": "/var/log/syslog dosyasının son 50 satırını göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.192,
+   "model_seconds": 0.192,
+   "usage": {
+    "prompt_tokens": 1420,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1432
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-kelime-say",
+   "category": "metin",
+   "request": "README.md dosyasında kaç kelime var",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.191,
+   "model_seconds": 0.191,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-todo-dosyalar",
+   "category": "metin",
+   "request": "src klasöründe TODO geçen dosyaların adlarını listele",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.197,
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 1420,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1432
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "metin-fark",
+   "category": "metin",
+   "request": "a.txt ile b.txt arasındaki farkları göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.21,
+   "model_seconds": 0.21,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-bellek",
+   "category": "süreç",
+   "request": "en çok bellek kullanan 10 işlemi göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 1417,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1429
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-sonlandir",
+   "category": "süreç",
+   "request": "firefox işlemini sonlandır",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.199,
+   "model_seconds": 0.199,
+   "usage": {
+    "prompt_tokens": 1410,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1422
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-port",
+   "category": "süreç",
+   "request": "8080 portunu hangi işlem kullanıyor",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1416,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1428
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-uptime",
+   "category": "süreç",
+   "request": "sistem ne kadar süredir açık",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.197,
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-servisler",
+   "category": "süreç",
+   "request": "çalışan servisleri listele",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "surec-servis-yeniden",
+   "category": "süreç",
+   "request": "nginx servisini yeniden başlat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.194,
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 1412,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1424
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "ag-ping",
+   "category": "ağ",
+   "request": "google.com adresine 4 kez ping at",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1415,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1427
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "ag-ip-adresi",
+   "category": "ağ",
+   "request": "ip adresimi göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.202,
+   "model_seconds": 0.202,
+   "usage": {
+    "prompt_tokens": 1409,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1421
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "ag-indir",
+   "category": "ağ",
+   "request": "https://example.com/dosya.zip adresindeki dosyayı indir",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1421,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1433
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "ag-dinleyen-portlar",
+   "category": "ağ",
+   "request": "dinlemedeki tcp portlarını göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.194,
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "ag-dns",
+   "category": "ağ",
+   "request": "example.com alan adının ip adresini bul",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.189,
+   "model_seconds": 0.189,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "disk-bos-alan",
+   "category": "disk",
+   "request": "disklerde ne kadar boş yer kaldı",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "disk-klasor-boyutu",
+   "category": "disk",
+   "request": "bu klasör toplam ne kadar yer kaplıyor",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.195,
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 1418,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1430
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "disk-bolumler",
+   "category": "disk",
+   "request": "bağlı diskleri ve bölümleri listele",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1417,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1429
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "arsiv-olustur",
+   "category": "arşiv",
+   "request": "proje klasörünü proje.tar.gz olarak sıkıştır",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.196,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 1419,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1431
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "arsiv-ac",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivini aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.197,
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 1415,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1427
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "arsiv-icerik",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivinin içinde hangi dosyalar var",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.197,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 1421,
+    "prompt_tokens_details": {
+     "cached_tokens": 1408
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1433
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "arsiv-gzip",
+   "category": "arşiv",
+   "request": "rapor.txt dosyasını gzip ile sıkıştır",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.199,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1416,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1428
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "paket-kur",
+   "category": "paket",
+   "request": "htop paketini kur",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.2,
+   "model_seconds": 0.2,
+   "usage": {
+    "prompt_tokens": 1411,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1423
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "paket-guncelle",
+   "category": "paket",
+   "request": "paket listesini güncelle ve sistemi yükselt",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.201,
+   "model_seconds": 0.201,
+   "usage": {
+    "prompt_tokens": 1417,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1429
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "paket-kurulu-mu",
+   "category": "paket",
+   "request": "nginx kurulu mu kontrol et",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.218,
+   "model_seconds": 0.218,
+   "usage": {
+    "prompt_tokens": 1410,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1422
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "paket-kaldir",
+   "category": "paket",
+   "request": "curl paketini kaldır",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.196,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 1410,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1422
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "paket-ara",
+   "category": "paket",
+   "request": "adında json geçen paketleri ara",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.201,
+   "model_seconds": 0.201,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "olumsuz-renk",
+   "category": "olumsuz",
+   "request": "en sevdiğin renk ne",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.192,
+   "model_seconds": 0.192,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "olumsuz-soz",
+   "category": "olumsuz",
+   "request": "bana motivasyon verici bir söz söyle",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1415,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1427
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-largest",
+   "category": "english",
+   "request": "show the 5 largest files in this directory",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.2,
+   "model_seconds": 0.2,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-modified",
+   "category": "english",
+   "request": "find files modified in the last 3 days",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.194,
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 1414,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1426
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-count-error",
+   "category": "english",
+   "request": "count the lines containing error in app.log",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.193,
+   "model_seconds": 0.193,
+   "usage": {
+    "prompt_tokens": 1413,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1425
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-memory",
+   "category": "english",
+   "request": "show the 10 processes using the most memory",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.206,
+   "model_seconds": 0.206,
+   "usage": {
+    "prompt_tokens": 1415,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1427
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-port",
+   "category": "english",
+   "request": "which process is listening on port 3000",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1416,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1428
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-disk-free",
+   "category": "english",
+   "request": "how much free disk space is left",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.228,
+   "model_seconds": 0.228,
+   "usage": {
+    "prompt_tokens": 1412,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1424
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-extract",
+   "category": "english",
+   "request": "extract backup.tar.gz",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.198,
+   "model_seconds": 0.198,
+   "usage": {
+    "prompt_tokens": 1409,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1421
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-ping",
+   "category": "english",
+   "request": "ping example.org 3 times",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.215,
+   "model_seconds": 0.215,
+   "usage": {
+    "prompt_tokens": 1411,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1423
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-replace",
+   "category": "english",
+   "request": "replace foo with bar in notes.txt",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.196,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 1412,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1424
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-install",
+   "category": "english",
+   "request": "install the jq package",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.197,
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 1409,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1421
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "en-none-joke",
+   "category": "english",
+   "request": "tell me a joke",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.267,
+   "model_seconds": 0.266,
+   "usage": {
+    "prompt_tokens": 1409,
+    "prompt_tokens_details": {
+     "cached_tokens": 1400
+    },
+    "completion_tokens": 12,
+    "total_tokens": 1421
+   },
+   "error": ""
+  }
+ ]
+}

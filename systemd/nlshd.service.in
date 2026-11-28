@@ -1,0 +1,21 @@
+# nlsh seviye 2: nlshd servisi (systemd kullanıcı birimi). install.sh ve
+# packaging/build-deb.sh @NLSH_BIN@ yerine kurulu nlsh yolunu yazar. Kullanıcı servisi
+# olmasının nedeni: masaüstü eylemleri oturum veri yolu (D-Bus), gsettings ve
+# kullanıcının dosyalarını gerektirir.
+[Unit]
+Description=nlsh doğal dil servisi (nlshd)
+Requires=nlshd.socket
+After=nlshd.socket
+
+[Service]
+Type=simple
+ExecStart="@NLSH_BIN@" daemon
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+# NoNewPrivileges= bilerek yok: nlshd'nin başlattığı uygulamalar bu bayrağı devralır
+# ve içlerinde sudo/pkexec çalışmaz olurdu. Uygulamalar systemd-run --user --scope ile
+# kendi kapsamlarında başlatılır; nlshd yeniden başlasa da kapanmazlar.
+
+[Install]
+Also=nlshd.socket

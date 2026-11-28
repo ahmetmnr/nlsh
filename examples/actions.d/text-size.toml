@@ -1,0 +1,22 @@
+# A user-defined nlsh action with an enum parameter (docs/ACTIONS.md). Copy it to
+# ~/.config/nlsh/actions.d/ and check with `ai actions`.
+#
+#   ai make the text bigger        ai yazıları büyüt        ai normal text size
+
+id = "text_size"
+title = { en = "Text size", tr = "Yazı boyutu" }
+description = { en = "Makes the text on the screen normal, large or larger.", tr = "Ekrandaki yazıları normal, büyük veya daha büyük yapar." }
+prompt = "Changes the text size of the whole desktop (accessibility): normal, large or larger."
+risk = "safe"
+
+# gsettings stores the scaling factor; the enum value goes in as one argv element.
+argv = [["gsettings", "set", "org.gnome.desktop.interface", "text-scaling-factor", "{size}"]]
+
+preview = { en = "The text size will be set to {size}.", tr = "Yazı boyutu {size} yapılacak." }
+
+[[param]]
+name = "size"
+type = "enum"
+values = ["1.0", "1.25", "1.5"]
+labels = { "1.0" = { en = "normal", tr = "normal" }, "1.25" = { en = "large", tr = "büyük" }, "1.5" = { en = "larger", tr = "daha büyük" } }
+description = { en = "1.0: normal, 1.25: large, 1.5: larger", tr = "1.0: normal, 1.25: büyük, 1.5: daha büyük" }

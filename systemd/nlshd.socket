@@ -1,0 +1,15 @@
+# nlsh seviye 2: nlshd soketi (systemd kullanıcı birimi). install.sh bunu kullanıcı için,
+# .deb paketi tüm kullanıcılar için etkinleştirir. İlk bağlantıda nlshd.service başlar
+# (soket etkinleştirme).
+[Unit]
+Description=nlsh doğal dil servisi soketi (nlshd)
+Documentation=man:systemd.socket(5)
+
+[Socket]
+ListenStream=%t/nlsh/nlshd.sock
+SocketMode=0600
+DirectoryMode=0700
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

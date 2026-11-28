@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=nlsh
+GenericName=Natural language launcher
+GenericName[tr]=Doğal dil komut satırı
+Comment=Tell the desktop what to do in one sentence (e.g. turn off Wi-Fi)
+Comment[tr]=Masaüstüne ne yapacağını tek cümleyle söyleyin (ör. wifi'yi kapat)
+Exec="@NLSH_BIN@" window
+Icon=system-search
+Terminal=false
+Categories=Utility;
+Keywords=nlsh;command;assistant;
+Keywords[tr]=nlsh;komut;asistan;yap;
+StartupNotify=true
+SingleMainWindow=true

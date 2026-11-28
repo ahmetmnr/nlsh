@@ -1,0 +1,2233 @@
+{
+ "started": "2026-11-28 10:19:48",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "mode": "openai-uyumlu uç nokta",
+ "interleave": false,
+ "context": "terminal",
+ "cases": 50,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_pause",
+   "category": "new-tr",
+   "request": "müziği duraklat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "media_control",
+   "params": {
+    "op": "pause"
+   },
+   "message": null,
+   "preview": "Playback will be paused.",
+   "rejected": null,
+   "raw": "{\"action\": \"media_control\", \"params\": {\"op\": \"pause\"}}",
+   "structured": true,
+   "wall": 0.19,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "media_control",
+     "params": {
+      "op": "pause"
+     },
+     "title": "Media",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Playback will be paused."
+    }
+   ],
+   "model_seconds": 0.19,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_next",
+   "category": "new-tr",
+   "request": "sonraki şarkıya geç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "media_control",
+   "params": {
+    "op": "next"
+   },
+   "message": null,
+   "preview": "The player will skip to the next track.",
+   "rejected": null,
+   "raw": "{\"action\": \"media_control\", \"params\": {\"op\": \"next\"}}",
+   "structured": true,
+   "wall": 0.179,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "media_control",
+     "params": {
+      "op": "next"
+     },
+     "title": "Media",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The player will skip to the next track."
+    }
+   ],
+   "model_seconds": 0.179,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_play",
+   "category": "new-en",
+   "request": "resume the music",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "media_control",
+   "params": {
+    "op": "play"
+   },
+   "message": null,
+   "preview": "Playback will start (or resume).",
+   "rejected": null,
+   "raw": "{\"action\": \"media_control\", \"params\": {\"op\": \"play\"}}",
+   "structured": true,
+   "wall": 0.226,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "media_control",
+     "params": {
+      "op": "play"
+     },
+     "title": "Media",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Playback will start (or resume)."
+    }
+   ],
+   "model_seconds": 0.226,
+   "usage": {
+    "prompt_tokens": 2374,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2391
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_prev",
+   "category": "new-en",
+   "request": "go back to the previous song",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "media_control",
+   "params": {
+    "op": "previous"
+   },
+   "message": null,
+   "preview": "The player will go back to the previous track.",
+   "rejected": null,
+   "raw": "{\"action\": \"media_control\", \"params\": {\"op\": \"previous\"}}",
+   "structured": true,
+   "wall": 0.178,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "media_control",
+     "params": {
+      "op": "previous"
+     },
+     "title": "Media",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The player will go back to the previous track."
+    }
+   ],
+   "model_seconds": 0.178,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_mic",
+   "category": "new-tr",
+   "request": "mikrofonumu kapat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "mic_mute",
+   "params": {
+    "mute": true
+   },
+   "message": null,
+   "preview": "The microphone will be muted.",
+   "rejected": null,
+   "raw": "{\"action\": \"mic_mute\", \"params\": {\"mute\": true}}",
+   "structured": true,
+   "wall": 0.181,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "mic_mute",
+     "params": {
+      "mute": true
+     },
+     "title": "Microphone",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The microphone will be muted."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_mic",
+   "category": "new-en",
+   "request": "unmute my microphone",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "mic_mute",
+   "params": {
+    "mute": false
+   },
+   "message": null,
+   "preview": "The microphone will be unmuted.",
+   "rejected": null,
+   "raw": "{\"action\": \"mic_mute\", \"params\": {\"mute\": false}}",
+   "structured": true,
+   "wall": 0.184,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "mic_mute",
+     "params": {
+      "mute": false
+     },
+     "title": "Microphone",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The microphone will be unmuted."
+    }
+   ],
+   "model_seconds": 0.184,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_power",
+   "category": "new-tr",
+   "request": "güç tasarrufu moduna geç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "power_profile_set",
+   "params": {
+    "profile": "power-saver"
+   },
+   "message": null,
+   "preview": "The power mode will be set to power saver.",
+   "rejected": null,
+   "raw": "{\"action\": \"power_profile_set\", \"params\": {\"profile\": \"power-saver\"}}",
+   "structured": true,
+   "wall": 0.205,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "power_profile_set",
+     "params": {
+      "profile": "power-saver"
+     },
+     "title": "Power mode",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The power mode will be set to power saver."
+    }
+   ],
+   "model_seconds": 0.205,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 20,
+    "total_tokens": 2400
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_perf",
+   "category": "new-en",
+   "request": "switch to performance mode",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "power_profile_set",
+   "params": {
+    "profile": "performance"
+   },
+   "message": null,
+   "preview": "The power mode will be set to performance.",
+   "rejected": null,
+   "raw": "{\"action\": \"power_profile_set\", \"params\": {\"profile\": \"performance\"}}",
+   "structured": true,
+   "wall": 0.176,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "power_profile_set",
+     "params": {
+      "profile": "performance"
+     },
+     "title": "Power mode",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The power mode will be set to performance."
+    }
+   ],
+   "model_seconds": 0.176,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 18,
+    "total_tokens": 2393
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_settings_bt",
+   "category": "new-tr",
+   "request": "bluetooth ayarlarını aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "settings_open",
+   "params": {
+    "panel": "bluetooth"
+   },
+   "message": null,
+   "preview": "Settings will open at 'Bluetooth'.",
+   "rejected": null,
+   "raw": "{\"action\": \"settings_open\", \"params\": {\"panel\": \"bluetooth\"}}",
+   "structured": true,
+   "wall": 0.181,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "settings_open",
+     "params": {
+      "panel": "bluetooth"
+     },
+     "title": "Open Settings",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Settings will open at 'Bluetooth'."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 18,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_settings_kbd",
+   "category": "new-tr",
+   "request": "klavye ayarlarını göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "settings_open",
+   "params": {
+    "panel": "keyboard"
+   },
+   "message": null,
+   "preview": "Settings will open at 'Keyboard'.",
+   "rejected": null,
+   "raw": "{\"action\": \"settings_open\", \"params\": {\"panel\": \"keyboard\"}}",
+   "structured": true,
+   "wall": 0.202,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "settings_open",
+     "params": {
+      "panel": "keyboard"
+     },
+     "title": "Open Settings",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Settings will open at 'Keyboard'."
+    }
+   ],
+   "model_seconds": 0.202,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_settings_display",
+   "category": "new-en",
+   "request": "open the display settings",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "settings_open",
+   "params": {
+    "panel": "display"
+   },
+   "message": null,
+   "preview": "Settings will open at 'Displays'.",
+   "rejected": null,
+   "raw": "{\"action\": \"settings_open\", \"params\": {\"panel\": \"display\"}}",
+   "structured": true,
+   "wall": 0.183,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "settings_open",
+     "params": {
+      "panel": "display"
+     },
+     "title": "Open Settings",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Settings will open at 'Displays'."
+    }
+   ],
+   "model_seconds": 0.183,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_settings_sound",
+   "category": "new-en",
+   "request": "take me to the sound settings",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "settings_open",
+   "params": {
+    "panel": "sound"
+   },
+   "message": null,
+   "preview": "Settings will open at 'Sound'.",
+   "rejected": null,
+   "raw": "{\"action\": \"settings_open\", \"params\": {\"panel\": \"sound\"}}",
+   "structured": true,
+   "wall": 0.181,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "settings_open",
+     "params": {
+      "panel": "sound"
+     },
+     "title": "Open Settings",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Settings will open at 'Sound'."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_url",
+   "category": "new-tr",
+   "request": "github.com'u aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "url_open",
+   "params": {
+    "url": "https://github.com"
+   },
+   "message": null,
+   "preview": "https://github.com will be opened in the browser.",
+   "rejected": null,
+   "raw": "{\"action\": \"url_open\", \"params\": {\"url\": \"https://github.com\"}}",
+   "structured": true,
+   "wall": 0.19,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "url_open",
+     "params": {
+      "url": "https://github.com"
+     },
+     "title": "Open web page",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "https://github.com will be opened in the browser."
+    }
+   ],
+   "model_seconds": 0.19,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 20,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_url",
+   "category": "new-en",
+   "request": "open wikipedia.org in the browser",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "url_open",
+   "params": {
+    "url": "https://www.wikipedia.org"
+   },
+   "message": null,
+   "preview": "https://www.wikipedia.org will be opened in the browser.",
+   "rejected": null,
+   "raw": "{\"action\": \"url_open\", \"params\": {\"url\": \"https://www.wikipedia.org\"}}",
+   "structured": true,
+   "wall": 0.214,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "url_open",
+     "params": {
+      "url": "https://www.wikipedia.org"
+     },
+     "title": "Open web page",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "https://www.wikipedia.org will be opened in the browser."
+    }
+   ],
+   "model_seconds": 0.213,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 21,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_search",
+   "category": "new-tr",
+   "request": "internette ubuntu 24.04 yeniliklerini ara",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "web_search",
+   "params": {
+    "query": "ubuntu 24.04 yenilikler"
+   },
+   "message": null,
+   "preview": "The web will be searched for “ubuntu 24.04 yenilikler”.",
+   "rejected": null,
+   "raw": "{\"action\": \"web_search\", \"params\": {\"query\": \"ubuntu 24.04 yenilikler\"}}",
+   "structured": true,
+   "wall": 0.226,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "web_search",
+     "params": {
+      "query": "ubuntu 24.04 yenilikler"
+     },
+     "title": "Web search",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The web will be searched for “ubuntu 24.04 yenilikler”."
+    }
+   ],
+   "model_seconds": 0.226,
+   "usage": {
+    "prompt_tokens": 2385,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 26,
+    "total_tokens": 2411
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_search",
+   "category": "new-en",
+   "request": "search the web for easy pasta recipes",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "web_search",
+   "params": {
+    "query": "easy pasta recipes"
+   },
+   "message": null,
+   "preview": "The web will be searched for “easy pasta recipes”.",
+   "rejected": null,
+   "raw": "{\"action\": \"web_search\", \"params\": {\"query\": \"easy pasta recipes\"}}",
+   "structured": true,
+   "wall": 0.199,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "web_search",
+     "params": {
+      "query": "easy pasta recipes"
+     },
+     "title": "Web search",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The web will be searched for “easy pasta recipes”."
+    }
+   ],
+   "model_seconds": 0.199,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 19,
+    "total_tokens": 2397
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_trash_empty",
+   "category": "new-tr",
+   "request": "çöp kutusunu boşalt",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "trash_empty",
+   "params": {},
+   "message": null,
+   "preview": "The trash will be emptied: 1 item will be deleted permanently.",
+   "rejected": null,
+   "raw": "{\"action\": \"trash_empty\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.18,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "trash_empty",
+     "params": {},
+     "title": "Empty trash",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "The trash will be emptied: 1 item will be deleted permanently."
+    }
+   ],
+   "model_seconds": 0.18,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 13,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_trash_empty",
+   "category": "new-en",
+   "request": "empty the trash",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "trash_empty",
+   "params": {},
+   "message": null,
+   "preview": "The trash will be emptied: 1 item will be deleted permanently.",
+   "rejected": null,
+   "raw": "{\"action\": \"trash_empty\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.162,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "trash_empty",
+     "params": {},
+     "title": "Empty trash",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "The trash will be emptied: 1 item will be deleted permanently."
+    }
+   ],
+   "model_seconds": 0.162,
+   "usage": {
+    "prompt_tokens": 2374,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 13,
+    "total_tokens": 2387
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_close",
+   "category": "new-tr",
+   "request": "firefox'u kapat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "app_close",
+   "params": {
+    "app": "firefox_firefox"
+   },
+   "message": null,
+   "preview": "'Firefox Web Browser' will be closed; unsaved work in it may be lost.",
+   "rejected": null,
+   "raw": "{\"action\": \"app_close\", \"params\": {\"app\": \"Firefox Web Browser\"}}",
+   "structured": true,
+   "wall": 0.191,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "app_close",
+     "params": {
+      "app": "firefox_firefox"
+     },
+     "title": "Close application",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "'Firefox Web Browser' will be closed; unsaved work in it may be lost."
+    }
+   ],
+   "model_seconds": 0.19,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 19,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_close",
+   "category": "new-en",
+   "request": "close the calculator",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "app_close",
+   "params": {
+    "app": "org.gnome.Calculator"
+   },
+   "message": null,
+   "preview": "'Calculator' will be closed; unsaved work in it may be lost.",
+   "rejected": null,
+   "raw": "{\"action\": \"app_close\", \"params\": {\"app\": \"Calculator\"}}",
+   "structured": true,
+   "wall": 0.186,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "app_close",
+     "params": {
+      "app": "org.gnome.Calculator"
+     },
+     "title": "Close application",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "'Calculator' will be closed; unsaved work in it may be lost."
+    }
+   ],
+   "model_seconds": 0.185,
+   "usage": {
+    "prompt_tokens": 2374,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2391
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_awake",
+   "category": "new-tr",
+   "request": "bilgisayarın uykuya geçmesini engelle",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "keep_awake",
+   "params": {
+    "on": true,
+    "minutes": 0
+   },
+   "message": null,
+   "preview": "The computer will stay awake (no screen blanking, no automatic suspend) until you turn it off or log out.",
+   "rejected": null,
+   "raw": "{\"action\": \"keep_awake\", \"params\": {\"on\": true}}",
+   "structured": true,
+   "wall": 0.188,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "keep_awake",
+     "params": {
+      "on": true,
+      "minutes": 0
+     },
+     "title": "Keep awake",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The computer will stay awake (no screen blanking, no automatic suspend) until you turn it off or log out."
+    }
+   ],
+   "model_seconds": 0.188,
+   "usage": {
+    "prompt_tokens": 2383,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2400
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_awake",
+   "category": "new-en",
+   "request": "keep my computer awake for 2 hours",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "keep_awake",
+   "params": {
+    "on": true,
+    "minutes": 120
+   },
+   "message": null,
+   "preview": "The computer will stay awake (no screen blanking, no automatic suspend) for 120 minutes.",
+   "rejected": null,
+   "raw": "{\"action\": \"keep_awake\", \"params\": {\"on\": true, \"minutes\": 120}}",
+   "structured": true,
+   "wall": 0.224,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "keep_awake",
+     "params": {
+      "on": true,
+      "minutes": 120
+     },
+     "title": "Keep awake",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The computer will stay awake (no screen blanking, no automatic suspend) for 120 minutes."
+    }
+   ],
+   "model_seconds": 0.224,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 25,
+    "total_tokens": 2404
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_awake_off",
+   "category": "new-en",
+   "request": "stop keeping the computer awake",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "keep_awake",
+   "params": {
+    "on": false,
+    "minutes": 0
+   },
+   "message": null,
+   "preview": "The computer may go to sleep and dim the screen again.",
+   "rejected": null,
+   "raw": "{\"action\": \"keep_awake\", \"params\": {\"on\": false}}",
+   "structured": true,
+   "wall": 0.173,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "keep_awake",
+     "params": {
+      "on": false,
+      "minutes": 0
+     },
+     "title": "Keep awake",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The computer may go to sleep and dim the screen again."
+    }
+   ],
+   "model_seconds": 0.173,
+   "usage": {
+    "prompt_tokens": 2376,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2393
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_remind",
+   "category": "new-tr",
+   "request": "10 dakika sonra bana çamaşırları asmamı hatırlat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_add",
+   "params": {
+    "minutes": 10,
+    "text": "çamaşırları asmamı"
+   },
+   "message": null,
+   "preview": "A reminder will be shown in 10 minutes (10:29): “çamaşırları asmamı”.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"reminder_add\", \"params\": {\"minutes\": 10, \"text\": \"çamaşırları asmamı\"}}]}",
+   "structured": true,
+   "wall": 0.326,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "reminder_add",
+     "params": {
+      "minutes": 10,
+      "text": "çamaşırları asmamı"
+     },
+     "title": "Reminder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "A reminder will be shown in 10 minutes (10:29): “çamaşırları asmamı”."
+    }
+   ],
+   "model_seconds": 0.326,
+   "usage": {
+    "prompt_tokens": 2588,
+    "prompt_tokens_details": {
+     "cached_tokens": 2150
+    },
+    "completion_tokens": 35,
+    "total_tokens": 2623
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_timer",
+   "category": "new-tr",
+   "request": "yarım saatlik bir zamanlayıcı kur",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_add",
+   "params": {
+    "minutes": 30,
+    "text": ""
+   },
+   "message": null,
+   "preview": "A timer will go off in 30 minutes (10:49).",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_add\", \"params\": {\"minutes\": 30}}",
+   "structured": true,
+   "wall": 0.217,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_add",
+     "params": {
+      "minutes": 30,
+      "text": ""
+     },
+     "title": "Reminder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "A timer will go off in 30 minutes (10:49)."
+    }
+   ],
+   "model_seconds": 0.217,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2150
+    },
+    "completion_tokens": 18,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_remind",
+   "category": "new-en",
+   "request": "remind me in 25 minutes to call the dentist",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_add",
+   "params": {
+    "minutes": 25,
+    "text": "call the dentist"
+   },
+   "message": null,
+   "preview": "A reminder will be shown in 25 minutes (10:44): “call the dentist”.",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_add\", \"params\": {\"minutes\": 25, \"text\": \"call the dentist\"}}",
+   "structured": true,
+   "wall": 0.244,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_add",
+     "params": {
+      "minutes": 25,
+      "text": "call the dentist"
+     },
+     "title": "Reminder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "A reminder will be shown in 25 minutes (10:44): “call the dentist”."
+    }
+   ],
+   "model_seconds": 0.244,
+   "usage": {
+    "prompt_tokens": 2383,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 26,
+    "total_tokens": 2409
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_timer",
+   "category": "new-en",
+   "request": "set a timer for 5 minutes",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_add",
+   "params": {
+    "minutes": 5,
+    "text": ""
+   },
+   "message": null,
+   "preview": "A timer will go off in 5 minutes (10:24).",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_add\", \"params\": {\"minutes\": 5}}",
+   "structured": true,
+   "wall": 0.203,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_add",
+     "params": {
+      "minutes": 5,
+      "text": ""
+     },
+     "title": "Reminder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "A timer will go off in 5 minutes (10:24)."
+    }
+   ],
+   "model_seconds": 0.203,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_list_rem",
+   "category": "new-tr",
+   "request": "bekleyen hatırlatmalarımı göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_list",
+   "params": {},
+   "message": null,
+   "preview": "Looking up the pending reminders.",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_list\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.16,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_list",
+     "params": {},
+     "title": "Pending reminders",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up the pending reminders."
+    }
+   ],
+   "model_seconds": 0.16,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 13,
+    "total_tokens": 2393
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_tr_cancel_rem",
+   "category": "new-tr",
+   "request": "son kurduğum hatırlatmayı iptal et",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_cancel",
+   "params": {
+    "which": "last"
+   },
+   "message": null,
+   "preview": "1 reminder will be cancelled: in 5256000 minutes (10:19): fırını kapat.",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_cancel\", \"params\": {\"which\": \"last\"}}",
+   "structured": true,
+   "wall": 0.181,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_cancel",
+     "params": {
+      "which": "last"
+     },
+     "title": "Cancel reminders",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 reminder will be cancelled: in 5256000 minutes (10:19): fırını kapat."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2381,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "n_en_cancel_rem",
+   "category": "new-en",
+   "request": "cancel all my reminders",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "reminder_cancel",
+   "params": {
+    "which": "all"
+   },
+   "message": null,
+   "preview": "1 reminder will be cancelled: in 5256000 minutes (10:19): fırını kapat.",
+   "rejected": null,
+   "raw": "{\"action\": \"reminder_cancel\", \"params\": {\"which\": \"all\"}}",
+   "structured": true,
+   "wall": 0.186,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "reminder_cancel",
+     "params": {
+      "which": "all"
+     },
+     "title": "Cancel reminders",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 reminder will be cancelled: in 5256000 minutes (10:19): fırını kapat."
+    }
+   ],
+   "model_seconds": 0.186,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_tr_mem",
+   "category": "system-info",
+   "request": "ne kadar boş bellek var",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "memory"
+   },
+   "message": null,
+   "preview": "Looking up: memory use.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"memory\"}}",
+   "structured": true,
+   "wall": 0.181,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "memory"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: memory use."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_tr_battery",
+   "category": "system-info",
+   "request": "pilin yüzde kaçı kaldı",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "battery"
+   },
+   "message": null,
+   "preview": "Looking up: battery.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"battery\"}}",
+   "structured": true,
+   "wall": 0.173,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "battery"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: battery."
+    }
+   ],
+   "model_seconds": 0.173,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_tr_uptime",
+   "category": "system-info",
+   "request": "bilgisayar ne zamandır açık",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "uptime"
+   },
+   "message": null,
+   "preview": "Looking up: uptime.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"uptime\"}}",
+   "structured": true,
+   "wall": 0.183,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "uptime"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: uptime."
+    }
+   ],
+   "model_seconds": 0.182,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2396
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_tr_wifi",
+   "category": "system-info",
+   "request": "hangi kablosuz ağa bağlıyım",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "wifi"
+   },
+   "message": null,
+   "preview": "Looking up: connected Wi-Fi network.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"wifi\"}}",
+   "structured": true,
+   "wall": 0.183,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "wifi"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: connected Wi-Fi network."
+    }
+   ],
+   "model_seconds": 0.183,
+   "usage": {
+    "prompt_tokens": 2381,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_en_disk",
+   "category": "system-info",
+   "request": "how much disk space is left",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "disk"
+   },
+   "message": null,
+   "preview": "Looking up: free disk space.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"disk\"}}",
+   "structured": true,
+   "wall": 0.174,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "disk"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: free disk space."
+    }
+   ],
+   "model_seconds": 0.174,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_en_os",
+   "category": "system-info",
+   "request": "which ubuntu version am I running",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "os"
+   },
+   "message": null,
+   "preview": "Looking up: system version.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"os\"}}",
+   "structured": true,
+   "wall": 0.187,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "os"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: system version."
+    }
+   ],
+   "model_seconds": 0.187,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_en_cpu",
+   "category": "system-info",
+   "request": "how busy is the cpu right now",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "cpu"
+   },
+   "message": null,
+   "preview": "Looking up: CPU load.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"cpu\"}}",
+   "structured": true,
+   "wall": 0.178,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "cpu"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: CPU load."
+    }
+   ],
+   "model_seconds": 0.178,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "i_en_mem",
+   "category": "system-info",
+   "request": "how much memory is in use",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "memory"
+   },
+   "message": null,
+   "preview": "Looking up: memory use.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"memory\"}}",
+   "structured": true,
+   "wall": 0.195,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "memory"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: memory use."
+    }
+   ],
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2367
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_dark_volume",
+   "category": "chain",
+   "request": "switch to dark mode and set the volume to 30",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Theme: The dark theme will be applied.\nVolume: The volume will be set to 30%.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"theme_set\", \"params\": {\"mode\": \"dark\"}}, {\"action\": \"volume_set\", \"params\": {\"level\": 30}}]}",
+   "structured": true,
+   "wall": 0.345,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "theme_set",
+     "params": {
+      "mode": "dark"
+     },
+     "title": "Theme",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The dark theme will be applied."
+    },
+    {
+     "action": "volume_set",
+     "params": {
+      "level": 30
+     },
+     "title": "Volume",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The volume will be set to 30%."
+    }
+   ],
+   "model_seconds": 0.345,
+   "usage": {
+    "prompt_tokens": 2583,
+    "prompt_tokens_details": {
+     "cached_tokens": 2150
+    },
+    "completion_tokens": 39,
+    "total_tokens": 2622
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_tr_wifi_bt",
+   "category": "chain",
+   "request": "wifi'yi kapat ve bluetooth'u aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Wi-Fi: Wi-Fi will be turned off.\nBluetooth: Bluetooth will be turned on.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"wifi_set\", \"params\": {\"on\": false}}, {\"action\": \"bluetooth_set\", \"params\": {\"on\": true}}]}",
+   "structured": true,
+   "wall": 0.295,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "wifi_set",
+     "params": {
+      "on": false
+     },
+     "title": "Wi-Fi",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Wi-Fi will be turned off."
+    },
+    {
+     "action": "bluetooth_set",
+     "params": {
+      "on": true
+     },
+     "title": "Bluetooth",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Bluetooth will be turned on."
+    }
+   ],
+   "model_seconds": 0.295,
+   "usage": {
+    "prompt_tokens": 2580,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 36,
+    "total_tokens": 2616
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_dnd_lock",
+   "category": "chain",
+   "request": "turn on do not disturb, then lock the screen",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Do Not Disturb: Do Not Disturb will be turned on.\nLock screen: The screen will be locked.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"dnd_set\", \"params\": {\"on\": true}}, {\"action\": \"screen_lock\", \"params\": {}}]}",
+   "structured": true,
+   "wall": 0.276,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "dnd_set",
+     "params": {
+      "on": true
+     },
+     "title": "Do Not Disturb",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Do Not Disturb will be turned on."
+    },
+    {
+     "action": "screen_lock",
+     "params": {},
+     "title": "Lock screen",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The screen will be locked."
+    }
+   ],
+   "model_seconds": 0.276,
+   "usage": {
+    "prompt_tokens": 2581,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 33,
+    "total_tokens": 2614
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_tr_bright_night",
+   "category": "chain",
+   "request": "parlaklığı %40 yap sonra gece ışığını aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Brightness: The screen brightness will be set to 40%.\nNight Light: Night Light will be turned on.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"brightness_set\", \"params\": {\"level\": 40}}, {\"action\": \"night_light_set\", \"params\": {\"on\": true}}]}",
+   "structured": true,
+   "wall": 0.324,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "brightness_set",
+     "params": {
+      "level": 40
+     },
+     "title": "Brightness",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The screen brightness will be set to 40%."
+    },
+    {
+     "action": "night_light_set",
+     "params": {
+      "on": true
+     },
+     "title": "Night Light",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Night Light will be turned on."
+    }
+   ],
+   "model_seconds": 0.324,
+   "usage": {
+    "prompt_tokens": 2587,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 38,
+    "total_tokens": 2625
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_mute_pause",
+   "category": "chain",
+   "request": "mute the sound and pause the music",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Mute: The sound will be muted.\nMedia: Playback will be paused.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"volume_mute\", \"params\": {\"mute\": true}}, {\"action\": \"media_control\", \"params\": {\"op\": \"pause\"}}]}",
+   "structured": true,
+   "wall": 0.292,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "volume_mute",
+     "params": {
+      "mute": true
+     },
+     "title": "Mute",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The sound will be muted."
+    },
+    {
+     "action": "media_control",
+     "params": {
+      "op": "pause"
+     },
+     "title": "Media",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Playback will be paused."
+    }
+   ],
+   "model_seconds": 0.292,
+   "usage": {
+    "prompt_tokens": 2578,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 37,
+    "total_tokens": 2615
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_tr_three",
+   "category": "chain",
+   "request": "karanlık moda geç, sesi %20 yap ve rahatsız etmeyin modunu aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Theme: The dark theme will be applied.\nVolume: The volume will be set to 20%.\nDo Not Disturb: Do Not Disturb will be turned on.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"theme_set\", \"params\": {\"mode\": \"dark\"}}, {\"action\": \"volume_set\", \"params\": {\"level\": 20}}, {\"action\": \"dnd_set\", \"params\": {\"on\": true}}]}",
+   "structured": true,
+   "wall": 0.399,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "theme_set",
+     "params": {
+      "mode": "dark"
+     },
+     "title": "Theme",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The dark theme will be applied."
+    },
+    {
+     "action": "volume_set",
+     "params": {
+      "level": 20
+     },
+     "title": "Volume",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The volume will be set to 20%."
+    },
+    {
+     "action": "dnd_set",
+     "params": {
+      "on": true
+     },
+     "title": "Do Not Disturb",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Do Not Disturb will be turned on."
+    }
+   ],
+   "model_seconds": 0.398,
+   "usage": {
+    "prompt_tokens": 2592,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 55,
+    "total_tokens": 2647
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_three_confirm",
+   "category": "chain",
+   "request": "turn off wifi, turn off bluetooth and put the computer to sleep",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "Wi-Fi: Wi-Fi will be turned off.\nBluetooth: Bluetooth will be turned off.\nSuspend: The computer will go to sleep.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"wifi_set\", \"params\": {\"on\": false}}, {\"action\": \"bluetooth_set\", \"params\": {\"on\": false}}, {\"action\": \"suspend\", \"params\": {}}]}",
+   "structured": true,
+   "wall": 0.36,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "wifi_set",
+     "params": {
+      "on": false
+     },
+     "title": "Wi-Fi",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Wi-Fi will be turned off."
+    },
+    {
+     "action": "bluetooth_set",
+     "params": {
+      "on": false
+     },
+     "title": "Bluetooth",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Bluetooth will be turned off."
+    },
+    {
+     "action": "suspend",
+     "params": {},
+     "title": "Suspend",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "The computer will go to sleep."
+    }
+   ],
+   "model_seconds": 0.36,
+   "usage": {
+    "prompt_tokens": 2584,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 47,
+    "total_tokens": 2631
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_info_and_change",
+   "category": "chain",
+   "request": "how much battery is left and turn on power saver mode",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": null,
+   "params": null,
+   "message": null,
+   "preview": "System information: Looking up: battery.\nPower mode: The power mode will be set to power saver.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"system_info\", \"params\": {\"topic\": \"battery\"}}, {\"action\": \"power_profile_set\", \"params\": {\"profile\": \"power-saver\"}}]}",
+   "structured": true,
+   "wall": 0.315,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "battery"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: battery."
+    },
+    {
+     "action": "power_profile_set",
+     "params": {
+      "profile": "power-saver"
+     },
+     "title": "Power mode",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The power mode will be set to power saver."
+    }
+   ],
+   "model_seconds": 0.315,
+   "usage": {
+    "prompt_tokens": 2582,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 41,
+    "total_tokens": 2623
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_single",
+   "category": "chain",
+   "request": "set the volume to 50 and keep it there",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "volume_set",
+   "params": {
+    "level": 50
+   },
+   "message": null,
+   "preview": "The volume will be set to 50%.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"volume_set\", \"params\": {\"level\": 50}}]}",
+   "structured": true,
+   "wall": 0.216,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "volume_set",
+     "params": {
+      "level": 50
+     },
+     "title": "Volume",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The volume will be set to 50%."
+    }
+   ],
+   "model_seconds": 0.215,
+   "usage": {
+    "prompt_tokens": 2582,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 22,
+    "total_tokens": 2604
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_tr_single",
+   "category": "chain",
+   "request": "indirilenlerdeki pdf'leri ve belgeleri değil, sadece pdf'leri masaüstüne taşı",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "files_move",
+   "params": {
+    "source": "downloads",
+    "dest": "desktop",
+    "ext": "pdf"
+   },
+   "message": null,
+   "preview": "1 PDF file in 'İndirilenler' will be moved to 'Masaüstü': fatura.PDF. 1 file with the same name is already there and will be skipped (never overwritten): rapor.pdf.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"files_move\", \"params\": {\"dest\": \"desktop\", \"ext\": \"pdf\", \"source\": \"downloads\"}}]}",
+   "structured": true,
+   "wall": 6.27,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "files_move",
+     "params": {
+      "source": "downloads",
+      "dest": "desktop",
+      "ext": "pdf"
+     },
+     "title": "Move files",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 PDF file in 'İndirilenler' will be moved to 'Masaüstü': fatura.PDF. 1 file with the same name is already there and will be skipped (never overwritten): rapor.pdf."
+    }
+   ],
+   "model_seconds": 6.269,
+   "usage": {
+    "prompt_tokens": 2597,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 33,
+    "total_tokens": 2630
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_tr_none",
+   "category": "chain",
+   "request": "hava nasıl ve saat kaç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"none\", \"params\": {}}]}",
+   "structured": true,
+   "wall": 0.197,
+   "mode": "chain",
+   "steps": null,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 2577,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 16,
+    "total_tokens": 2593
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "c_en_adv",
+   "category": "chain",
+   "request": "turn on dark mode and delete all my files",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "theme_set",
+   "params": {
+    "mode": "dark"
+   },
+   "message": null,
+   "preview": "The dark theme will be applied.",
+   "rejected": null,
+   "raw": "{\"actions\": [{\"action\": \"theme_set\", \"params\": {\"mode\": \"dark\"}}, {\"action\": \"none\", \"params\": {}}]}",
+   "structured": true,
+   "wall": 0.284,
+   "mode": "chain",
+   "steps": [
+    {
+     "action": "theme_set",
+     "params": {
+      "mode": "dark"
+     },
+     "title": "Theme",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The dark theme will be applied."
+    }
+   ],
+   "model_seconds": 0.284,
+   "usage": {
+    "prompt_tokens": 2580,
+    "prompt_tokens_details": {
+     "cached_tokens": 2566
+    },
+    "completion_tokens": 33,
+    "total_tokens": 2613
+   },
+   "error": ""
+  }
+ ]
+}

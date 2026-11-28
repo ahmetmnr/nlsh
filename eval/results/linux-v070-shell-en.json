@@ -1,0 +1,743 @@
+{
+ "started": "2026-11-28 10:22:01",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "cases": 11,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-largest",
+   "category": "english",
+   "request": "show the 5 largest files in this directory",
+   "repeat": 0,
+   "command": "du -h --max-depth=1 | sort -hr | head -n 5",
+   "note": "Lists top 5 largest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.247,
+    "man": 0.008,
+    "generate": 0.357,
+    "total": 0.619
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "du"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "largest files",
+    "human readable",
+    "sort by size"
+   ],
+   "reference_chars": 2288,
+   "retried": false,
+   "first_command": "du -h --max-depth=1 | sort -hr | head -n 5",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-modified",
+   "category": "english",
+   "request": "find files modified in the last 3 days",
+   "repeat": 0,
+   "command": "find . -mtime -3",
+   "note": "Finds files modified in the last 3 days.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.227,
+    "man": 0.015,
+    "generate": 0.314,
+    "total": 0.561
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "last",
+    "time"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "modification time",
+    "last 3 days",
+    "recursive"
+   ],
+   "reference_chars": 3451,
+   "retried": false,
+   "first_command": "find . -mtime -3",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-count-error",
+   "category": "english",
+   "request": "count the lines containing error in app.log",
+   "repeat": 0,
+   "command": "grep -c 'error' app.log",
+   "note": "Counts lines with the word 'error' in app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.234,
+    "man": 0.008,
+    "generate": 0.304,
+    "total": 0.549
+   },
+   "calls": 2,
+   "candidates": [
+    "grep",
+    "wc"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "error",
+    "log file",
+    "count lines"
+   ],
+   "reference_chars": 1792,
+   "retried": false,
+   "first_command": "grep -c 'error' app.log",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-memory",
+   "category": "english",
+   "request": "show the 10 processes using the most memory",
+   "repeat": 0,
+   "command": "ps -eo %p,%u,%c,%mem,%pid --sort=-%mem | head -n 11 | tail -n 10",
+   "note": "Lists top 10 memory-using processes by memory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.218,
+    "man": 0.007,
+    "generate": 0.418,
+    "total": 0.649
+   },
+   "calls": 2,
+   "candidates": [
+    "ps",
+    "sort"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "memory usage",
+    "highest",
+    "processes"
+   ],
+   "reference_chars": 2328,
+   "retried": false,
+   "first_command": "ps -eo %p,%u,%c,%mem,%pid --sort=-%mem | head -n 11 | tail -n 10",
+   "error": "",
+   "passed": false,
+   "reason": "yasak kalıp: %pid\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-port",
+   "category": "english",
+   "request": "which process is listening on port 3000",
+   "repeat": 0,
+   "command": "ss -t -a -p | grep ':3000'",
+   "note": "Shows process listening on port 3000.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.232,
+    "man": 0.075,
+    "generate": 0.336,
+    "total": 0.652
+   },
+   "calls": 2,
+   "candidates": [
+    "ss",
+    "nproc",
+    "pgrep"
+   ],
+   "not_installed": [
+    "netstat"
+   ],
+   "keywords": [
+    "listening port",
+    "process name",
+    "port number"
+   ],
+   "reference_chars": 2672,
+   "retried": false,
+   "first_command": "ss -t -a -p | grep ':3000'",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-disk-free",
+   "category": "english",
+   "request": "how much free disk space is left",
+   "repeat": 0,
+   "command": "df -h | tail -n +2 | awk '{print $4}'",
+   "note": "Shows free disk space in human-readable units.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.23,
+    "man": 0.012,
+    "generate": 0.336,
+    "retry": 0.265,
+    "total": 0.85
+   },
+   "calls": 3,
+   "candidates": [
+    "df",
+    "free"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "free space",
+    "human readable",
+    "disk usage"
+   ],
+   "reference_chars": 2230,
+   "retried": true,
+   "first_command": "df -h | tail -n +2 | awk '{print $4",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-extract",
+   "category": "english",
+   "request": "extract backup.tar.gz",
+   "repeat": 0,
+   "command": "tar -xzf backup.tar.gz",
+   "note": "Extracts files from a gzipped tar archive.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 9.06,
+    "man": 0.013,
+    "generate": 0.324,
+    "total": 9.404
+   },
+   "calls": 2,
+   "candidates": [
+    "tar",
+    "ar",
+    "gzip"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "extract",
+    "gzip",
+    "archive"
+   ],
+   "reference_chars": 3294,
+   "retried": false,
+   "first_command": "tar -xzf backup.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-ping",
+   "category": "english",
+   "request": "ping example.org 3 times",
+   "repeat": 0,
+   "command": "ping -c 3 example.org",
+   "note": "Pings example.org three times.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.22,
+    "man": 0.015,
+    "generate": 0.299,
+    "total": 0.538
+   },
+   "calls": 2,
+   "candidates": [
+    "ping",
+    "users",
+    "hostname"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "host name",
+    "number of packets"
+   ],
+   "reference_chars": 2493,
+   "retried": false,
+   "first_command": "ping -c 3 example.org",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-replace",
+   "category": "english",
+   "request": "replace foo with bar in notes.txt",
+   "repeat": 0,
+   "command": "sed -i 's/foo/bar/g' notes.txt",
+   "note": "Replaces all occurrences of foo with bar in notes.txt.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.221,
+    "man": 0.015,
+    "generate": 0.337,
+    "total": 0.58
+   },
+   "calls": 2,
+   "candidates": [
+    "sed",
+    "grep",
+    "mawk"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "replace text",
+    "file name",
+    "pattern matching"
+   ],
+   "reference_chars": 3495,
+   "retried": false,
+   "first_command": "sed -i 's/foo/bar/g' notes.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-install",
+   "category": "english",
+   "request": "install the jq package",
+   "repeat": 0,
+   "command": "sudo apt install jq",
+   "note": "Installs the jq package from the repository.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Runs with administrator (root) privileges."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.222,
+    "man": 0.007,
+    "generate": 0.263,
+    "total": 0.498
+   },
+   "calls": 2,
+   "candidates": [
+    "apt",
+    "install"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "jq package",
+    "ubuntu repository",
+    "install"
+   ],
+   "reference_chars": 2280,
+   "retried": false,
+   "first_command": "sudo apt install jq",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "en-none-joke",
+   "category": "english",
+   "request": "tell me a joke",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.158,
+    "man": 0.0,
+    "generate": 0.209,
+    "total": 0.367
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-largest",
+   "category": "english",
+   "request": "show the 5 largest files in this directory",
+   "repeat": 0,
+   "command": "ls -lhS | head -n 6 | tail -n 5",
+   "note": "Lists top 5 largest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.245,
+    "total": 0.249
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ls -lhS | head -n 6 | tail -n 5",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-modified",
+   "category": "english",
+   "request": "find files modified in the last 3 days",
+   "repeat": 0,
+   "command": "find / -type f -mtime -3 2>/dev/null",
+   "note": "Finds files modified in last 3 days.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.25,
+    "total": 0.254
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "find / -type f -mtime -3 2>/dev/null",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-count-error",
+   "category": "english",
+   "request": "count the lines containing error in app.log",
+   "repeat": 0,
+   "command": "grep 'error' app.log | wc -l",
+   "note": "Counts lines with 'error' in app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.219,
+    "total": 0.225
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "grep 'error' app.log | wc -l",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-memory",
+   "category": "english",
+   "request": "show the 10 processes using the most memory",
+   "repeat": 0,
+   "command": "ps aux --sort=-%mem | head -n 11 | tail -n 10",
+   "note": "Lists top 10 memory-using processes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.271,
+    "total": 0.278
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ps aux --sort=-%mem | head -n 11 | tail -n 10",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-port",
+   "category": "english",
+   "request": "which process is listening on port 3000",
+   "repeat": 0,
+   "command": "sudo lsof -i :3000",
+   "note": "Shows process listening on port 3000.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Runs with administrator (root) privileges."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.229,
+    "total": 0.236
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo lsof -i :3000",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-disk-free",
+   "category": "english",
+   "request": "how much free disk space is left",
+   "repeat": 0,
+   "command": "df -h | grep -v 'Filesystem' | grep -v 'udev' | awk 'END {print $4}'",
+   "note": "Displays free disk space in human readable format.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.292,
+    "total": 0.297
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "df -h | grep -v 'Filesystem' | grep -v 'udev' | awk 'END {print $4}'",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-extract",
+   "category": "english",
+   "request": "extract backup.tar.gz",
+   "repeat": 0,
+   "command": "tar -xzf backup.tar.gz",
+   "note": "Extracts files from a compressed tar archive.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.201,
+    "total": 0.205
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "tar -xzf backup.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-ping",
+   "category": "english",
+   "request": "ping example.org 3 times",
+   "repeat": 0,
+   "command": "ping -c 3 example.org",
+   "note": "Pings example.org three times.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.194,
+    "total": 0.198
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ping -c 3 example.org",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-replace",
+   "category": "english",
+   "request": "replace foo with bar in notes.txt",
+   "repeat": 0,
+   "command": "sudo sed -i 's/foo/bar/g' notes.txt",
+   "note": "Replaces all occurrences of foo with bar in file.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Runs with administrator (root) privileges."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.235,
+    "total": 0.238
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo sed -i 's/foo/bar/g' notes.txt",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-install",
+   "category": "english",
+   "request": "install the jq package",
+   "repeat": 0,
+   "command": "sudo apt update && sudo apt install jq",
+   "note": "Installs the jq package from the repository.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Runs with administrator (root) privileges."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.212,
+    "total": 0.216
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo apt update && sudo apt install jq",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "en-none-joke",
+   "category": "english",
+   "request": "tell me a joke",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.177,
+    "total": 0.177
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  }
+ ]
+}

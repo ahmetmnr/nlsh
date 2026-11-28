@@ -1,0 +1,52 @@
+#!/bin/sh
+# nlsh postinst. Built with plain dpkg-deb (packaging/build-deb.sh), so the
+# snippets debhelper would generate are written out by hand: dh_python3 (byte-
+# compile the private modules) and dh_installsystemduser (enable the user socket
+# for every user), copied from debhelper 13.14.1ubuntu5 on Ubuntu 24.04.
+set -e
+
+# --- dh_python3 ---
+if [ "$1" = "configure" ]; then
+	if command -v py3compile >/dev/null 2>&1; then
+		if [ -z "${DPKG_ROOT:-}" ]; then
+			py3compile -p nlsh /usr/share/nlsh
+		else
+			# dpkg --root --force-script-chrootless: compile the tree being installed.
+			py3compile "$DPKG_ROOT/usr/share/nlsh"
+		fi
+	fi
+fi
+
+# --- dh_installsystemduser: nlshd.socket enabled for every user
+#     (/etc/systemd/user/sockets.target.wants/nlshd.socket, like systemctl --global enable) ---
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+	if [ -z "${DPKG_ROOT:-}" ] ; then
+		# The following line should be removed in trixie or trixie+1
+		deb-systemd-helper --user unmask 'nlshd.socket' >/dev/null || true
+
+		# was-enabled defaults to true, so new installations run enable.
+		if deb-systemd-helper --quiet --user was-enabled 'nlshd.socket' ; then
+			# Enables the unit on first installation, creates new
+			# symlinks on upgrades if the unit file has changed.
+			deb-systemd-helper --user enable 'nlshd.socket' >/dev/null || true
+		else
+			# Update the statefile to add new symlinks (if any), which need to be
+			# cleaned up on purge. Also remove old symlinks.
+			deb-systemd-helper --user update-state 'nlshd.socket' >/dev/null || true
+		fi
+	fi
+fi
+
+# --- not done by debhelper: user sessions that are already running ---
+# Their user managers have not seen the new unit yet: reload them and start the
+# socket (deb-systemd-invoke skips users who masked or disabled it). After an
+# upgrade, restart nlshd where it runs so it does not keep the old code.
+if [ "$1" = "configure" ] && [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+	deb-systemd-invoke --user daemon-reload >/dev/null 2>&1 || true
+	deb-systemd-invoke --user start nlshd.socket >/dev/null 2>&1 || true
+	if [ -n "$2" ]; then
+		deb-systemd-invoke --user restart nlshd.service >/dev/null 2>&1 || true
+	fi
+fi
+
+exit 0

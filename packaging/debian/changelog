@@ -1,0 +1,87 @@
+nlsh (0.7.0) noble; urgency=medium
+
+  * The real Windows port (Windows 11, Windows PowerShell 5.1 and PowerShell 7);
+    the Ubuntu package itself is unchanged in behaviour.
+  * PowerShell: shell/nlsh.ps1 puts a suggested PowerShell command on your own
+    prompt line (a bare sentence + Enter, Alt+Enter / Ctrl+Alt+Enter, ai
+    <sentence>, ai voice); `why` explains a failed command from $Error[0] or
+    the exit code. Suggestions on Windows are PowerShell, grounded in
+    Get-Command and native /? help, checked with PowerShell's own parser, with
+    a PowerShell safety classifier.
+  * Windows desktop actions are real now: theme, volume, microphone, media,
+    lock, sleep, open/close applications (Start menu incl. Store apps),
+    folders, Settings pages, web, power mode, keep awake, brightness, file
+    move/copy/Recycle Bin with undo, empty the Recycle Bin, reminders
+    (scheduled tasks + a toast) and system information. User-defined actions
+    work on Windows with an ACL check.
+  * windows\install.ps1 / uninstall.ps1 (per user, no administrator), a
+    tkinter window and a Start-menu shortcut with Ctrl+Alt+Space.
+  * New setting: powershell_hotkey.
+
+ -- ahmetmnr <ahmetmnr@users.noreply.github.com>  Sun, 29 Nov 2026 06:00:00 +0000
+
+nlsh (0.6.0) noble; urgency=medium
+
+  * Voice control, offline: `ai voice` (alias listen, dinle) records from the
+    default microphone (pw-record or arecord; Enter starts, Enter or a pause
+    stops), shows what it heard, then handles it like `ai <sentence>`;
+    --dry-run, --file clip.wav, --transcribe. Confirmations stay typed; shell
+    commands are only printed or put on the prompt.
+  * The speech engine is not in the package: `ai voice setup` downloads
+    sherpa-onnx's prebuilt programs and the Whisper small model (406 MB) after
+    asking, checks their published checksums and keeps them in
+    ~/.local/share/nlsh-voice. A whisper.cpp whisper-cli works too. `ai doctor`
+    reports the engine, the model, the recorder and the input device.
+  * The window: a microphone button and Ctrl+M fill the entry with what was
+    heard; Enter still sends it.
+  * New settings: voice_engine, voice_model, voice_lang, voice_silence,
+    voice_max_seconds.
+  * The core also runs on Windows (python bin/nlsh, windows/ai.cmd) for doctor,
+    voice, do --dry-run, actions and suggest; its desktop actions are previews
+    only and refuse to run.
+
+ -- ahmetmnr <ahmetmnr@users.noreply.github.com>  Sat, 28 Nov 2026 23:00:00 +0000
+
+nlsh (0.5.0) noble; urgency=medium
+
+  * `ai <sentence>` in a terminal: going into a folder, listing, creating,
+    measuring, editing or one named file now falls through to a shell command
+    instead of opening a Files window (terminal rules; the window and `ai do`
+    keep the same prompt). `why` no longer calls grep/lsof/diff "not
+    installed" after exit status 1 (exit-status notes for the model).
+  * New actions: media (MPRIS), microphone mute, power mode, Settings pages,
+    open a web address, web search, empty the trash, close an application,
+    keep awake, reminders and timers (list, cancel), and read-only system
+    information (disk, memory, battery, IP, uptime, version, Wi-Fi, CPU).
+  * Up to 3 actions in one request ("dark mode and volume 30"), one preview,
+    one confirmation. `ai undo` and `ai history` (journal of the last actions).
+  * User-defined actions: TOML files in ~/.config/nlsh/actions.d and
+    /etc/nlsh/actions.d (docs/ACTIONS.md, examples in the doc directory).
+  * New settings: chain_actions, history, search_url.
+
+ -- ahmetmnr <ahmetmnr@users.noreply.github.com>  Sat, 28 Nov 2026 18:00:00 +0000
+
+nlsh (0.4.0) noble; urgency=medium
+
+  * English user interface by default, Turkish when the locale (or lang = "tr")
+    says so; one message catalogue per language (nlsh/lang_<code>.py). The
+    model's short sentences (notes, explanations) follow the UI language.
+  * Short command `ai` (/usr/bin/ai; the shell function only where the name is
+    free). English command names: do, window, why; yap, pencere, neden stay.
+  * `ai <request>` needs no subcommand: a desktop action when the request is one
+    (auto_action = true), otherwise a shell command on the prompt.
+  * The exit-status hint is neutral ("the command returned exit code N").
+
+ -- ahmetmnr <ahmetmnr@users.noreply.github.com>  Sat, 28 Nov 2026 12:00:00 +0000
+
+nlsh (0.3.0) noble; urgency=medium
+
+  * Level 3: a single .deb package (packaging/build-deb.sh, built with dpkg-deb).
+  * /etc/nlsh/config.toml: a system-wide settings layer under the user's file.
+  * nlsh setup: checks Ollama and the model, downloads the model after asking,
+    enables the user; --first-login (once per user, autostart) and --undo.
+  * nlshd: keep_alive with every request (default 30m) and a background warm-up
+    of the action prompt; the action prompt is ~9% shorter.
+  * Shell: nlsh() knows the level 2 subcommands; prefill = "auto" | "read".
+
+ -- ahmetmnr <ahmetmnr@users.noreply.github.com>  Fri, 27 Nov 2026 12:00:00 +0000

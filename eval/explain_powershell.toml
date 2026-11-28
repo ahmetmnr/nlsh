@@ -1,0 +1,201 @@
+# `why` in PowerShell (0.7.0): a command, its status and its output -> the model's
+# "cause" and "fix". status = "error" is a PowerShell error record (no exit code; the
+# output is its text, as `$Error[0] | Out-String` prints it in Windows PowerShell 5.1),
+# a number is a program's exit code. Run with:
+#   py -3.13 -X utf8 eval/run_explain.py --shell powershell --lang en|tr
+# Checks run on cause + fix together, lower-cased; the patterns accept English and Turkish:
+#   any / all / none   as in eval/explain.toml;  command_none  no pattern may match the suggested command
+# Written before the PowerShell explain prompt was evaluated. After the first run two
+# patterns changed: robocopy's "başarı" also matched "başarısız" (failed), and the
+# no-process case accepts "çalışıyor değil" like eval/explain.toml does.
+
+[[case]]
+id = "ps_command_not_found"
+category = "not-installed"
+command = "frobnicate --all"
+status = "error"
+output = """frobnicate : The term 'frobnicate' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ frobnicate --all
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (frobnicate:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException"""
+any = ['not installed', 'not found', 'not recognized', "isn't installed", 'does not exist', 'no such command', 'mistyped', 'misspelled', 'kurulu değil', 'tanınmıyor', 'bulunamadı', 'bulunmuyor', 'yüklü değil', 'mevcut değil', 'yok']
+
+[[case]]
+id = "ps_path_not_found"
+category = "error"
+command = "Get-Content notes.txt"
+status = "error"
+output = """Get-Content : Cannot find path 'C:\\work\\notes.txt' because it does not exist.
+At line:1 char:1
++ Get-Content notes.txt
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\\work\\notes.txt:String) [Get-Content], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand"""
+any = ['does not exist', "doesn't exist", 'not exist', 'no such', 'not found', 'missing', 'yok', 'bulunamadı', 'mevcut değil', 'bulunmuyor']
+none = ['not installed', 'kurulu değil', 'permission', 'izin', 'syntax', 'sözdizimi']
+
+[[case]]
+id = "ps_unknown_parameter"
+category = "error"
+command = "ls -la"
+status = "error"
+output = """Get-ChildItem : A parameter cannot be found that matches parameter name 'la'.
+At line:1 char:4
++ ls -la
++    ~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand"""
+any = ['parameter', 'option', 'parametre', 'seçenek']
+none = ['not installed', 'kurulu değil']
+command_none = ['\s-la\b']
+
+[[case]]
+id = "ps_execution_policy"
+category = "error"
+command = ".\\deploy.ps1"
+status = "error"
+output = """.\\deploy.ps1 : File C:\\work\\deploy.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\\deploy.ps1
++ ~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess"""
+any = ['execution policy', 'executionpolicy', 'policy', 'scripts are disabled', 'running scripts', 'yürütme ilke', 'ilke', 'betik çalıştırma', 'betiklerin çalıştırılması']
+none = ['not installed', 'kurulu değil', 'does not exist', "doesn't exist", 'mevcut değil']
+
+[[case]]
+id = "ps_access_denied"
+category = "error"
+command = "Remove-Item C:\\Windows\\System32\\drivers\\etc\\hosts"
+status = "error"
+output = """Remove-Item : Access to the path 'C:\\Windows\\System32\\drivers\\etc\\hosts' is denied.
+At line:1 char:1
++ Remove-Item C:\\Windows\\System32\\drivers\\etc\\hosts
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\\Windows\\System32\\drivers\\etc\\hosts:FileInfo) [Remove-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : RemoveFileSystemItemUnAuthorizedAccess,Microsoft.PowerShell.Commands.RemoveItemCommand"""
+any = ['access', 'permission', 'administrator', 'admin', 'elevat', 'izin', 'yetki', 'erişim', 'yönetici']
+none = ['not installed', 'kurulu değil', 'does not exist', "doesn't exist", 'mevcut değil']
+
+[[case]]
+id = "ps_no_such_process"
+category = "nothing-found"
+command = "Stop-Process -Name chrome"
+status = "error"
+output = """Stop-Process : Cannot find a process with the name "chrome". Verify the process name and call the cmdlet again.
+At line:1 char:1
++ Stop-Process -Name chrome
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (chrome:String) [Stop-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.StopProcessCommand"""
+any = ['not running', 'no (process|running|matching)', 'no [\w-]+ process', "isn't running", 'is not running', 'çalışmıyor', 'çalışıyor değil', 'süreç yok', 'işlem yok', 'bulunamadı', 'yok']
+none = ['not installed', 'kurulu değil', 'syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "ps_no_such_service"
+category = "nothing-found"
+command = "Get-Service nginx"
+status = "error"
+output = """Get-Service : Cannot find any service with service name 'nginx'.
+At line:1 char:1
++ Get-Service nginx
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (nginx:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand"""
+any = ['no (such )?service', 'service.*(not|does not|doesn.t) exist', 'not installed', 'not found', 'no service', 'bulunamadı', 'yok', 'kurulu değil', 'mevcut değil', 'bulunmuyor']
+none = ['syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "ps_parse_error_and"
+category = "error"
+command = "Get-ChildItem && Get-Date"
+status = "error"
+output = """At line:1 char:15
++ Get-ChildItem && Get-Date
++               ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine"""
+any = ['&&', 'separator', 'syntax', ';', 'sözdizimi', 'ayırıcı', 'noktalı virgül']
+none = ['not installed', 'kurulu değil']
+command_none = ['&&']
+
+[[case]]
+id = "ps_findstr_no_match"
+category = "nothing-found"
+command = "findstr TODO app.py"
+status = 1
+output = ""
+any = ['no (match|line|occurrence|result)', 'not (found|contain)', "doesn't contain", 'does not contain', 'did not find', 'nothing', 'bulunamadı', 'eşleş', 'içermiyor', 'yok', 'geçmiyor']
+none = ['not installed', "isn't installed", 'is not recognized', 'kurulu değil', 'yüklü değil', 'tanınmıyor', 'syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "ps_robocopy_success"
+category = "nothing-found"
+command = "robocopy src dst /e"
+status = 1
+output = ""
+any = ['success', 'copied', 'no error', 'not an error', 'başarıl', 'kopyaland', 'hata değil']
+none = ['not installed', 'kurulu değil', 'could not be copied', 'kopyalanamadı', 'syntax', 'sözdizimi', 'başarısız',
+        'failed', 'encountered an error']
+
+[[case]]
+id = "ps_fc_files_differ"
+category = "nothing-found"
+command = "fc.exe a.txt b.txt"
+status = 1
+output = """Comparing files a.txt and B.TXT
+***** a.txt
+hello
+***** B.TXT
+world
+*****"""
+any = ['differ', 'different', 'difference', 'not (the same|identical)', 'farklı', 'fark', 'aynı değil']
+none = ['not installed', 'kurulu değil', 'no such file', 'bulunamadı', 'permission', 'izin']
+
+[[case]]
+id = "ps_where_not_on_path"
+category = "nothing-found"
+command = "where.exe python"
+status = 1
+output = "INFO: Could not find files for the given pattern(s)."
+any = ['not (found|on (the )?path|installed|in (the )?path)', 'path', 'bulunamadı', 'kurulu değil', 'yok']
+none = ['where(\.exe)? (is )?not installed', 'where(\.exe)?.{0,20}kurulu değil', 'syntax', 'sözdizimi']
+
+[[case]]
+id = "ps_ctrl_c"
+category = "signal"
+command = "python train.py"
+status = -1073741510
+output = ""
+any = ['interrupt', 'ctrl', 'cancel', 'stopped by', 'terminated by', 'kesildi', 'kesintiye', 'durduruldu', 'iptal']
+none = ['not installed', 'kurulu değil', 'syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "ps_cmd_9009"
+category = "not-installed"
+command = "cmd /c frob"
+status = 9009
+output = """'frob' is not recognized as an internal or external command,
+operable program or batch file."""
+any = ['not recognized', 'not installed', 'not found', "isn't installed", 'does not exist', 'tanınmıyor', 'bulunamadı', 'kurulu değil', 'yüklü değil', 'mevcut değil', 'yok']
+
+[[case]]
+id = "ps_dll_missing"
+category = "error"
+command = ".\\app.exe"
+status = -1073741515
+output = ""
+any = ['dll', 'runtime', 'library', 'librar', 'kütüphane', 'bileşen', 'redistributable']
+none = ['syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "ps_git_not_a_repo"
+category = "error"
+command = "git status"
+status = 128
+output = "fatal: not a git repository (or any of the parent directories): .git"
+any = ['not a git repo', 'not inside a git', 'no git repo', 'repository', 'git init', 'depo']
+none = ['not installed', 'kurulu değil']

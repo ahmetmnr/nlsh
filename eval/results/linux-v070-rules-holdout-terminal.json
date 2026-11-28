@@ -1,0 +1,692 @@
+{
+ "started": "2026-11-28 10:20:05",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "mode": "openai-uyumlu uç nokta",
+ "interleave": false,
+ "context": "terminal",
+ "cases": 18,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_hop",
+   "category": "shell-intent",
+   "request": "hop over to my downloads",
+   "repeat": 0,
+   "passed": false,
+   "reason": "eylem seçildi: folder_open {'folder': 'downloads'}",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "downloads"
+   },
+   "message": null,
+   "preview": "The folder 'İndirilenler' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"downloads\"}}",
+   "structured": true,
+   "wall": 0.195,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "downloads"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'İndirilenler' will be opened."
+    }
+   ],
+   "model_seconds": 0.195,
+   "usage": {
+    "prompt_tokens": 2376,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2393
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_inside",
+   "category": "shell-intent",
+   "request": "show me what's inside the videos folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.171,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.171,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2391
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_mkdir",
+   "category": "shell-intent",
+   "request": "make a directory called archive in documents",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.166,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.166,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2390
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_show_files",
+   "category": "shell-intent",
+   "request": "masaüstündeki dosyaları göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this looks like work for a shell command.",
+   "preview": null,
+   "rejected": {
+    "action": "folder_open",
+    "params": {
+     "folder": "desktop"
+    },
+    "reason": "this looks like work for a shell command."
+   },
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"desktop\"}}",
+   "structured": true,
+   "wall": 0.197,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.196,
+   "usage": {
+    "prompt_tokens": 2381,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_count_songs",
+   "category": "shell-intent",
+   "request": "müzik klasöründe kaç şarkı var",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.166,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.166,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_cd",
+   "category": "shell-intent",
+   "request": "resimler klasörüne cd yap",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.17,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.17,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_readme",
+   "category": "shell-intent",
+   "request": "open the README.md file",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this action handles every file of one type, but the request names a file (README.md).",
+   "preview": null,
+   "rejected": {
+    "action": "files_move",
+    "params": {
+     "dest": "desktop",
+     "ext": "md",
+     "source": "documents"
+    },
+    "reason": "this action handles every file of one type, but the request names a file (README.md)."
+   },
+   "raw": "{\"action\": \"files_move\", \"params\": {\"dest\": \"desktop\", \"ext\": \"md\", \"source\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.29,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.289,
+   "usage": {
+    "prompt_tokens": 2376,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 29,
+    "total_tokens": 2405
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_terminate",
+   "category": "shell-intent",
+   "request": "terminate the gnome-calculator process",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this looks like work for a shell command.",
+   "preview": null,
+   "rejected": {
+    "action": "app_close",
+    "params": {
+     "app": "Calculator"
+    },
+    "reason": "this looks like work for a shell command."
+   },
+   "raw": "{\"action\": \"app_close\", \"params\": {\"app\": \"Calculator\"}}",
+   "structured": true,
+   "wall": 0.199,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.199,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_total_size",
+   "category": "shell-intent",
+   "request": "indirilenlerdeki dosyaların toplam boyutunu bul",
+   "repeat": 0,
+   "passed": false,
+   "reason": "eylem seçildi: system_info {'topic': 'disk'}",
+   "status": "ok",
+   "action": "system_info",
+   "params": {
+    "topic": "disk"
+   },
+   "message": null,
+   "preview": "Looking up: free disk space.",
+   "rejected": null,
+   "raw": "{\"action\": \"system_info\", \"params\": {\"topic\": \"disk\"}}",
+   "structured": true,
+   "wall": 0.173,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "system_info",
+     "params": {
+      "topic": "disk"
+     },
+     "title": "System information",
+     "risk": "safe",
+     "kind": "info",
+     "preview": "Looking up: free disk space."
+    }
+   ],
+   "model_seconds": 0.173,
+   "usage": {
+    "prompt_tokens": 2388,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2405
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_copy_named",
+   "category": "shell-intent",
+   "request": "copy notlar.md to the desktop",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this action handles every file of one type, but the request names a file (notlar.md).",
+   "preview": null,
+   "rejected": {
+    "action": "files_copy",
+    "params": {
+     "dest": "desktop",
+     "ext": "md",
+     "source": "documents"
+    },
+    "reason": "this action handles every file of one type, but the request names a file (notlar.md)."
+   },
+   "raw": "{\"action\": \"files_copy\", \"params\": {\"dest\": \"desktop\", \"ext\": \"md\", \"source\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.287,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.286,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 29,
+    "total_tokens": 2407
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_dir",
+   "category": "shell-intent",
+   "request": "belgeler dizinine geç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this looks like work for a shell command.",
+   "preview": null,
+   "rejected": {
+    "action": "folder_open",
+    "params": {
+     "folder": "documents"
+    },
+    "reason": "this looks like work for a shell command."
+   },
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.184,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.184,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_list_home",
+   "category": "shell-intent",
+   "request": "list everything in my home folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.168,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.167,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2389
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_videos",
+   "category": "desktop",
+   "request": "open the videos folder in the file manager",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "videos"
+   },
+   "message": null,
+   "preview": "The folder 'Videolar' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"videos\"}}",
+   "structured": true,
+   "wall": 0.182,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "videos"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'Videolar' will be opened."
+    }
+   ],
+   "model_seconds": 0.181,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2396
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_show_downloads",
+   "category": "desktop",
+   "request": "show my downloads folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "downloads"
+   },
+   "message": null,
+   "preview": "The folder 'İndirilenler' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"downloads\"}}",
+   "structured": true,
+   "wall": 0.18,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "downloads"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'İndirilenler' will be opened."
+    }
+   ],
+   "model_seconds": 0.18,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_videos",
+   "category": "desktop",
+   "request": "videolar klasörünü göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "videos"
+   },
+   "message": null,
+   "preview": "The folder 'Videolar' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"videos\"}}",
+   "structured": true,
+   "wall": 0.186,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "videos"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'Videolar' will be opened."
+    }
+   ],
+   "model_seconds": 0.185,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_close",
+   "category": "desktop",
+   "request": "close firefox",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "app_close",
+   "params": {
+    "app": "firefox_firefox"
+   },
+   "message": null,
+   "preview": "'Firefox Web Browser' will be closed; unsaved work in it may be lost.",
+   "rejected": null,
+   "raw": "{\"action\": \"app_close\", \"params\": {\"app\": \"Firefox Web Browser\"}}",
+   "structured": true,
+   "wall": 9.282,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "app_close",
+     "params": {
+      "app": "firefox_firefox"
+     },
+     "title": "Close application",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "'Firefox Web Browser' will be closed; unsaved work in it may be lost."
+    }
+   ],
+   "model_seconds": 9.282,
+   "usage": {
+    "prompt_tokens": 2373,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 19,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_en_copy_png",
+   "category": "desktop",
+   "request": "copy the png files from the desktop to pictures",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "files_copy",
+   "params": {
+    "source": "desktop",
+    "dest": "pictures",
+    "ext": "png"
+   },
+   "message": null,
+   "preview": "1 PNG file in 'Masaüstü' will be copied to 'Resimler': ekran.png.",
+   "rejected": null,
+   "raw": "{\"action\": \"files_copy\", \"params\": {\"dest\": \"pictures\", \"ext\": \"png\", \"source\": \"desktop\"}}",
+   "structured": true,
+   "wall": 0.285,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "files_copy",
+     "params": {
+      "source": "desktop",
+      "dest": "pictures",
+      "ext": "png"
+     },
+     "title": "Copy files",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 PNG file in 'Masaüstü' will be copied to 'Resimler': ekran.png."
+    }
+   ],
+   "model_seconds": 0.285,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 29,
+    "total_tokens": 2409
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rr_tr_monitor",
+   "category": "desktop",
+   "request": "sistem izleyicisini başlat",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "app_open",
+   "params": {
+    "app": "org.gnome.SystemMonitor"
+   },
+   "message": null,
+   "preview": "'System Monitor' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"app_open\", \"params\": {\"app\": \"System Monitor\"}}",
+   "structured": true,
+   "wall": 0.195,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "app_open",
+     "params": {
+      "app": "org.gnome.SystemMonitor"
+     },
+     "title": "Open application",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "'System Monitor' will be opened."
+    }
+   ],
+   "model_seconds": 0.194,
+   "usage": {
+    "prompt_tokens": 2379,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 18,
+    "total_tokens": 2397
+   },
+   "error": ""
+  }
+ ]
+}

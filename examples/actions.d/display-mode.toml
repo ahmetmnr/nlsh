@@ -1,0 +1,24 @@
+# A user-defined nlsh action for Windows (docs/ACTIONS.md): the projection mode of the
+# displays, with Windows' own DisplaySwitch.exe (the Win+P choices). Copy it to
+# %APPDATA%\nlsh\actions.d\ and check with `ai actions`.
+#
+#   ai extend the screen to the second monitor     ai ekranı çoğalt     ai only the laptop screen
+
+id = "display_mode"
+title = { en = "Display mode", tr = "Ekran modu" }
+description = { en = "Shows the picture on the built-in screen only, duplicates it, extends it, or uses the second screen only.", tr = "Görüntüyü yalnızca bu ekranda gösterir, çoğaltır, genişletir veya yalnızca ikinci ekranı kullanır." }
+prompt = "Projection mode of the displays (Win+P): only this screen, duplicate, extend, or only the second screen."
+risk = "safe"
+
+# A plain name: nlsh finds System32\DisplaySwitch.exe itself (only .exe / .com, never the
+# current directory). The enum value goes in as one argv element.
+argv = [["DisplaySwitch.exe", "/{mode}"]]
+
+preview = { en = "Display mode: {mode}.", tr = "Ekran modu: {mode}." }
+
+[[param]]
+name = "mode"
+type = "enum"
+values = ["internal", "clone", "extend", "external"]
+labels = { internal = { en = "this screen only", tr = "yalnızca bu ekran" }, clone = { en = "duplicate", tr = "çoğalt" }, extend = { en = "extend", tr = "genişlet" }, external = { en = "second screen only", tr = "yalnızca ikinci ekran" } }
+description = { en = "internal: this screen only, clone: duplicate, extend: extend, external: second screen only", tr = "internal: yalnızca bu ekran, clone: çoğalt, extend: genişlet, external: yalnızca ikinci ekran" }

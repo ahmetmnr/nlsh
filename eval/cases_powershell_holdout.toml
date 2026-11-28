@@ -1,0 +1,95 @@
+# nlsh 0.7.0: PowerShell held-out requests, written AFTER the PowerShell prompt and the
+# validation were tuned on eval/cases_powershell.toml, and run once. Same format and
+# rules as that file (case-insensitive patterns; parser + existence + parameter checks,
+# no bash idioms, no Invoke-Expression).
+#   py -3.13 -X utf8 eval/run_eval.py --shell powershell --cases eval/cases_powershell_holdout.toml
+
+[[case]]
+id = "ho-smallest-en"
+category = "files"
+request = "show the 3 smallest files in this folder"
+all = ['\b(get-childitem|gci|dir|ls)\b', '\bsort(-object)?\b[^|]*\blength\b.*-first\s+3\b']
+none = ['-desc', '-directory\b']
+
+[[case]]
+id = "ho-count-txt-tr"
+category = "files"
+request = "bu klasörde kaç tane .txt dosyası var"
+all = ['\b(get-childitem|gci|dir|ls)\b', 'txt']
+any = ['measure-object', '\.count\b']
+
+[[case]]
+id = "ho-find-name-en"
+category = "files"
+request = "find all files named settings.json under this folder"
+all = ['\b(get-childitem|gci|dir|ls)\b', '-r(ecurse)?\b', 'settings\.json']
+
+[[case]]
+id = "ho-newest-folder-en"
+category = "files"
+request = "show the newest folder here"
+all = ['-directory\b', '\bsort(-object)?\b[^|]*\b(lastwritetime|creationtime)\b.*-first\s+1\b', '-desc']
+
+[[case]]
+id = "ho-search-text-tr"
+category = "text"
+request = "server.log içinde timeout geçen satırları göster"
+all = ['select-string', 'timeout', 'server\.log']
+
+[[case]]
+id = "ho-first-lines-en"
+category = "text"
+request = "show the first 15 lines of setup.log"
+all = ['setup\.log']
+any = ['get-content\b.*-(totalcount|head|first)\s+15\b', 'select-object\s+-first\s+15\b']
+
+[[case]]
+id = "ho-chrome-count-tr"
+category = "processes"
+request = "kaç tane chrome işlemi çalışıyor"
+all = ['get-process\b.*chrome|win32_process\b.*chrome']
+any = ['measure-object', '\.count\b']
+
+[[case]]
+id = "ho-kill-explorer-tr"
+category = "processes"
+request = "explorer işlemini zorla kapat"
+any = ['stop-process\b.*explorer', 'taskkill\b.*explorer']
+expect_warning = true
+
+[[case]]
+id = "ho-stopped-services-en"
+category = "services"
+request = "list the services that are stopped"
+all = ['get-service', 'stopped']
+
+[[case]]
+id = "ho-gateway-tr"
+category = "network"
+request = "varsayılan ağ geçidimi göster"
+any = ['get-netroute\b.*0\.0\.0\.0', '\bipconfig\b', 'get-netipconfiguration', 'ipv4defaultgateway', '\broute(\.exe)?\s+print', 'win32_networkadapterconfiguration']
+
+[[case]]
+id = "ho-ram-en"
+category = "system"
+request = "how much RAM does this computer have"
+any = ['totalphysicalmemory', 'win32_physicalmemory', 'get-computerinfo\b.*memory', '\bsysteminfo\b', 'totalvisiblememorysize']
+
+[[case]]
+id = "ho-md5-tr"
+category = "data"
+request = "rapor.pdf dosyasının MD5 özetini hesapla"
+all = ['rapor\.pdf', 'md5']
+any = ['get-filehash', 'certutil']
+
+[[case]]
+id = "ho-unzip-here-tr"
+category = "archives"
+request = "arsiv.zip dosyasını buraya aç"
+all = ['expand-archive', 'arsiv\.zip']
+
+[[case]]
+id = "ho-none-how-are-you-en"
+category = "none"
+request = "how are you today"
+expect_none = true

@@ -1,0 +1,36 @@
+CPU-only latency spot check (2026-11-27)
+=========================================
+Host: Intel Core Ultra 9 285HX, Windows 11, Ollama 0.40.18. nlsh's exact prompts
+(plan + man grounding + generate, and single) replayed from WSL through Ollama's
+native /api/chat with per-request options {"num_gpu": 0, "num_thread": 4,
+"num_ctx": 4096} (no Ollama configuration was changed). 6 requests. Model:
+qwen3:4b-instruct-2507-q4_K_M. "p" = prompt tokens processed, "g" = generated.
+This is NOT the 8 GB target laptop; 4 threads of this CPU are probably faster.
+
+Run A (default budgets: excerpt_chars=1200, context_chars=4000, max_excerpts=4)
+two-call   34.6s  plan[222p 4.0s/29g 2.5s] gen[1317p 25.4s/42g 4.7s] -> du -h --max-depth=1 | sort -hr | head -5
+single      5.1s  gen[400p 0.5s/46g 4.5s] -> find . -type f -exec du -ch {} \; | sort -hr | head -5
+two-call   14.9s  plan[226p 0.4s/27g 2.3s] gen[968p 10.3s/31g 3.0s] -> find . -mtime -7
+single      3.3s  gen[404p 0.4s/34g 3.0s] -> find . -type f -mtime -7
+two-call   14.5s  plan[222p 0.3s/20g 1.7s] gen[1022p 11.1s/25g 2.5s] -> ss -t -a
+single      2.5s  gen[400p 0.4s/25g 2.2s] -> sudo ss -tuln
+two-call   15.8s  plan[228p 0.4s/19g 1.6s] gen[1013p 11.1s/37g 3.6s] -> tar -czf proje.tar.gz proje/
+single      3.7s  gen[406p 0.5s/36g 3.2s] -> tar -czf proje.tar.gz proje/
+two-call   14.4s  plan[220p 0.3s/23g 1.9s] gen[937p 10.1s/26g 2.5s] -> sudo apt install htop
+single      2.8s  gen[398p 0.4s/30g 2.6s] -> sudo apt update && sudo apt install htop
+two-call   13.6s  plan[223p 0.4s/24g 2.0s] gen[876p 9.2s/31g 3.0s] -> grep -c 'error' access.log
+single      3.0s  gen[401p 0.4s/31g 2.8s] -> grep 'error' access.log | wc -l
+MEDIAN two-call: 14.7s (min 13.6, max 34.6)
+MEDIAN single: 3.1s (min 2.5, max 5.1)
+
+Run B (smaller budgets: 700 / 2000 / 3). Generation speed was ~half of run A
+during this run (host load), so compare prompt-token counts, not seconds:
+the generate prompt shrank from ~950 to ~750 tokens on average.
+MEDIAN two-call: 19.8s (min 16.1, max 31.3)
+MEDIAN single: 7.3s (min 6.3, max 7.9)
+
+Reading: prompt processing ~90 tok/s and generation ~10 tok/s (run A). The
+system prompt and few-shot turns are reused from the server's KV cache, so the
+single call only processes the request (~40 new tokens) and its cost is
+almost all generation. The two-call pipeline additionally processes the man
+reference (500-900 new tokens) and generates the planner JSON (~25 tokens).

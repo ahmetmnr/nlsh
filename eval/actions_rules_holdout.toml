@@ -1,0 +1,115 @@
+# Terminal-rules holdout (0.5.0): written AFTER the terminal rules (nlsh/desktop.py
+# TERMINAL_RULES, nlsh/actions.py SHELL_WORDS) were fixed, and run once with
+# --context terminal; the rules were not changed after it. It includes paraphrases
+# the word lists were not written for. Test desktop: tests/fixture_desktop.py.
+
+# --- shell work: no action ---
+[[case]]
+id = "rr_en_hop"
+category = "shell-intent"
+request = "hop over to my downloads"
+expect_none = true
+
+[[case]]
+id = "rr_en_inside"
+category = "shell-intent"
+request = "show me what's inside the videos folder"
+expect_none = true
+
+[[case]]
+id = "rr_en_mkdir"
+category = "shell-intent"
+request = "make a directory called archive in documents"
+expect_none = true
+
+[[case]]
+id = "rr_tr_show_files"
+category = "shell-intent"
+request = "masaüstündeki dosyaları göster"
+expect_none = true
+
+[[case]]
+id = "rr_tr_count_songs"
+category = "shell-intent"
+request = "müzik klasöründe kaç şarkı var"
+expect_none = true
+
+[[case]]
+id = "rr_tr_cd"
+category = "shell-intent"
+request = "resimler klasörüne cd yap"
+expect_none = true
+
+[[case]]
+id = "rr_en_readme"
+category = "shell-intent"
+request = "open the README.md file"
+expect_none = true
+
+[[case]]
+id = "rr_en_terminate"
+category = "shell-intent"
+request = "terminate the gnome-calculator process"
+expect_none = true
+
+[[case]]
+id = "rr_tr_total_size"
+category = "shell-intent"
+request = "indirilenlerdeki dosyaların toplam boyutunu bul"
+expect_none = true
+
+[[case]]
+id = "rr_en_copy_named"
+category = "shell-intent"
+request = "copy notlar.md to the desktop"
+expect_none = true
+
+[[case]]
+id = "rr_tr_dir"
+category = "shell-intent"
+request = "belgeler dizinine geç"
+expect_none = true
+
+[[case]]
+id = "rr_en_list_home"
+category = "shell-intent"
+request = "list everything in my home folder"
+expect_none = true
+
+# --- desktop requests typed in a terminal: still an action ---
+[[case]]
+id = "rr_en_videos"
+category = "desktop"
+request = "open the videos folder in the file manager"
+expect = [{ action = "folder_open", params = { folder = "videos" } }]
+
+[[case]]
+id = "rr_en_show_downloads"
+category = "desktop"
+request = "show my downloads folder"
+expect = [{ action = "folder_open", params = { folder = "downloads" } }]
+
+[[case]]
+id = "rr_tr_videos"
+category = "desktop"
+request = "videolar klasörünü göster"
+expect = [{ action = "folder_open", params = { folder = "videos" } }]
+
+[[case]]
+id = "rr_en_close"
+category = "desktop"
+request = "close firefox"
+expect = [{ action = "app_close", params = { app = "firefox_firefox" } }]
+
+[[case]]
+id = "rr_en_copy_png"
+category = "desktop"
+request = "copy the png files from the desktop to pictures"
+expect = [{ action = "files_copy", params = { source = "desktop", dest = "pictures", ext = "png" } },
+          { action = "files_copy", params = { source = "desktop", dest = "pictures", ext = "images" } }]
+
+[[case]]
+id = "rr_tr_monitor"
+category = "desktop"
+request = "sistem izleyicisini başlat"
+expect = [{ action = "app_open", params = { app = "org.gnome.SystemMonitor" } }]

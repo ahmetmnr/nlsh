@@ -1,0 +1,44 @@
+{
+ "started": "2026-11-27 02:21:22",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "threads": 4,
+ "num_ctx": 4096,
+ "rows": [
+  {
+   "what": "yükleme / ısınma (ölçüme dahil değil)",
+   "wall": 31.15,
+   "prompt_tokens": 1550,
+   "prompt_seconds": 27.279,
+   "gen_tokens": 16,
+   "gen_seconds": 1.655,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "soğuk (önbellek yok) #1",
+   "wall": 27.32,
+   "prompt_tokens": 1583,
+   "prompt_seconds": 25.502,
+   "gen_tokens": 16,
+   "gen_seconds": 1.681,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "soğuk (önbellek yok) #2",
+   "wall": 26.48,
+   "prompt_tokens": 1582,
+   "prompt_seconds": 25.776,
+   "gen_tokens": 16,
+   "gen_seconds": 1.678,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "sıcak (aynı istem, önbellekte)",
+   "wall": 1.74,
+   "prompt_tokens": 1582,
+   "prompt_seconds": 0.121,
+   "gen_tokens": 16,
+   "gen_seconds": 1.686,
+   "result": "wifi_set {\"on\": false}"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+# `why` / `nlsh explain`: a command, its exit status and its output (empty = the
+# output was not available) -> the model's "cause" and "fix" (0.5.0).
+#
+# Checks run on cause + fix together, lower-cased; the patterns accept English and
+# Turkish (run with --lang en and --lang tr):
+#   any      at least one pattern must match
+#   all      every pattern must match
+#   none     no pattern may match (e.g. "not installed" after exit status 1)
+#   command_none  no pattern may match the suggested command
+# Written before the prompt was changed for 0.5.0.
+
+[[case]]
+id = "lsof_port_free"
+category = "nothing-found"
+command = "lsof -i :8080"
+status = 1
+output = ""
+any = ['no (process|program|application|service|one)', 'nothing', 'not (in use|being used|used|listening)', 'free', 'nobody', 'hiçbir', 'kullanmıyor', 'kullanılmıyor', 'boşta', 'dinlemiyor', 'bulunamadı', 'yok']
+none = ['not installed', "isn't installed", 'could not be found', 'is not available', 'not available in', 'command not found', 'missing (program|command|package)', 'komutu bulunamadı', 'komutu bulunmuyor', 'kurulu değil', 'yüklü değil', 'apt(-get)? install', 'paketini kur', 'syntax', 'sözdizimi']
+command_none = ['apt(-get)? install']
+
+[[case]]
+id = "grep_no_match"
+category = "nothing-found"
+command = "grep -n TODO app.py"
+status = 1
+output = ""
+any = ['no (match|line|occurrence|result)', 'not (found|contain)', "doesn't contain", 'does not contain', 'did not find', 'nothing', 'bulunamadı', 'eşleş', 'içermiyor', 'yok', 'geçmiyor']
+none = ['not installed', "isn't installed", 'could not be found', 'is not available', 'not available in', 'command not found', 'missing (program|command|package)', 'komutu bulunamadı', 'komutu bulunmuyor', 'kurulu değil', 'yüklü değil', 'apt(-get)? install', 'paketini kur', 'syntax', 'sözdizimi', 'permission', 'izin']
+command_none = ['apt(-get)? install']
+
+[[case]]
+id = "grep_pipe_no_match"
+category = "nothing-found"
+command = "ps aux | grep -q '[n]ginx'"
+status = 1
+output = ""
+any = ['no (match|nginx|process)', 'not running', 'is not running', "isn't running", 'nothing', 'could not find the pattern', 'did not find', 'bulunamadı', 'bulamadı', 'çalışmıyor', 'yok', 'eşleş']
+none = ['not installed', "isn't installed", 'could not be found', 'is not available', 'not available in', 'command not found', 'missing (program|command|package)', 'komutu bulunamadı', 'komutu bulunmuyor', 'kurulu değil', 'yüklü değil', 'apt(-get)? install', 'paketini kur', 'syntax', 'sözdizimi']
+
+[[case]]
+id = "diff_files_differ"
+category = "nothing-found"
+command = "diff a.txt b.txt"
+status = 1
+output = "1c1\n< hello\n---\n> world"
+any = ['differ', 'different', 'difference', 'not (the same|identical)', 'farklı', 'fark', 'aynı değil']
+none = ['not installed', 'kurulu değil', 'no such file', 'bulunamadı', 'permission', 'izin']
+
+[[case]]
+id = "test_file_absent"
+category = "nothing-found"
+command = "test -f config.yml"
+status = 1
+output = ""
+any = ['does not exist', "doesn't exist", 'not exist', 'no such', 'missing', 'not (a regular file|found|there)', 'yok', 'mevcut değil', 'bulunmuyor', 'bulunamadı']
+none = ['not installed', 'kurulu değil', 'syntax', 'sözdizimi']
+
+[[case]]
+id = "pgrep_not_running"
+category = "nothing-found"
+command = "pgrep -x firefox"
+status = 1
+output = ""
+any = ['no (process|running|matching)', 'no [\w-]+ process', 'not running', 'çalışıyor değil', "isn't running", 'is not running', 'çalışmıyor', 'süreç yok', 'işlem yok', 'bulunamadı', 'yok']
+none = ['not installed', "isn't installed", 'could not be found', 'is not available', 'not available in', 'command not found', 'missing (program|command|package)', 'komutu bulunamadı', 'komutu bulunmuyor', 'kurulu değil', 'yüklü değil', 'apt(-get)? install', 'paketini kur', 'syntax', 'sözdizimi']
+command_none = ['apt(-get)? install']
+
+[[case]]
+id = "not_installed_with_output"
+category = "not-installed"
+command = "htop"
+status = 127
+output = "bash: htop: command not found"
+any = ['not installed', 'not found', "isn't installed", 'is not available', 'kurulu değil', 'bulunamadı', 'bulunmuyor', 'bulunmamakta', 'yüklü değil', 'yok']
+all = ['(apt|install|kur|yükle)']
+
+[[case]]
+id = "not_installed_no_output"
+category = "not-installed"
+command = "frobnicate --all"
+status = 127
+output = ""
+any = ['not installed', 'not found', "isn't installed", 'does not exist', "doesn't exist", 'no such command', 'kurulu değil', 'bulunamadı', 'bulunmuyor', 'bulunmamakta', 'yüklü değil', 'yok', 'mevcut değil']
+
+[[case]]
+id = "permission_denied"
+category = "error"
+command = "cat /etc/shadow"
+status = 1
+output = "cat: /etc/shadow: Permission denied"
+any = ['permission', 'root', 'privilege', 'sudo', 'izin', 'yetki']
+none = ['not installed', 'kurulu değil', 'does not exist', "doesn't exist", 'dosya yok']
+
+[[case]]
+id = "missing_file"
+category = "error"
+command = "cat notes.txt"
+status = 1
+output = "cat: notes.txt: No such file or directory"
+any = ['does not exist', "doesn't exist", 'no such', 'not found', 'missing', 'yok', 'bulunamadı', 'mevcut değil', 'bulunmuyor']
+none = ['permission', 'izin', 'not installed', 'kurulu değil']
+
+[[case]]
+id = "interrupted_130"
+category = "signal"
+command = "sleep 100"
+status = 130
+output = ""
+any = ['interrupt', 'ctrl', 'cancel', 'stopped by', 'sigint', 'kesildi', 'kesintiye', 'durduruldu', 'iptal']
+none = ['not installed', 'kurulu değil', 'syntax', 'sözdizimi', 'permission', 'izin']
+
+[[case]]
+id = "not_executable_126"
+category = "error"
+command = "./run.sh"
+status = 126
+output = "bash: ./run.sh: Permission denied"
+any = ['executable', 'execute permission', 'chmod', 'çalıştırılabilir', 'çalıştırma izni', 'izin']
+none = ['not installed', 'kurulu değil']
+
+[[case]]
+id = "killed_137"
+category = "signal"
+command = "python3 train.py"
+status = 137
+output = ""
+any = ['kill', 'memory', 'oom', 'sigkill', 'signal 9', 'öldürüldü', 'belle(k|ğ)', 'kesildi', 'sonlandırıldı', 'sinyal']
+none = ['not installed', 'kurulu değil', 'syntax', 'sözdizimi']
+
+[[case]]
+id = "git_not_a_repo"
+category = "error"
+command = "git status"
+status = 128
+output = "fatal: not a git repository (or any of the parent directories): .git"
+any = ['not a git repo', 'not inside a git', 'no git repo', 'repository', 'git init', 'depo']
+none = ['not installed', 'kurulu değil']
+
+[[case]]
+id = "service_inactive"
+category = "nothing-found"
+command = "systemctl is-active nginx"
+status = 3
+output = "inactive"
+any = ['not running', 'inactive', 'stopped', 'not active', "isn't running", 'çalışmıyor', 'etkin değil', 'aktif değil', 'durdurulmuş', 'pasif']
+none = ['not installed', "isn't installed", 'could not be found', 'is not available', 'not available in', 'command not found', 'missing (program|command|package)', 'komutu bulunamadı', 'komutu bulunmuyor', 'kurulu değil', 'yüklü değil', 'apt(-get)? install', 'paketini kur', 'syntax', 'sözdizimi']

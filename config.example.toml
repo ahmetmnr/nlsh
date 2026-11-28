@@ -1,0 +1,148 @@
+# nlsh configuration.
+#   Per user:    ~/.config/nlsh/config.toml   (install.sh copies this file there)
+#   System-wide: /etc/nlsh/config.toml        (the .deb package puts this file there)
+# Precedence (highest first): NLSH_<SETTING> environment variable > user file >
+# system file > built-in default. A file only needs the lines you want to change;
+# the values here are the same as the built-in defaults.
+# Environment variable examples: NLSH_MODEL=gemma3:4b, NLSH_ENDPOINT=http://127.0.0.1:8080/v1
+
+# OpenAI-compatible server (ends with .../v1). Ollama: http://localhost:11434/v1
+# llama.cpp llama-server: http://127.0.0.1:8080/v1
+endpoint = "http://localhost:11434/v1"
+
+# Model name (as Ollama calls it). For an 8 GB RAM machine without a GPU, pick a small model.
+model = "qwen3:4b-instruct-2507-q4_K_M"
+
+# If the server needs a key (usually empty for local servers).
+api_key = ""
+
+# Low temperature = consistent commands. Reply length (tokens) and timeout (seconds).
+temperature = 0.1
+max_tokens = 200
+timeout = 60
+
+# "two-call": the model first names candidate commands, excerpts from this machine's
+#             man pages are added, then the command is generated (more accurate, slower).
+# "single":   one call, no man pages (faster).
+pipeline = "two-call"
+
+# Ask the server for replies in JSON (Ollama and llama-server support it).
+json_mode = true
+
+# Explain automatically when a command run through nlsh returns a non-zero exit status.
+auto_explain = true
+
+# After other commands with a non-zero exit status, show a dim "To explain it: why" line.
+failure_hint = true
+
+# Shortcut that turns the line into a command in place (readline syntax). Default: Alt+Enter.
+# In Windows Terminal Alt+Enter toggles full screen; use e.g. "\C-x\C-n" (Ctrl+X Ctrl+N).
+hotkey = '\e\C-m'
+
+# How the suggestion reaches the command line.
+# "auto": if the terminal answers the status query (ESC[5n), the suggestion is written
+#         into the real readline line; otherwise nlsh switches to the "read" path by itself.
+# "read": always the old path (offered behind your prompt with read -e).
+# To try it in a single shell: export NLSH_PREFILL=read
+prefill = "auto"
+
+# PowerShell on Windows (0.7.0): the PSReadLine chords that turn the current line into a
+# command in place, comma-separated ("" turns them off). Windows Terminal and the console
+# window use Alt+Enter for full screen, so Ctrl+Alt+Enter is bound too; a chord that is
+# already bound in your PSReadLine is left alone.
+powershell_hotkey = "Alt+Enter,Ctrl+Alt+Enter"
+
+# User-interface language: "auto" (from the locale: LC_ALL / LC_MESSAGES / LANG), "en" or "tr".
+# The model's short explanations come in this language too; requests can be written in either language.
+lang = "auto"
+
+# Show a short note above the suggestion, and the stage timings.
+show_note = true
+show_timing = false
+
+# Limits of the man excerpts (characters): per command, in total, and at most how many commands.
+excerpt_chars = 1200
+context_chars = 4000
+max_excerpts = 4
+
+# man cache (empty = ~/.cache/nlsh)
+cache_dir = ""
+
+# --- Level 2: the nlshd service and desktop actions ---
+# "auto": use nlshd if its socket answers, otherwise connect to the model server directly.
+# "on": nlshd is required (error without it). "off": never use nlshd.
+daemon = "auto"
+
+# nlshd socket (empty = $XDG_RUNTIME_DIR/nlsh/nlshd.sock; the systemd unit uses this too).
+socket = ""
+
+# Model that selects desktop actions (empty = the "model" above).
+action_model = ""
+
+# Default GNOME shortcut for `nlsh shortcut install`.
+shortcut = "<Control><Alt>space"
+
+# How long the model stays in memory after the last request (sent to Ollama with every
+# request; Ollama's own setting is not touched). "30m", "1h", "300" (seconds),
+# "-1" (forever), "0" (unload at once), "" (the server's default; 5 minutes in Ollama).
+# The price: the model stays in RAM for this long (qwen3 4B with a 4096 context: ~3.2 GB).
+keep_alive = "30m"
+
+# nlshd pre-processes the action prompt (~2600 tokens in 0.5.0) while idle: when it starts,
+# when the window opens and when the installed applications change. On a machine without a
+# GPU this brings the first action down from ~34 s to ~2 s; the price is ~30 s of CPU use in
+# the background at that time.
+warmup = true
+
+# Explicit `nlsh <request>` / `ai <request>`: the action selector is asked first; if the
+# request is a defined desktop action it is handled like `nlsh do` (preview, confirmation
+# when needed), otherwise a shell command is suggested. false: always suggest a shell command.
+# A sentence typed directly on the line and Alt+Enter always give only a shell command.
+auto_action = true
+
+# A request that asks for several things ("switch to dark mode and set the volume to 30")
+# becomes up to 3 actions, previewed together; if one needs confirmation, the whole request
+# asks once. "auto": the list form is asked for only when the sentence looks compound
+# ("and", "then", "ve", "sonra", a comma); "always"; "off": always a single action.
+chain_actions = "auto"
+
+# Keep a journal of the last 50 actions (~/.local/state/nlsh/journal.json) for `ai history`
+# and `ai undo`, with what each reversible action changed (the previous theme, volume,
+# where moved files went, ...). false: no journal, no undo.
+history = true
+
+# Web address for the web_search action; {query} is replaced by the URL-encoded search.
+search_url = "https://duckduckgo.com/?q={query}"
+
+# User-defined actions: TOML files in ~/.config/nlsh/actions.d/ and /etc/nlsh/actions.d/
+# (docs/ACTIONS.md; examples under examples/actions.d/). `ai doctor` lists them.
+
+# --- Level 3: the .deb package ---
+# Once, in each user's first desktop session: add the GNOME shortcut and write the marked
+# nlsh block into ~/.bashrc (/etc/xdg/autostart, nlsh setup --first-login).
+# To turn it off system-wide, set it to false in /etc/nlsh/config.toml.
+first_login_setup = true
+
+# --- Voice control (0.6.0, optional; docs/VOICE.md) ---
+# `ai voice setup` downloads the speech engine (sherpa-onnx's sherpa-onnx-offline) and
+# a Whisper model, after asking, into ~/.local/share/nlsh-voice (Windows:
+# %LOCALAPPDATA%\nlsh-voice). Nothing of it is in the package. Speech is recognised on
+# this machine, offline.
+# The engine: empty = the one `ai voice setup` installed, else sherpa-onnx-offline or
+# whisper-cli (whisper.cpp) on PATH; or a path to one of them.
+voice_engine = ""
+
+# The model: "small" (375 MB download, ~0.7 GB RAM while it runs, English and Turkish),
+# "base" (160 MB, faster, weak in Turkish), or a path: a sherpa-onnx Whisper model
+# directory, or a ggml model file when voice_engine is a whisper-cli.
+# `ai voice setup --model base` downloads the other one.
+voice_model = "small"
+
+# The language you speak: "auto" (English or Turkish; detected for each request), "en"
+# or "tr". A fixed language is never misdetected (very short Turkish requests can be).
+voice_lang = "auto"
+
+# A recording stops on Enter, after this much quiet once you have spoken (seconds; 0: only
+# Enter), or after voice_max_seconds at the latest.
+voice_silence = 1.2
+voice_max_seconds = 15

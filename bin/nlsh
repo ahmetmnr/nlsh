@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# nlsh launcher: works from the source tree, from ~/.local/share/nlsh (through the
+# ~/.local/bin/nlsh symlink) and from the .deb (/usr/bin/nlsh -> /usr/share/nlsh/bin/nlsh).
+# Puts the package directory, not the current directory, on sys.path.
+import os
+import sys
+
+_root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+
+# Package and per-user install (install.sh) both present: the per-user one wins for
+# that user, whatever the entry point (GNOME shortcut, launcher, autostart...).
+# `setup` stays with the package (it is the package's own first-login step).
+if (_root.endswith("/usr/share/nlsh") and sys.argv[1:2] != ["setup"]
+        and not os.environ.get("NLSH_PACKAGE_ONLY")):
+    _data = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
+    _user = os.path.join(_data, "nlsh", "bin", "nlsh")
+    if os.access(_user, os.X_OK) and os.path.realpath(_user) != os.path.realpath(__file__):
+        os.execv(_user, [_user] + sys.argv[1:])
+
+if sys.path and sys.path[0] in ("", os.getcwd()):
+    sys.path.pop(0)
+sys.path.insert(0, _root)
+
+if sys.version_info < (3, 11):
+    from nlsh.i18n import _  # noqa: E402  (plain Python: imports on older versions too)
+    sys.stderr.write("nlsh: " + _("Python 3.11 or newer is needed.") + "\n")
+    sys.exit(1)
+
+from nlsh.cli import main  # noqa: E402
+
+sys.exit(main())

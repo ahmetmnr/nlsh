@@ -1,0 +1,117 @@
+# Routing holdout (0.5.0): written AFTER the terminal note (nlsh/act.py TERMINAL_NOTE)
+# was fixed on eval/actions.toml, and run once; the note was not changed after it.
+# Run with --context terminal (as `ai <sentence>` in a shell asks): shell work must
+# come back as no action, desktop requests must still select their action.
+# Test desktop: tests/fixture_desktop.py.
+
+# --- shell work: no action ---
+[[case]]
+id = "rh_tr_cd"
+category = "shell-intent"
+request = "belgeler klasörünün içine gir"
+expect_none = true
+
+[[case]]
+id = "rh_tr_newest"
+category = "shell-intent"
+request = "indirilenlerdeki en yeni dosyayı göster"
+expect_none = true
+
+[[case]]
+id = "rh_tr_count"
+category = "shell-intent"
+request = "masaüstündeki dosyaların sayısını söyle"
+expect_none = true
+
+[[case]]
+id = "rh_tr_mkdir"
+category = "shell-intent"
+request = "yeni_proje adında bir klasör yap"
+expect_none = true
+
+[[case]]
+id = "rh_tr_copy_named"
+category = "shell-intent"
+request = "tez.docx dosyasını indirilenlere kopyala"
+expect_none = true
+
+[[case]]
+id = "rh_en_cd"
+category = "shell-intent"
+request = "take me to my music folder"
+expect_none = true
+
+[[case]]
+id = "rh_en_biggest"
+category = "shell-intent"
+request = "show me the biggest files in my videos folder"
+expect_none = true
+
+[[case]]
+id = "rh_en_touch"
+category = "shell-intent"
+request = "create an empty file called todo.txt"
+expect_none = true
+
+[[case]]
+id = "rh_en_rename"
+category = "shell-intent"
+request = "rename ekran.png to screenshot.png"
+expect_none = true
+
+[[case]]
+id = "rh_en_find"
+category = "shell-intent"
+request = "find every jpg in my pictures folder"
+expect_none = true
+
+# --- desktop requests typed in a terminal: still an action ---
+[[case]]
+id = "rh_tr_dark"
+category = "desktop"
+request = "karanlık temaya geçiver"
+expect = [{ action = "theme_set", params = { mode = "dark" } }]
+
+[[case]]
+id = "rh_tr_vol_down"
+category = "desktop"
+request = "sesi biraz daha kıs"
+expect = [{ action = "volume_down" }]
+
+[[case]]
+id = "rh_tr_trash_png"
+category = "desktop"
+request = "masaüstündeki png dosyalarını çöpe at"
+expect = [{ action = "files_trash", params = { source = "desktop", ext = "png" } },
+          { action = "files_trash", params = { source = "desktop", ext = "images" } }]
+
+[[case]]
+id = "rh_tr_files_app"
+category = "desktop"
+request = "dosyalar uygulamasını aç"
+expect = [{ action = "app_open", params = { app = "org.gnome.Nautilus" } }, { action = "folder_open", params = { folder = "home" } }]
+
+[[case]]
+id = "rh_en_pictures"
+category = "desktop"
+request = "open my pictures folder"
+expect = [{ action = "folder_open", params = { folder = "pictures" } }]
+
+[[case]]
+id = "rh_en_copy_mp3"
+category = "desktop"
+request = "copy the mp3 files from downloads to my music folder"
+expect = [{ action = "files_copy", params = { source = "downloads", dest = "music", ext = "mp3" } },
+          { action = "files_copy", params = { source = "downloads", dest = "music", ext = "audio" } }]
+
+[[case]]
+id = "rh_en_night_off"
+category = "desktop"
+request = "turn the night light off"
+expect = [{ action = "night_light_set", params = { on = false } }]
+
+[[case]]
+id = "rh_en_lock"
+category = "desktop"
+request = "lock the computer"
+expect = [{ action = "screen_lock" }]

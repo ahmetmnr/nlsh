@@ -1,0 +1,819 @@
+{
+ "started": "2026-11-28 06:02:25",
+ "engine": "sherpa-onnx-offline.exe",
+ "kind": "sherpa-onnx",
+ "model": "whisper-small",
+ "lang": "auto",
+ "threads": 4,
+ "noise_snr_db": 10.0,
+ "platform": "win32",
+ "llm": "qwen3:4b-instruct-2507-q4_K_M",
+ "summary": {
+  "clips": 24,
+  "exact": 10,
+  "wer": 0.361,
+  "median_s": 1.761,
+  "max_s": 3.613,
+  "retried": 6,
+  "en": {
+   "clips": 12,
+   "exact": 10,
+   "wer": 0.085,
+   "typed_ok": 12,
+   "spoken_ok": 11
+  },
+  "tr": {
+   "clips": 12,
+   "exact": 0,
+   "wer": 0.771,
+   "typed_ok": 11,
+   "spoken_ok": 5
+  },
+  "typed_ok": 23,
+  "spoken_ok": 16
+ },
+ "records": [
+  {
+   "id": "en01",
+   "lang": "en",
+   "text": "Turn on dark mode.",
+   "heard": "Turn on Dark Mode.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.521,
+   "exact": true,
+   "errors": 0,
+   "words": 4,
+   "typed": {
+    "kind": "action",
+    "action": "theme_set",
+    "params": {
+     "mode": "dark"
+    },
+    "preview": "The dark theme will be applied.",
+    "wall": 2.235,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "theme_set",
+    "params": {
+     "mode": "dark"
+    },
+    "preview": "The dark theme will be applied.",
+    "wall": 2.252,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "text": "Set the volume to thirty percent.",
+   "heard": "sector volume to 30%",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.553,
+   "exact": false,
+   "errors": 2,
+   "words": 6,
+   "typed": {
+    "kind": "action",
+    "action": "volume_set",
+    "params": {
+     "level": 30
+    },
+    "preview": "The volume will be set to 30%.",
+    "wall": 2.244,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.82,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "text": "Mute the sound.",
+   "heard": "mute the sound",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.492,
+   "exact": true,
+   "errors": 0,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "volume_mute",
+    "params": {
+     "mute": true
+    },
+    "preview": "The sound will be muted.",
+    "wall": 2.313,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "volume_mute",
+    "params": {
+     "mute": true
+    },
+    "preview": "The sound will be muted.",
+    "wall": 2.259,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "text": "Open the downloads folder.",
+   "heard": "Open the Downloads folder. Open the Downloads folder.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.769,
+   "exact": false,
+   "errors": 4,
+   "words": 4,
+   "typed": {
+    "kind": "action",
+    "action": "folder_open",
+    "params": {
+     "folder": "downloads"
+    },
+    "preview": "The folder 'İndirilenler' will be opened.",
+    "wall": 2.251,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "folder_open",
+    "params": {
+     "folder": "downloads"
+    },
+    "preview": "The folder 'İndirilenler' will be opened.",
+    "wall": 2.215,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "text": "Lock the screen.",
+   "heard": "Lock the screen.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.537,
+   "exact": true,
+   "errors": 0,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "screen_lock",
+    "params": {},
+    "preview": "The screen will be locked.",
+    "wall": 2.214,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "screen_lock",
+    "params": {},
+    "preview": "The screen will be locked.",
+    "wall": 2.22,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "text": "Turn off the Wi-Fi.",
+   "heard": "Turn off the Wi-Fi.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.695,
+   "exact": true,
+   "errors": 0,
+   "words": 4,
+   "typed": {
+    "kind": "action",
+    "action": "wifi_set",
+    "params": {
+     "on": false
+    },
+    "preview": "Wi-Fi will be turned off.",
+    "wall": 2.239,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "wifi_set",
+    "params": {
+     "on": false
+    },
+    "preview": "Wi-Fi will be turned off.",
+    "wall": 2.246,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "text": "Search the web for cheap flights to Berlin.",
+   "heard": "Search the web for cheap flights to Berlin.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.761,
+   "exact": true,
+   "errors": 0,
+   "words": 8,
+   "typed": {
+    "kind": "action",
+    "action": "web_search",
+    "params": {
+     "query": "cheap flights to Berlin"
+    },
+    "preview": "The web will be searched for “cheap flights to Berlin”.",
+    "wall": 2.462,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "web_search",
+    "params": {
+     "query": "cheap flights to Berlin"
+    },
+    "preview": "The web will be searched for “cheap flights to Berlin”.",
+    "wall": 2.252,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "text": "How much free disk space do I have?",
+   "heard": "How much free disk space do I have?",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.683,
+   "exact": true,
+   "errors": 0,
+   "words": 8,
+   "typed": {
+    "kind": "action",
+    "action": "system_info",
+    "params": {
+     "topic": "disk"
+    },
+    "preview": "Looking up: free disk space.",
+    "wall": 2.232,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "system_info",
+    "params": {
+     "topic": "disk"
+    },
+    "preview": "Looking up: free disk space.",
+    "wall": 2.205,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en09",
+   "lang": "en",
+   "text": "Open github.com in the browser.",
+   "heard": "Open github.com in the browser.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.795,
+   "exact": true,
+   "errors": 0,
+   "words": 6,
+   "typed": {
+    "kind": "action",
+    "action": "url_open",
+    "params": {
+     "url": "https://github.com"
+    },
+    "preview": "https://github.com will be opened in the browser.",
+    "wall": 2.257,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "url_open",
+    "params": {
+     "url": "https://github.com"
+    },
+    "preview": "https://github.com will be opened in the browser.",
+    "wall": 2.234,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en10",
+   "lang": "en",
+   "text": "Show the ten largest files in this folder.",
+   "heard": "show the 10 largest files in this folder.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.683,
+   "exact": true,
+   "errors": 0,
+   "words": 8,
+   "typed": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "du -a | sort -nr | tail -10",
+    "wall": 6.96,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "du -a | sort -nr | tail -10",
+    "wall": 6.932,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en11",
+   "lang": "en",
+   "text": "Move the PDF files from Downloads to Documents.",
+   "heard": "Move the PDF files from downloads to documents.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.711,
+   "exact": true,
+   "errors": 0,
+   "words": 8,
+   "typed": {
+    "kind": "action",
+    "action": "files_move",
+    "params": {
+     "source": "downloads",
+     "dest": "documents",
+     "ext": "pdf"
+    },
+    "preview": "2 PDF files in 'İndirilenler' will be moved to 'Belgeler': fatura.PDF, rapor.pdf.",
+    "wall": 2.387,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "files_move",
+    "params": {
+     "source": "downloads",
+     "dest": "documents",
+     "ext": "pdf"
+    },
+    "preview": "2 PDF files in 'İndirilenler' will be moved to 'Belgeler': fatura.PDF, rapor.pdf.",
+    "wall": 2.349,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "en12",
+   "lang": "en",
+   "text": "Remind me in ten minutes to check the oven.",
+   "heard": "Remind me in 10 minutes to check the oven.",
+   "detected": "en",
+   "retried": false,
+   "seconds": 1.747,
+   "exact": true,
+   "errors": 0,
+   "words": 9,
+   "typed": {
+    "kind": "action",
+    "action": "reminder_add",
+    "params": {
+     "minutes": 10,
+     "text": "check the oven"
+    },
+    "preview": "A reminder will be shown in 10 minutes (06:10): “check the oven”.",
+    "wall": 2.314,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "reminder_add",
+    "params": {
+     "minutes": 10,
+     "text": "check the oven"
+    },
+    "preview": "A reminder will be shown in 10 minutes (06:10): “check the oven”.",
+    "wall": 2.301,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "tr01",
+   "lang": "tr",
+   "text": "Karanlık moda geç.",
+   "heard": "Karanlık mu da geçirir.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.32,
+   "exact": false,
+   "errors": 3,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "theme_set",
+    "params": {
+     "mode": "dark"
+    },
+    "preview": "The dark theme will be applied.",
+    "wall": 2.357,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "theme_set",
+    "params": {
+     "mode": "dark"
+    },
+    "preview": "The dark theme will be applied.",
+    "wall": 2.228,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "tr02",
+   "lang": "tr",
+   "text": "Sesi yüzde elliye ayarla.",
+   "heard": "Sesimizde elini ayarlı.",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 1.711,
+   "exact": false,
+   "errors": 4,
+   "words": 4,
+   "typed": {
+    "kind": "action",
+    "action": "volume_set",
+    "params": {
+     "level": 50
+    },
+    "preview": "The volume will be set to 50%.",
+    "wall": 2.251,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.705,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr03",
+   "lang": "tr",
+   "text": "Ekranı kilitle.",
+   "heard": "Ekranı kilitli.",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 1.582,
+   "exact": false,
+   "errors": 1,
+   "words": 2,
+   "typed": {
+    "kind": "action",
+    "action": "screen_lock",
+    "params": {},
+    "preview": "The screen will be locked.",
+    "wall": 2.247,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "screen_lock",
+    "params": {},
+    "preview": "The screen will be locked.",
+    "wall": 2.187,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "tr04",
+   "lang": "tr",
+   "text": "İndirilenler klasörünü aç.",
+   "heard": "İngilizlemler basörünü aç.",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 1.735,
+   "exact": false,
+   "errors": 2,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "folder_open",
+    "params": {
+     "folder": "downloads"
+    },
+    "preview": "The folder 'İndirilenler' will be opened.",
+    "wall": 2.323,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.691,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr05",
+   "lang": "tr",
+   "text": "Sesi tamamen kapat.",
+   "heard": "Çin sisteminden kapat.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.22,
+   "exact": false,
+   "errors": 2,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "volume_mute",
+    "params": {
+     "mute": true
+    },
+    "preview": "The sound will be muted.",
+    "wall": 2.473,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.704,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr06",
+   "lang": "tr",
+   "text": "Bluetooth'u aç.",
+   "heard": "İzlemenizle.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.189,
+   "exact": false,
+   "errors": 2,
+   "words": 2,
+   "typed": {
+    "kind": "action",
+    "action": "bluetooth_set",
+    "params": {
+     "on": true
+    },
+    "preview": "Bluetooth will be turned on.",
+    "wall": 2.497,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.732,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr07",
+   "lang": "tr",
+   "text": "Gece ışığını aç.",
+   "heard": "Yedim şu noche.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.125,
+   "exact": false,
+   "errors": 3,
+   "words": 3,
+   "typed": {
+    "kind": "action",
+    "action": "night_light_set",
+    "params": {
+     "on": true
+    },
+    "preview": "Night Light will be turned on.",
+    "wall": 2.539,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.708,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr08",
+   "lang": "tr",
+   "text": "İnternette İstanbul hava durumunu ara.",
+   "heard": "İnternette İslam'ın hava dilinilara.",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 1.822,
+   "exact": false,
+   "errors": 3,
+   "words": 5,
+   "typed": {
+    "kind": "action",
+    "action": "web_search",
+    "params": {
+     "query": "İstanbul hava durumu"
+    },
+    "preview": "The web will be searched for “İstanbul hava durumu”.",
+    "wall": 2.314,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "web_search",
+    "params": {
+     "query": "İslam'ın hava dilinilara"
+    },
+    "preview": "The web will be searched for “İslam'ın hava dilinilara”.",
+    "wall": 2.335,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "tr09",
+   "lang": "tr",
+   "text": "Bu klasördeki en büyük on dosyayı göster.",
+   "heard": "bu klasoziki en iyi ondokşeyi göster.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.613,
+   "exact": false,
+   "errors": 4,
+   "words": 7,
+   "typed": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "find . -type f -exec ls -l {} \\; | sort -k5,5nr | tail -10",
+    "wall": 7.169,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "ls -S | tail -10",
+    "wall": 6.947,
+    "passed": true,
+    "reason": ""
+   }
+  },
+  {
+   "id": "tr10",
+   "lang": "tr",
+   "text": "Diskte ne kadar boş yer kaldı?",
+   "heard": "(Ses",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 1.878,
+   "exact": false,
+   "errors": 6,
+   "words": 6,
+   "typed": {
+    "kind": "action",
+    "action": "system_info",
+    "params": {
+     "topic": "disk"
+    },
+    "preview": "Looking up: free disk space.",
+    "wall": 2.303,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.611,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr11",
+   "lang": "tr",
+   "text": "İndirilenlerdeki PDF dosyalarını belgelere taşı.",
+   "heard": "İngilizlemler bir kife, HZP dosyalarını belirlere taşıyor.",
+   "detected": "tr",
+   "retried": false,
+   "seconds": 2.146,
+   "exact": false,
+   "errors": 6,
+   "words": 5,
+   "typed": {
+    "kind": "action",
+    "action": "files_move",
+    "params": {
+     "source": "downloads",
+     "dest": "documents",
+     "ext": "pdf"
+    },
+    "preview": "2 PDF files in 'İndirilenler' will be moved to 'Belgeler': fatura.PDF, rapor.pdf.",
+    "wall": 2.395,
+    "passed": true,
+    "reason": ""
+   },
+   "spoken": {
+    "kind": "shell",
+    "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+    "command": "",
+    "wall": 6.876,
+    "passed": false,
+    "reason": "no action: I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions)."
+   }
+  },
+  {
+   "id": "tr12",
+   "lang": "tr",
+   "text": "On dakika sonra çayı hatırlat.",
+   "heard": "10 dakika sonra çayı hazırlar.",
+   "detected": "tr",
+   "retried": true,
+   "seconds": 3.612,
+   "exact": false,
+   "errors": 1,
+   "words": 5,
+   "typed": {
+    "kind": "action",
+    "action": "reminder_add",
+    "params": {
+     "minutes": 60,
+     "text": "çayı"
+    },
+    "preview": "A reminder will be shown in 60 minutes (07:02): “çayı”.",
+    "wall": 2.503,
+    "passed": false,
+    "reason": "reminder_add {\"minutes\": 60, \"text\": \"çayı\"}"
+   },
+   "spoken": {
+    "kind": "action",
+    "action": "reminder_add",
+    "params": {
+     "minutes": 10,
+     "text": "çayı hazırla"
+    },
+    "preview": "A reminder will be shown in 10 minutes (06:12): “çayı hazırla”.",
+    "wall": 2.342,
+    "passed": true,
+    "reason": ""
+   }
+  }
+ ]
+}

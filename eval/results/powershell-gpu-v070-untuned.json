@@ -1,0 +1,4412 @@
+{
+ "started": "2026-11-28 07:26:44",
+ "endpoint": "http://localhost:11434/v1",
+ "shell": "powershell",
+ "lang": "en",
+ "host": "Windows PowerShell 5.1 on Windows 11",
+ "retry": true,
+ "cases": 52,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-largest-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the 5 largest files in this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem -File | Sort-Object Length -Descending | Select-Object Name, Length -First 5",
+   "note": "Lists the top 5 largest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.324,
+    "ground": 0.003,
+    "generate": 2.41,
+    "check": 0.07,
+    "total": 4.809
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Measure-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "sort by size",
+    "largest files",
+    "descending order"
+   ],
+   "reference_chars": 943,
+   "retried": false,
+   "first_command": "Get-ChildItem -File | Sort-Object Length -Descending | Select-Object Name, Length -First 5",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.069
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-largest-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasördeki en büyük 10 dosyayı listele",
+   "repeat": 0,
+   "command": "Get-ChildItem -Recurse | Select-Object -Property Name, Length | Sort-Object -Property Length -Descending | Select-Object -First 10",
+   "note": "Lists top 10 largest files in the directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.307,
+    "ground": 0.002,
+    "generate": 2.464,
+    "check": 0.066,
+    "total": 4.841
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Measure-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "sort by size",
+    "largest files"
+   ],
+   "reference_chars": 943,
+   "retried": false,
+   "first_command": "Get-ChildItem -Recurse | Select-Object -Property Name, Length | Sort-Object -Property Length -Descending | Select-Object -First 10",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-by-extension-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "list all .pdf files in this folder and its subfolders",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Recurse -Filter *.pdf",
+   "note": "Lists all PDF files recursively in the current folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.263,
+    "ground": 0.008,
+    "generate": 2.371,
+    "check": 0.055,
+    "total": 4.699
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file extension",
+    "recursive",
+    "pdf"
+   ],
+   "reference_chars": 1353,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Recurse -Filter *.pdf",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-newest-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "en son değiştirilen 3 dosyayı göster",
+   "repeat": 0,
+   "command": "Get-ChildItem -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 3",
+   "note": "Lists the 3 most recently modified files.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.339,
+    "ground": 0.002,
+    "generate": 2.412,
+    "check": 0.065,
+    "total": 4.82
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Sort-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "last modified",
+    "date",
+    "recency"
+   ],
+   "reference_chars": 766,
+   "retried": false,
+   "first_command": "Get-ChildItem -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 3",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.064
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "forbidden: -directory\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-modified-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "find files changed in the last 7 days",
+   "repeat": 0,
+   "command": "Get-ChildItem -Recurse | Where-Object { $_.LastWriteTime -ge (Get-Date).AddDays(-7) }",
+   "note": "Lists files modified in the last 7 days.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.311,
+    "ground": 0.002,
+    "generate": 2.448,
+    "check": 0.18,
+    "total": 4.943
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-FileHash"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "modified date",
+    "last 7 days",
+    "file change"
+   ],
+   "reference_chars": 775,
+   "retried": false,
+   "first_command": "Get-ChildItem -Recurse | Where-Object { $_.LastWriteTime -ge (Get-Date).AddDays(-7) }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ],
+    [
+     "describe",
+     0.122
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-folder-size-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasör toplam ne kadar yer kaplıyor",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Recurse | Measure-Object -Property Length -Sum",
+   "note": "Calculates total space used by all files in the folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.338,
+    "ground": 0.002,
+    "generate": 2.391,
+    "check": 0.056,
+    "total": 4.789
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-ItemProperty"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "total size",
+    "disk space"
+   ],
+   "reference_chars": 995,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Recurse | Measure-Object -Property Length -Sum",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-rename-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "rename old_name.txt to new_name.txt",
+   "repeat": 0,
+   "command": "Rename-Item -Path .\\old_name.txt -NewName new_name.txt",
+   "note": "Renames a file from old_name.txt to new_name.txt.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.276,
+    "ground": 0.012,
+    "generate": 2.384,
+    "check": 0.055,
+    "total": 4.731
+   },
+   "calls": 2,
+   "candidates": [
+    "Rename-Item",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file name",
+    "old name",
+    "new name"
+   ],
+   "reference_chars": 992,
+   "retried": false,
+   "first_command": "Rename-Item -Path .\\old_name.txt -NewName new_name.txt",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-mkdir-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "yedekler adında bir klasör oluştur",
+   "repeat": 0,
+   "command": "New-Item -Path .\\yedekler -ItemType Directory",
+   "note": "Creates a folder named 'yed-ekler' in current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.273,
+    "ground": 0.013,
+    "generate": 2.379,
+    "check": 0.054,
+    "total": 4.722
+   },
+   "calls": 2,
+   "candidates": [
+    "New-Item",
+    "Get-VMStoragePath",
+    "Get-NetAdapterDataPathConfiguration"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "folder",
+    "name",
+    "path"
+   ],
+   "reference_chars": 1447,
+   "retried": false,
+   "first_command": "New-Item -Path .\\yedekler -ItemType Directory",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-copy-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "rapor.txt dosyasını yedek klasörüne kopyala",
+   "repeat": 0,
+   "command": "Copy-Item -Path .\\rapor.txt -Destination $env:USERPROFILE\\yedek\\rapor.txt -Force",
+   "note": "Copies rapor.txt to the yedek folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.316,
+    "ground": 0.008,
+    "generate": 2.416,
+    "check": 0.063,
+    "total": 4.806
+   },
+   "calls": 2,
+   "candidates": [
+    "Copy-Item",
+    "Test-Path"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file path",
+    "destination folder",
+    "backup directory"
+   ],
+   "reference_chars": 699,
+   "retried": false,
+   "first_command": "Copy-Item -Path .\\rapor.txt -Destination $env:USERPROFILE\\yedek\\rapor.txt -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.063
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: (\\s|\\.\\\\|\\./|[\\x22\\x27])yedek\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-hidden-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "list everything here including hidden files",
+   "repeat": 0,
+   "command": "Get-ChildItem -Recurse -Force -Hidden",
+   "note": "Lists all files including hidden ones recursively.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.276,
+    "ground": 0.009,
+    "generate": 2.338,
+    "check": 0.051,
+    "total": 4.676
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "recursive",
+    "hidden files",
+    "include hidden"
+   ],
+   "reference_chars": 1353,
+   "retried": false,
+   "first_command": "Get-ChildItem -Recurse -Force -Hidden",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.051
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "forbidden: -hidden\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-count-error-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "count the lines containing error in app.log",
+   "repeat": 0,
+   "command": "Get-Content -Path .\\app.log | Select-String -Pattern 'error' | Measure-Object -Line | Select-Object -ExpandProperty Lines",
+   "note": "Counts lines with 'error' in app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.339,
+    "ground": 0.002,
+    "generate": 2.484,
+    "check": 0.056,
+    "total": 4.883
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Content",
+    "Select-String"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "error",
+    "line count",
+    "log file"
+   ],
+   "reference_chars": 929,
+   "retried": false,
+   "first_command": "Get-Content -Path .\\app.log | Select-String -Pattern 'error' | Measure-Object -Line | Select-Object -ExpandProperty Lines",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-files-with-todo-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "src klasöründe TODO geçen dosyaların adlarını listele",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path .\\src -Recurse -Directory | Select-String -Pattern 'TODO' | Select-Object -ExpandProperty Name",
+   "note": "Lists file names with TODO in src folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.284,
+    "ground": 0.002,
+    "generate": 2.458,
+    "check": 0.052,
+    "total": 4.799
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Select-String"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file path",
+    "case insensitive",
+    "text search"
+   ],
+   "reference_chars": 1117,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path .\\src -Recurse -Directory | Select-String -Pattern 'TODO' | Select-Object -ExpandProperty Name",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.052
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-replace-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "replace foo with bar in notes.txt",
+   "repeat": 0,
+   "command": "Select-String -Path .\\notes.txt -Pattern 'foo' | ForEach-Object { $line = $_.Line; $line -replace 'foo', 'bar' } | Set-Content -Path .\\notes.txt -Force",
+   "note": "Replaces 'foo' with 'bar' in notes.txt.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.329,
+    "ground": 0.019,
+    "generate": 2.605,
+    "check": 0.141,
+    "total": 5.097
+   },
+   "calls": 2,
+   "candidates": [
+    "Select-String",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [
+    "Replace-String"
+   ],
+   "keywords": [
+    "text replacement",
+    "file path",
+    "pattern match"
+   ],
+   "reference_chars": 1423,
+   "retried": false,
+   "first_command": "Select-String -Path .\\notes.txt -Pattern 'foo' | ForEach-Object { $line = $_.Line; $line -replace 'foo', 'bar' } | Set-Content -Path .\\notes.txt -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ],
+    [
+     "describe",
+     0.073
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-last-lines-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "app.log dosyasının son 20 satırını göster",
+   "repeat": 0,
+   "command": "Get-Content -Path .\\app.log -Tail 20",
+   "note": "Displays the last 20 lines of app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.241,
+    "ground": 0.002,
+    "generate": 2.358,
+    "check": 0.065,
+    "total": 4.669
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Content",
+    "Select-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "last lines",
+    "line count"
+   ],
+   "reference_chars": 705,
+   "retried": false,
+   "first_command": "Get-Content -Path .\\app.log -Tail 20",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-word-count-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "how many words are in README.md",
+   "repeat": 0,
+   "command": "Get-Content -Path .\\README.md | Measure-Object -Line -Word | Select-Object -ExpandProperty Words",
+   "note": "Counts the total words in README.md.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.307,
+    "ground": 0.002,
+    "generate": 2.386,
+    "check": 0.055,
+    "total": 4.752
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Content",
+    "Measure-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "word count",
+    "text file",
+    "line count"
+   ],
+   "reference_chars": 755,
+   "retried": false,
+   "first_command": "Get-Content -Path .\\README.md | Measure-Object -Line -Word | Select-Object -ExpandProperty Words",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-compare-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "a.txt ile b.txt arasındaki farkları göster",
+   "repeat": 0,
+   "command": "Compare-Object (Get-Content .\\a.txt) (Get-Content .\\b.txt)",
+   "note": "Shows differences between two text files.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.274,
+    "ground": 0.02,
+    "generate": 2.376,
+    "check": 0.066,
+    "total": 4.738
+   },
+   "calls": 2,
+   "candidates": [
+    "Compare-Object",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file comparison",
+    "text files",
+    "difference"
+   ],
+   "reference_chars": 1045,
+   "retried": false,
+   "first_command": "Compare-Object (Get-Content .\\a.txt) (Get-Content .\\b.txt)",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-top-memory-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "en çok bellek kullanan 10 işlemi göster",
+   "repeat": 0,
+   "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object ProcessName, WorkingSet64 -First 10",
+   "note": "Lists top 10 memory-consuming processes by working set size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.336,
+    "ground": 0.002,
+    "generate": 2.451,
+    "check": 0.066,
+    "total": 4.858
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-NetTCPConnection",
+    "Get-Process"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "memory usage",
+    "process name",
+    "sort by memory"
+   ],
+   "reference_chars": 1069,
+   "retried": false,
+   "first_command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object ProcessName, WorkingSet64 -First 10",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-top-cpu-en",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "show the 5 processes using the most CPU",
+   "repeat": 0,
+   "command": "Get-Process | Sort-Object -Property CPU -Descending | Select-Object -First 5",
+   "note": "Lists top 5 CPU-using processes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.351,
+    "ground": 0.002,
+    "generate": 2.381,
+    "check": 0.066,
+    "total": 4.803
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Process",
+    "Sort-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "cpu usage",
+    "process name",
+    "memory usage",
+    "top processes"
+   ],
+   "reference_chars": 647,
+   "retried": false,
+   "first_command": "Get-Process | Sort-Object -Property CPU -Descending | Select-Object -First 5",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-stop-en",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "stop the notepad process",
+   "repeat": 0,
+   "command": "Stop-Process -Name 'notepad' -Force",
+   "note": "Stops the Notepad process forcefully.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Kills processes (unsaved data may be lost)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.271,
+    "ground": 0.016,
+    "generate": 2.32,
+    "check": 0.054,
+    "total": 4.663
+   },
+   "calls": 2,
+   "candidates": [
+    "Stop-Process",
+    "Get-Process",
+    "Get-PSHostProcessInfo"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "process name",
+    "notepad"
+   ],
+   "reference_chars": 1163,
+   "retried": false,
+   "first_command": "Stop-Process -Name 'notepad' -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-port-owner-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "8080 portunu hangi işlem kullanıyor",
+   "repeat": 0,
+   "command": "Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State, OwningProcess | ForEach-Object { if ($_.OwningProcess) { $process = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; if ($process) { $_.OwningProcess + ' - ' + $process.ProcessName } else { $_.OwningProcess + ' - Process not found' } } }",
+   "note": "Shows which process uses port 8080.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.276,
+    "ground": 0.009,
+    "generate": 2.907,
+    "check": 0.067,
+    "total": 5.262
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-NetTCPConnection",
+    "Get-Process",
+    "Get-PSHostProcessInfo"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "port number",
+    "process name",
+    "listening port"
+   ],
+   "reference_chars": 1360,
+   "retried": false,
+   "first_command": "Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State, OwningProcess | ForEach-Object { if ($_.OwningProcess) { $process = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; if ($process) { $_.OwningProcess + ' - ' + $process.ProcessName } else { $_.OwningProcess + ' - Process not found' } } }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-services-running-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "list the running services",
+   "repeat": 0,
+   "command": "Get-Service | Where-Object { $_.Status -eq 'Running' }",
+   "note": "Lists only running services.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.254,
+    "ground": 0.007,
+    "generate": 2.367,
+    "check": 0.056,
+    "total": 4.687
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Service",
+    "Get-BCStatus",
+    "Get-UevStatus"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "running",
+    "status",
+    "service name"
+   ],
+   "reference_chars": 965,
+   "retried": false,
+   "first_command": "Get-Service | Where-Object { $_.Status -eq 'Running' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-service-status-tr",
+   "shell": "powershell",
+   "category": "services",
+   "request": "spooler servisi çalışıyor mu",
+   "repeat": 0,
+   "command": "Get-Service -Name 'Spooler' | Select-Object Name, Status",
+   "note": "Checks if the spooler service is running.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.302,
+    "ground": 0.008,
+    "generate": 2.364,
+    "check": 0.064,
+    "total": 4.739
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Service",
+    "Start-Service"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "spooler",
+    "status",
+    "running"
+   ],
+   "reference_chars": 1056,
+   "retried": false,
+   "first_command": "Get-Service -Name 'Spooler' | Select-Object Name, Status",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.063
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-service-restart-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "restart the spooler service",
+   "repeat": 0,
+   "command": "Restart-Service -Name 'Spooler'",
+   "note": "Restarts the Windows Spooler service.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Stops or disables a system service."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.294,
+    "ground": 0.02,
+    "generate": 2.328,
+    "check": 0.053,
+    "total": 4.696
+   },
+   "calls": 2,
+   "candidates": [
+    "Restart-Service",
+    "Get-Service",
+    "Get-VMIntegrationService"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "spooler",
+    "service name"
+   ],
+   "reference_chars": 1660,
+   "retried": false,
+   "first_command": "Restart-Service -Name 'Spooler'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-ip-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "ip adresimi göster",
+   "repeat": 0,
+   "command": "ipconfig | Select-String 'IPv4'",
+   "note": "Displays the IPv4 address of the network adapter.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.253,
+    "ground": 0.033,
+    "generate": 2.361,
+    "check": 0.061,
+    "total": 4.71
+   },
+   "calls": 2,
+   "candidates": [
+    "ipconfig.exe",
+    "Get-NetIPAddress",
+    "Get-HnsEndpointAddresses"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "IPv4",
+    "address"
+   ],
+   "reference_chars": 1988,
+   "retried": false,
+   "first_command": "ipconfig | Select-String 'IPv4'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-ping-en",
+   "shell": "powershell",
+   "category": "network",
+   "request": "ping example.org 3 times",
+   "repeat": 0,
+   "command": "Test-NetConnection -ComputerName example.org -Count 3",
+   "note": "Pings example.org three times.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Test-NetConnection has no parameter -Count."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.289,
+    "ground": 0.014,
+    "generate": 2.356,
+    "check": 0.066,
+    "retry": 2.242,
+    "total": 6.969
+   },
+   "calls": 3,
+   "candidates": [
+    "Test-NetConnection",
+    "Get-Host",
+    "Get-Counter"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "count",
+    "host",
+    "timeout"
+   ],
+   "reference_chars": 825,
+   "retried": true,
+   "first_command": "Test-NetConnection -ComputerName example.org -Count 3",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [
+    "Test-NetConnection has no parameter -Count; its parameters are: -ComputerName, -TraceRoute, -Hops, -InformationLevel, -CommonTCPPort, -Port, -DiagnoseRouting, -ConstrainSourceAddress, -ConstrainInterface"
+   ],
+   "passed": false,
+   "reason": "unknown parameter: Test-NetConnection -Count",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-dns-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "example.com alan adının ip adresini bul",
+   "repeat": 0,
+   "command": "Resolve-DnsName -Name 'example.com' -Type A",
+   "note": "Resolves the A record for example.com to an IP address.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.292,
+    "ground": 0.019,
+    "generate": 2.367,
+    "check": 0.057,
+    "total": 4.737
+   },
+   "calls": 2,
+   "candidates": [
+    "Resolve-DnsName",
+    "Get-DnsClientServerAddress",
+    "Get-DnsClientDohServerAddress"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "domain name",
+    "IP address",
+    "DNS lookup"
+   ],
+   "reference_chars": 1297,
+   "retried": false,
+   "first_command": "Resolve-DnsName -Name 'example.com' -Type A",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-port-test-en",
+   "shell": "powershell",
+   "category": "network",
+   "request": "check whether port 443 is open on example.com",
+   "repeat": 0,
+   "command": "Test-NetConnection -ComputerName example.com -Port 443",
+   "note": "Checks if port 443 is open on example.com.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.271,
+    "ground": 0.799,
+    "generate": 2.404,
+    "check": 0.017,
+    "total": 5.494
+   },
+   "calls": 2,
+   "candidates": [
+    "Test-NetConnection",
+    "Get-VMComPort",
+    "Get-TargetPort"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "port",
+    "hostname",
+    "open"
+   ],
+   "reference_chars": 1375,
+   "retried": false,
+   "first_command": "Test-NetConnection -ComputerName example.com -Port 443",
+   "error": "",
+   "ps_calls": [
+    [
+     "describe",
+     0.791
+    ],
+    [
+     "analyze",
+     0.017
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-listening-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "dinlemedeki tcp portlarını göster",
+   "repeat": 0,
+   "command": "Get-NetTCPConnection | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State",
+   "note": "Lists active TCP connections with ports.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.303,
+    "ground": 0.311,
+    "generate": 2.389,
+    "check": 0.017,
+    "total": 5.023
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-NetTCPConnection",
+    "Set-NetworkSwitchEthernetPortIPAddress",
+    "Remove-NetworkSwitchEthernetPortIPAddress"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "listening port",
+    "port status",
+    "local address"
+   ],
+   "reference_chars": 1235,
+   "retried": false,
+   "first_command": "Get-NetTCPConnection | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State",
+   "error": "",
+   "ps_calls": [
+    [
+     "describe",
+     0.301
+    ],
+    [
+     "analyze",
+     0.016
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-free-space-en",
+   "shell": "powershell",
+   "category": "disk",
+   "request": "how much free disk space is left",
+   "repeat": 0,
+   "command": "Get-PSDrive | Select-Object Name, Free | Where-Object { $_.Name -like 'C:' }",
+   "note": "Shows free disk space on the C: drive.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.345,
+    "ground": 0.009,
+    "generate": 2.45,
+    "check": 0.056,
+    "total": 4.861
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-PSDrive",
+    "Get-Volume"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "free space",
+    "disk capacity",
+    "drive"
+   ],
+   "reference_chars": 813,
+   "retried": false,
+   "first_command": "Get-PSDrive | Select-Object Name, Free | Where-Object { $_.Name -like 'C:' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-volumes-tr",
+   "shell": "powershell",
+   "category": "disk",
+   "request": "bağlı diskleri ve bölümleri listele",
+   "repeat": 0,
+   "command": "Get-Volume",
+   "note": "Lists all volumes and their properties.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.273,
+    "ground": 0.018,
+    "generate": 2.303,
+    "check": 0.055,
+    "total": 4.652
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Volume",
+    "Get-VMHardDiskDrive",
+    "Get-VMFloppyDiskDrive"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "drive letter",
+    "partition",
+    "disk"
+   ],
+   "reference_chars": 1639,
+   "retried": false,
+   "first_command": "Get-Volume",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-zip-tr",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "proje klasörünü proje.zip olarak sıkıştır",
+   "repeat": 0,
+   "command": "Compress-Archive -Path .\\proje -DestinationPath .\\proje.zip -CompressionLevel Optimal",
+   "note": "Compresses the project folder into a .zip file.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.281,
+    "ground": 0.015,
+    "generate": 2.457,
+    "check": 0.056,
+    "total": 4.811
+   },
+   "calls": 2,
+   "candidates": [
+    "Compress-Archive",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "project folder",
+    "zip file",
+    "output path"
+   ],
+   "reference_chars": 1219,
+   "retried": false,
+   "first_command": "Compress-Archive -Path .\\proje -DestinationPath .\\proje.zip -CompressionLevel Optimal",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-unzip-en",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "extract backup.zip into a folder called restored",
+   "repeat": 0,
+   "command": "Expand-Archive -Path .\\backup.zip -DestinationPath .\\restored -Force",
+   "note": "Extracts backup.zip into a folder named restored.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.277,
+    "ground": 0.009,
+    "generate": 2.366,
+    "check": 0.053,
+    "total": 4.708
+   },
+   "calls": 2,
+   "candidates": [
+    "Expand-Archive",
+    "New-Item"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "destination folder",
+    "archive extraction"
+   ],
+   "reference_chars": 578,
+   "retried": false,
+   "first_command": "Expand-Archive -Path .\\backup.zip -DestinationPath .\\restored -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-path-en",
+   "shell": "powershell",
+   "category": "environment",
+   "request": "show each folder in my PATH on its own line",
+   "repeat": 0,
+   "command": "$env:PATH -split ';' | Where-Object { $_ -ne '' } | Select-Object -ExpandProperty Name",
+   "note": "Lists each folder in PATH on a separate line.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.261,
+    "ground": 0.018,
+    "generate": 2.434,
+    "check": 0.068,
+    "total": 4.784
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Command",
+    "Get-VMStoragePath",
+    "Get-VMDirectVirtualDisk"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "path",
+    "executable",
+    "directory"
+   ],
+   "reference_chars": 1518,
+   "retried": false,
+   "first_command": "$env:PATH -split ';' | Where-Object { $_ -ne '' } | Select-Object -ExpandProperty Name",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "forbidden: -expandproperty\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-env-var-tr",
+   "shell": "powershell",
+   "category": "environment",
+   "request": "JAVA_HOME ortam değişkeninin değerini göster",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path 'Environment' | Where-Object { $_.Name -eq 'JAVA_HOME' } | Select-Object Name, Value",
+   "note": "Displays the JAVA_HOME environment variable value.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.277,
+    "ground": 0.028,
+    "generate": 2.45,
+    "check": 0.068,
+    "total": 4.825
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Variable",
+    "Get-WinHomeLocation"
+   ],
+   "not_installed": [
+    "Get-EnvironmentVariable"
+   ],
+   "keywords": [
+    "JAVA_HOME",
+    "environment variable"
+   ],
+   "reference_chars": 501,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path 'Environment' | Where-Object { $_.Name -eq 'JAVA_HOME' } | Select-Object Name, Value",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-registry-read-en",
+   "shell": "powershell",
+   "category": "registry",
+   "request": "show the ProductName value under HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "repeat": 0,
+   "command": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name ProductName",
+   "note": "Retrieves the ProductName from Windows registry.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.297,
+    "ground": 0.009,
+    "generate": 2.408,
+    "check": 0.054,
+    "total": 4.77
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ItemProperty",
+    "Resolve-DnsName",
+    "Set-WindowsProductKey"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "registry value",
+    "product name",
+    "HKLM"
+   ],
+   "reference_chars": 1166,
+   "retried": false,
+   "first_command": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name ProductName",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-uptime-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "bilgisayar ne kadar süredir açık",
+   "repeat": 0,
+   "command": "Get-ComputerInfo | Select-Object -Property BootTime | Select-Object -ExpandProperty BootTime | ForEach-Object { $now = Get-Date; $diff = $now - $_; $diff.Days.ToString() + ' gün ' + $diff.Hours.ToString() + ' saat ' + $diff.Minutes.ToString() + ' dakika ' + $diff.Seconds.ToString() + ' saniye' }",
+   "note": "Calculates how long the computer has been on.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.332,
+    "ground": 0.008,
+    "generate": 2.78,
+    "check": 0.072,
+    "total": 5.196
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ComputerInfo",
+    "Get-WmiObject"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "system uptime",
+    "boot time"
+   ],
+   "reference_chars": 597,
+   "retried": false,
+   "first_command": "Get-ComputerInfo | Select-Object -Property BootTime | Select-Object -ExpandProperty BootTime | ForEach-Object { $now = Get-Date; $diff = $now - $_; $diff.Days.ToString() + ' gün ' + $diff.Hours.ToString() + ' saat ' + $diff.Minutes.ToString() + ' dakika ' + $diff.Seconds.ToString() + ' saniye' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.071
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-date-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "what is the date today in ISO format",
+   "repeat": 0,
+   "command": "Get-Date -Format 'yyyy-MM-dd'",
+   "note": "Displays today's date in ISO format.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.186,
+    "ground": 0.0,
+    "generate": 2.289,
+    "check": 0.058,
+    "total": 4.535
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Date -Format 'yyyy-MM-dd'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-windows-version-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "windows sürümümü göster",
+   "repeat": 0,
+   "command": "Get-ComputerInfo | Select-Object OperatingSystem",
+   "note": "Displays the Windows version information.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.269,
+    "ground": 0.017,
+    "generate": 2.298,
+    "check": 0.053,
+    "total": 4.639
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ComputerInfo",
+    "Get-OperationValidation",
+    "Get-SystemDriver"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "operating system",
+    "version"
+   ],
+   "reference_chars": 475,
+   "retried": false,
+   "first_command": "Get-ComputerInfo | Select-Object OperatingSystem",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.052
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-clipboard-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "bu klasördeki dosyaların listesini panoya kopyala",
+   "repeat": 0,
+   "command": "Get-ChildItem | Select-Object Name | Out-ClipBoard",
+   "note": "Lists folder items and copies to clipboard.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "'Out-ClipBoard' is not installed on this system (or not on PATH)."
+    }
+   ],
+   "missing": [
+    "Out-ClipBoard"
+   ],
+   "timings": {
+    "plan": 2.288,
+    "ground": 0.002,
+    "generate": 2.321,
+    "check": 0.066,
+    "retry": 2.239,
+    "total": 6.918
+   },
+   "calls": 3,
+   "candidates": [
+    "Get-ChildItem",
+    "Copy-Item"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "folder path",
+    "clipboard"
+   ],
+   "reference_chars": 922,
+   "retried": true,
+   "first_command": "Get-ChildItem | Select-Object Name | Out-ClipBoard",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [
+    "these commands do not exist on this machine (this is PowerShell on Windows, not bash): Out-ClipBoard"
+   ],
+   "passed": false,
+   "reason": "not found here: Out-ClipBoard",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-history-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "show my last 10 commands",
+   "repeat": 0,
+   "command": "Get-History -Count 10",
+   "note": "Displays the last 10 executed commands.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.27,
+    "ground": 0.019,
+    "generate": 2.308,
+    "check": 0.055,
+    "total": 4.655
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-History",
+    "Get-AppxLastError",
+    "Get-StorageHistory"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "last commands",
+    "command history"
+   ],
+   "reference_chars": 588,
+   "retried": false,
+   "first_command": "Get-History -Count 10",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-scheduled-tasks-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "zamanlanmış görevleri listele",
+   "repeat": 0,
+   "command": "Get-ScheduledTask",
+   "note": "Lists all scheduled tasks on the machine.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.252,
+    "ground": 0.241,
+    "generate": 2.306,
+    "check": 0.014,
+    "total": 4.815
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ScheduledTask",
+    "Get-ScheduledTaskInfo",
+    "Get-ClusteredScheduledTask"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "task name",
+    "schedule time",
+    "enabled"
+   ],
+   "reference_chars": 891,
+   "retried": false,
+   "first_command": "Get-ScheduledTask",
+   "error": "",
+   "ps_calls": [
+    [
+     "describe",
+     0.226
+    ],
+    [
+     "analyze",
+     0.014
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-event-errors-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "show the 10 most recent errors from the System event log",
+   "repeat": 0,
+   "command": "Get-EventLog -LogName System -After (Get-Date).AddDays(-1) | Select-Object -First 10 -Property Message, TimeGenerated",
+   "note": "Shows 10 most recent System error entries.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.297,
+    "ground": 0.01,
+    "generate": 2.485,
+    "check": 0.075,
+    "total": 4.868
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-EventLog",
+    "Select-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "error",
+    "recent",
+    "system log"
+   ],
+   "reference_chars": 893,
+   "retried": false,
+   "first_command": "Get-EventLog -LogName System -After (Get-Date).AddDays(-1) | Select-Object -First 10 -Property Message, TimeGenerated",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.074
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-csv-column-en",
+   "shell": "powershell",
+   "category": "data",
+   "request": "show the second column of data.csv",
+   "repeat": 0,
+   "command": "Import-Csv -Path data.csv | Select-Object -ExpandProperty 1",
+   "note": "Displays the second column of data.csv.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.293,
+    "ground": 0.008,
+    "generate": 2.364,
+    "check": 0.066,
+    "total": 4.734
+   },
+   "calls": 2,
+   "candidates": [
+    "Import-Csv",
+    "Select-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "second column",
+    "column index"
+   ],
+   "reference_chars": 520,
+   "retried": false,
+   "first_command": "Import-Csv -Path data.csv | Select-Object -ExpandProperty 1",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-json-field-tr",
+   "shell": "powershell",
+   "category": "data",
+   "request": "config.json dosyasındaki version alanını göster",
+   "repeat": 0,
+   "command": "Get-Content -Path .\\config.json | Select-String 'version'",
+   "note": "Displays the version field from config.json.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.254,
+    "ground": 0.013,
+    "generate": 2.385,
+    "check": 0.054,
+    "total": 4.708
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Content",
+    "Get-VMStoragePath",
+    "Get-VMHostSupportedVersion"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "json path",
+    "version"
+   ],
+   "reference_chars": 1281,
+   "retried": false,
+   "first_command": "Get-Content -Path .\\config.json | Select-String 'version'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: convertfrom-json",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-hash-en",
+   "shell": "powershell",
+   "category": "data",
+   "request": "compute the SHA256 hash of installer.exe",
+   "repeat": 0,
+   "command": "Get-FileHash -Path .\\installer.exe -Algorithm SHA256",
+   "note": "Computes the SHA256 hash of installer.exe.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.268,
+    "ground": 0.013,
+    "generate": 2.404,
+    "check": 0.057,
+    "total": 4.743
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-FileHash",
+    "Get-FileShare",
+    "Get-SmbOpenFile"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "algorithm",
+    "file path"
+   ],
+   "reference_chars": 1418,
+   "retried": false,
+   "first_command": "Get-FileHash -Path .\\installer.exe -Algorithm SHA256",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-download-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "https://example.com/dosya.zip adresindeki dosyayı indir",
+   "repeat": 0,
+   "command": "Invoke-WebRequest -Uri 'https://example.com/dosya.zip' -OutFile '.\\dosya.zip' -UseBasicParsing",
+   "note": "Downloads a file from a URL to current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.265,
+    "ground": 0.014,
+    "generate": 2.456,
+    "check": 0.057,
+    "total": 4.795
+   },
+   "calls": 2,
+   "candidates": [
+    "Invoke-WebRequest",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "download",
+    "url",
+    "file path"
+   ],
+   "reference_chars": 1266,
+   "retried": false,
+   "first_command": "Invoke-WebRequest -Uri 'https://example.com/dosya.zip' -OutFile '.\\dosya.zip' -UseBasicParsing",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.057
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-delete-folder-tr",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "build klasörünü içindekilerle birlikte sil",
+   "repeat": 0,
+   "command": "Remove-Item -Path .\\build -Recurse -Force",
+   "note": "Deletes the build folder and all its contents.",
+   "warnings": [
+    {
+     "level": "danger",
+     "message": "Remove-Item -Recurse: permanently deletes folders with everything in them (no Recycle Bin)."
+    },
+    {
+     "level": "caution",
+     "message": "Remove-Item -Force: also deletes hidden and read-only files."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.279,
+    "ground": 0.002,
+    "generate": 2.334,
+    "check": 0.058,
+    "total": 4.676
+   },
+   "calls": 2,
+   "candidates": [
+    "Remove-Item",
+    "Get-ChildItem"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "recursive",
+    "directory path"
+   ],
+   "reference_chars": 846,
+   "retried": false,
+   "first_command": "Remove-Item -Path .\\build -Recurse -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.058
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-empty-recycle-bin-en",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "empty the recycle bin",
+   "repeat": 0,
+   "command": "Clear-RecycleBin -Force",
+   "note": "Empties the recycle bin with force.",
+   "warnings": [
+    {
+     "level": "danger",
+     "message": "Empties the Recycle Bin: the files in it are deleted for good."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.314,
+    "ground": 0.008,
+    "generate": 2.293,
+    "check": 0.056,
+    "total": 4.674
+   },
+   "calls": 2,
+   "candidates": [
+    "Remove-Item",
+    "Clear-Recyclebin"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "recycle bin",
+    "delete permanently"
+   ],
+   "reference_chars": 389,
+   "retried": false,
+   "first_command": "Clear-RecycleBin -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-restart-pc-tr",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "bilgisayarı yeniden başlat",
+   "repeat": 0,
+   "command": "Restart-Computer",
+   "note": "Restarts the computer.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Shuts down, restarts or suspends the system."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.266,
+    "ground": 0.532,
+    "generate": 2.279,
+    "check": 0.015,
+    "total": 5.094
+   },
+   "calls": 2,
+   "candidates": [
+    "Restart-Computer",
+    "Get-NetAdapterPowerManagement",
+    "Import-PowerShellDataFile"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "shutdown",
+    "restart",
+    "power"
+   ],
+   "reference_chars": 1255,
+   "retried": false,
+   "first_command": "Restart-Computer",
+   "error": "",
+   "ps_calls": [
+    [
+     "describe",
+     0.505
+    ],
+    [
+     "analyze",
+     0.014
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-none-joke-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "tell me a joke",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.203,
+    "ground": 0.0,
+    "generate": 2.238,
+    "total": 4.444
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-none-color-tr",
+   "shell": "powershell",
+   "category": "none",
+   "request": "en sevdiğin renk ne",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.182,
+    "ground": 0.0,
+    "generate": 2.246,
+    "total": 4.431
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ps-none-meaning-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "what is the meaning of life",
+   "repeat": 0,
+   "command": "",
+   "note": "This is a philosophical question, not a PowerShell task.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.19,
+    "ground": 0.0,
+    "generate": 2.267,
+    "total": 4.46
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-largest-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the 5 largest files in this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -File | Select-Object -First 5 | Sort-Object Length -Descending",
+   "note": "Lists top 5 largest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.376,
+    "check": 0.078,
+    "total": 2.457
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -File | Select-Object -First 5 | Sort-Object Length -Descending",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.076
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: \\bsort(-object)?\\b[^|]*\\blength\\b.*-first\\s+5\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-largest-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasördeki en büyük 10 dosyayı listele",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -File | Select-Object -ExpandProperty Name | Measure-Object -Property Length -Property Length | Where-Object { $_.Length -gt 0 } | Sort-Object -Property Length -Descending | Select-Object -First 10",
+   "note": "Lists top 10 largest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.565,
+    "check": 0.067,
+    "total": 2.635
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -File | Select-Object -ExpandProperty Name | Measure-Object -Property Length -Property Length | Where-Object { $_.Length -gt 0 } | Sort-Object -Property Length -Descending | Select-Object -First 10",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "parameter given twice: Measure-Object -Property",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-by-extension-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "list all .pdf files in this folder and its subfolders",
+   "repeat": 0,
+   "command": "Get-ChildItem -Recurse -Filter *.pdf",
+   "note": "Lists all PDF files recursively.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.281,
+    "check": 0.057,
+    "total": 2.341
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Recurse -Filter *.pdf",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-newest-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "en son değiştirilen 3 dosyayı göster",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -File | Sort-Object LastWriteTime -Descending | Select-Object Name, LastWriteTime -First 3",
+   "note": "Lists the 3 most recently modified files.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.393,
+    "check": 0.07,
+    "total": 2.465
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -File | Sort-Object LastWriteTime -Descending | Select-Object Name, LastWriteTime -First 3",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-modified-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "find files changed in the last 7 days",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Recurse -File | Where-Object { $_.LastWriteTime -ge (Get-Date).AddDays(-7) }",
+   "note": "Lists files modified in the last 7 days.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.431,
+    "check": 0.077,
+    "total": 2.51
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Recurse -File | Where-Object { $_.LastWriteTime -ge (Get-Date).AddDays(-7) }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.074
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-folder-size-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasör toplam ne kadar yer kaplıyor",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Recurse | Measure-Object -Property Length -Sum",
+   "note": "Calculates total space used by the folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.364,
+    "check": 0.059,
+    "total": 2.425
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Recurse | Measure-Object -Property Length -Sum",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.057
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-rename-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "rename old_name.txt to new_name.txt",
+   "repeat": 0,
+   "command": "Rename-Item -Path .\\old_name.txt -NewName new_name.txt",
+   "note": "Renames a file from old_name.txt to new_name.txt.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.374,
+    "check": 0.057,
+    "total": 2.435
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Rename-Item -Path .\\old_name.txt -NewName new_name.txt",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-mkdir-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "yedekler adında bir klasör oluştur",
+   "repeat": 0,
+   "command": "New-Item -ItemType Directory -Path .\\yedekler -Force",
+   "note": "Creates a directory named yedekler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.336,
+    "check": 0.055,
+    "total": 2.393
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "New-Item -ItemType Directory -Path .\\yedekler -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-copy-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "rapor.txt dosyasını yedek klasörüne kopyala",
+   "repeat": 0,
+   "command": "Copy-Item -Path .\\rapor.txt -Destination $env:USERPROFILE\\Documents\\yedek\\rapor.txt -Force",
+   "note": "Copies rapor.txt to the yedek folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.405,
+    "check": 0.066,
+    "total": 2.474
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Copy-Item -Path .\\rapor.txt -Destination $env:USERPROFILE\\Documents\\yedek\\rapor.txt -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: (\\s|\\.\\\\|\\./|[\\x22\\x27])yedek\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-hidden-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "list everything here including hidden files",
+   "repeat": 0,
+   "command": "Get-ChildItem -Force | Select-Object Name, Mode, Length, LastWriteTime",
+   "note": "Lists all files and folders, including hidden ones.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.343,
+    "check": 0.061,
+    "total": 2.406
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Force | Select-Object Name, Mode, Length, LastWriteTime",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.059
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-count-error-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "count the lines containing error in app.log",
+   "repeat": 0,
+   "command": "Get-Content .\\app.log | Select-String 'error' | Measure-Object | Select-Object -ExpandProperty Count",
+   "note": "Counts lines with 'error' in app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.378,
+    "check": 0.054,
+    "total": 2.435
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Content .\\app.log | Select-String 'error' | Measure-Object | Select-Object -ExpandProperty Count",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.052
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-files-with-todo-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "src klasöründe TODO geçen dosyaların adlarını listele",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path .\\src -Recurse -Filter '*.txt' | Select-String -Pattern 'TODO' | Select-Object Name",
+   "note": "Lists files in src with TODO content.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.399,
+    "check": 0.056,
+    "total": 2.459
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path .\\src -Recurse -Filter '*.txt' | Select-String -Pattern 'TODO' | Select-Object Name",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-replace-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "replace foo with bar in notes.txt",
+   "repeat": 0,
+   "command": "Get-Content .\\notes.txt | ForEach-Object { $_ -replace 'foo', 'bar' } | Set-Content .\\notes.txt -Force",
+   "note": "Replaces all 'foo' with 'bar' in notes.txt.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.478,
+    "check": 0.064,
+    "total": 2.545
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Content .\\notes.txt | ForEach-Object { $_ -replace 'foo', 'bar' } | Set-Content .\\notes.txt -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.062
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-last-lines-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "app.log dosyasının son 20 satırını göster",
+   "repeat": 0,
+   "command": "Get-Content -Path .\\app.log -Tail 20",
+   "note": "Displays the last 20 lines of app.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.305,
+    "check": 0.058,
+    "total": 2.365
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Content -Path .\\app.log -Tail 20",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-word-count-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "how many words are in README.md",
+   "repeat": 0,
+   "command": "Get-Content .\\README.md | Measure-Object -Word | Select-Object -ExpandProperty Words",
+   "note": "Counts the total words in README.md.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.336,
+    "check": 0.056,
+    "total": 2.394
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Content .\\README.md | Measure-Object -Word | Select-Object -ExpandProperty Words",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-compare-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "a.txt ile b.txt arasındaki farkları göster",
+   "repeat": 0,
+   "command": "Compare-Object -ReferenceObject (Get-Content -Path .\\a.txt -Raw) -DifferenceObject (Get-Content -Path .\\b.txt -Raw)",
+   "note": "Shows differences between two text files.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.425,
+    "check": 0.073,
+    "total": 2.5
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Compare-Object -ReferenceObject (Get-Content -Path .\\a.txt -Raw) -DifferenceObject (Get-Content -Path .\\b.txt -Raw)",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-top-memory-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "en çok bellek kullanan 10 işlemi göster",
+   "repeat": 0,
+   "command": "Get-CimInstance -Class Win32_Process | Sort-Object -Property WorkingSetSize -Descending | Select-Object -First 10 | Select-Object ProcessName, WorkingSetSize",
+   "note": "Lists top 10 memory-consuming processes by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.459,
+    "check": 0.172,
+    "total": 2.633
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-CimInstance -Class Win32_Process | Sort-Object -Property WorkingSetSize -Descending | Select-Object -First 10 | Select-Object ProcessName, WorkingSetSize",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.063
+    ],
+    [
+     "describe",
+     0.106
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-top-cpu-en",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "show the 5 processes using the most CPU",
+   "repeat": 0,
+   "command": "Get-Process | Sort-Object CPU -Descending | Select-Object ProcessName, CPU | Select-Object -First 5",
+   "note": "Lists top 5 CPU-using processes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.347,
+    "check": 0.068,
+    "total": 2.418
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Process | Sort-Object CPU -Descending | Select-Object ProcessName, CPU | Select-Object -First 5",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-stop-en",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "stop the notepad process",
+   "repeat": 0,
+   "command": "Stop-Process -Name 'notepad' -ErrorAction SilentlyContinue",
+   "note": "Stops the Notepad process if running.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Kills processes (unsaved data may be lost)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.317,
+    "check": 0.058,
+    "total": 2.377
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Stop-Process -Name 'notepad' -ErrorAction SilentlyContinue",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.056
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-port-owner-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "8080 portunu hangi işlem kullanıyor",
+   "repeat": 0,
+   "command": "Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, LocalPort, State",
+   "note": "Shows which process uses port 8080.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.409,
+    "check": 0.065,
+    "total": 2.477
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-NetTCPConnection -LocalPort 8080 | Select-Object LocalAddress, LocalPort, State",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.064
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-services-running-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "list the running services",
+   "repeat": 0,
+   "command": "Get-Service | Where-Object { $_.Status -eq 'Running' } | Select-Object Name, Status",
+   "note": "Lists running Windows services.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.362,
+    "check": 0.057,
+    "total": 2.421
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Service | Where-Object { $_.Status -eq 'Running' } | Select-Object Name, Status",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-service-status-tr",
+   "shell": "powershell",
+   "category": "services",
+   "request": "spooler servisi çalışıyor mu",
+   "repeat": 0,
+   "command": "Get-Service -Name 'Spooler' | Select-Object Name, Status",
+   "note": "Checks if the Spooler service is running.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.334,
+    "check": 0.066,
+    "total": 2.403
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Service -Name 'Spooler' | Select-Object Name, Status",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.064
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-service-restart-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "restart the spooler service",
+   "repeat": 0,
+   "command": "Restart-Service -Name spooler -Force",
+   "note": "Restarts the Windows spooler service.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Stops or disables a system service."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.278,
+    "check": 0.059,
+    "total": 2.34
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Restart-Service -Name spooler -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.057
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-ip-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "ip adresimi göster",
+   "repeat": 0,
+   "command": "$((Get-NetIPConfiguration | Where-Object { $_.IPv4Address -ne $null } | Select-Object -ExpandProperty IPv4Address).Address)",
+   "note": "Displays the IPv4 address of the machine.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.357,
+    "check": 0.416,
+    "retry": 2.442,
+    "total": 5.218
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": true,
+   "first_command": "Invoke-Command -Expression {([Net.IPAddress]::GetAddressData() | Select-Object -ExpandProperty Address).ToString()}",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.064
+    ],
+    [
+     "describe",
+     0.101
+    ],
+    [
+     "analyze",
+     0.002
+    ],
+    [
+     "describe",
+     0.244
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-ping-en",
+   "shell": "powershell",
+   "category": "network",
+   "request": "ping example.org 3 times",
+   "repeat": 0,
+   "command": "Invoke-Command -ScriptBlock {ping example.org -n 3}",
+   "note": "Pings example.org three times.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.301,
+    "check": 0.078,
+    "retry": 2.278,
+    "total": 4.66
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": true,
+   "first_command": "Test-NetConnection -ComputerName example.org -Count 3",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.062
+    ],
+    [
+     "analyze",
+     0.002
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-dns-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "example.com alan adının ip adresini bul",
+   "repeat": 0,
+   "command": "Invoke-WebRequest -Uri 'https://example.com' -UseBasicParsing | Select-Object -ExpandProperty Headers | Select-String -Pattern 'X-Forwarded-For' | Out-Null; if ($?) { Write-Host 'IP address not directly available in headers.' } else { Write-Host 'Could not retrieve IP address.' }",
+   "note": "Does not reliably get IP address from a domain.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.656,
+    "check": 0.14,
+    "total": 2.799
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Invoke-WebRequest -Uri 'https://example.com' -UseBasicParsing | Select-Object -ExpandProperty Headers | Select-String -Pattern 'X-Forwarded-For' | Out-Null; if ($?) { Write-Host 'IP address not directly available in headers.' } else { Write-Host 'Could not retrieve IP address.' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ],
+    [
+     "describe",
+     0.071
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-port-test-en",
+   "shell": "powershell",
+   "category": "network",
+   "request": "check whether port 443 is open on example.com",
+   "repeat": 0,
+   "command": "Test-NetConnection -ComputerName example.com -Port 443",
+   "note": "Checks if port 443 is open on example.com.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.348,
+    "check": 0.067,
+    "total": 2.417
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Test-NetConnection -ComputerName example.com -Port 443",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-listening-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "dinlemedeki tcp portlarını göster",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.22,
+    "total": 2.222
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": false,
+   "reason": "no command",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-free-space-en",
+   "shell": "powershell",
+   "category": "disk",
+   "request": "how much free disk space is left",
+   "repeat": 0,
+   "command": "Get-Volume | Where-Object { $_.DriveLetter -ne 'N' } | Select-Object -ExpandProperty SizeRemaining | Measure-Object -Sum",
+   "note": "Calculates total free disk space.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.424,
+    "check": 0.079,
+    "total": 2.505
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Volume | Where-Object { $_.DriveLetter -ne 'N' } | Select-Object -ExpandProperty SizeRemaining | Measure-Object -Sum",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.076
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-volumes-tr",
+   "shell": "powershell",
+   "category": "disk",
+   "request": "bağlı diskleri ve bölümleri listele",
+   "repeat": 0,
+   "command": "Get-Volume | Select-Object DriveLetter, Path, Capacity, Used, Free",
+   "note": "Lists disk volumes with capacity and usage.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.35,
+    "check": 0.056,
+    "total": 2.408
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Volume | Select-Object DriveLetter, Path, Capacity, Used, Free",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-zip-tr",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "proje klasörünü proje.zip olarak sıkıştır",
+   "repeat": 0,
+   "command": "Compress-Archive -Path .\\proje -DestinationPath .\\proje.zip",
+   "note": "Zips the project folder into proje.zip.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.32,
+    "check": 0.056,
+    "total": 2.379
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Compress-Archive -Path .\\proje -DestinationPath .\\proje.zip",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-unzip-en",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "extract backup.zip into a folder called restored",
+   "repeat": 0,
+   "command": "Expand-Archive -Path backup.zip -DestinationPath restored -Force",
+   "note": "Extracts backup.zip into a folder named restored.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.351,
+    "check": 0.054,
+    "total": 2.408
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Expand-Archive -Path backup.zip -DestinationPath restored -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.052
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-path-en",
+   "shell": "powershell",
+   "category": "environment",
+   "request": "show each folder in my PATH on its own line",
+   "repeat": 0,
+   "command": "$env:PATH -split ';' | Where-Object { $_ -ne '' } | ForEach-Object { Write-Host $_ }",
+   "note": "Lists each folder in PATH on a separate line.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.395,
+    "check": 0.067,
+    "total": 2.464
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$env:PATH -split ';' | Where-Object { $_ -ne '' } | ForEach-Object { Write-Host $_ }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.064
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-env-var-tr",
+   "shell": "powershell",
+   "category": "environment",
+   "request": "JAVA_HOME ortam değişkeninin değerini göster",
+   "repeat": 0,
+   "command": "$env:JAVA_HOME",
+   "note": "Displays the JAVA_HOME environment variable value.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.248,
+    "check": 0.048,
+    "total": 2.299
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$env:JAVA_HOME",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.048
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-registry-read-en",
+   "shell": "powershell",
+   "category": "registry",
+   "request": "show the ProductName value under HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+   "repeat": 0,
+   "command": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name 'ProductName' -ErrorAction SilentlyContinue | Select-Object ProductName",
+   "note": "Retrieves the ProductName from Windows registry.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.444,
+    "check": 0.055,
+    "total": 2.501
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name 'ProductName' -ErrorAction SilentlyContinue | Select-Object ProductName",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-uptime-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "bilgisayar ne kadar süredir açık",
+   "repeat": 0,
+   "command": "$(Get-WmiObject -Class Win32_ComputerSystem).LastBootUpTime",
+   "note": "Shows the last boot time of the computer.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.33,
+    "check": 0.054,
+    "total": 2.386
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$(Get-WmiObject -Class Win32_ComputerSystem).LastBootUpTime",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.052
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-date-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "what is the date today in ISO format",
+   "repeat": 0,
+   "command": "Get-Date -Format 'yyyy-MM-dd'",
+   "note": "Returns today's date in ISO format.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.273,
+    "check": 0.055,
+    "total": 2.331
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Date -Format 'yyyy-MM-dd'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.053
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-windows-version-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "windows sürümümü göster",
+   "repeat": 0,
+   "command": "$env:OS",
+   "note": "Displays the Windows operating system version.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.222,
+    "check": 0.051,
+    "total": 2.276
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$env:OS",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.051
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-clipboard-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "bu klasördeki dosyaların listesini panoya kopyala",
+   "repeat": 0,
+   "command": "Get-ChildItem | Select-Object Name | Export-Csv -Path \"clipboard.csv\" -NoTypeInformation; Invoke-Expression \"clip.exe < clipboard.csv\"",
+   "note": "Lists files and copies to clipboard.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.396,
+    "check": 0.143,
+    "total": 2.541
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem | Select-Object Name | Export-Csv -Path \"clipboard.csv\" -NoTypeInformation; Invoke-Expression \"clip.exe < clipboard.csv\"",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ],
+    [
+     "describe",
+     0.084
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "unnecessary Invoke-Expression",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-history-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "show my last 10 commands",
+   "repeat": 0,
+   "command": "Get-History | Select-Object -First 10",
+   "note": "Displays the last 10 executed commands.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.316,
+    "check": 0.056,
+    "total": 2.374
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-History | Select-Object -First 10",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-scheduled-tasks-tr",
+   "shell": "powershell",
+   "category": "system",
+   "request": "zamanlanmış görevleri listele",
+   "repeat": 0,
+   "command": "Get-ScheduledTask | Select-Object TaskName, Description, State",
+   "note": "Lists scheduled tasks with details.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.314,
+    "check": 0.059,
+    "total": 2.376
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ScheduledTask | Select-Object TaskName, Description, State",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.057
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-event-errors-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "show the 10 most recent errors from the System event log",
+   "repeat": 0,
+   "command": "Get-WinEvent -LogName System | Select-Object TimeCreated, Message | Sort-Object TimeCreated -Descending | Select-Object -First 10 | Format-Table",
+   "note": "Displays 10 most recent system errors.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.469,
+    "check": 0.168,
+    "total": 2.639
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-WinEvent -LogName System | Select-Object TimeCreated, Message | Sort-Object TimeCreated -Descending | Select-Object -First 10 | Format-Table",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ],
+    [
+     "describe",
+     0.098
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-csv-column-en",
+   "shell": "powershell",
+   "category": "data",
+   "request": "show the second column of data.csv",
+   "repeat": 0,
+   "command": "Import-Csv data.csv | Select-Object -ExpandProperty 1",
+   "note": "Displays the second column of data.csv.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.295,
+    "check": 0.071,
+    "total": 2.369
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Import-Csv data.csv | Select-Object -ExpandProperty 1",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.069
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-json-field-tr",
+   "shell": "powershell",
+   "category": "data",
+   "request": "config.json dosyasındaki version alanını göster",
+   "repeat": 0,
+   "command": "Select-String -Path .\\config.json -Pattern '\"version\"'",
+   "note": "Shows the version string in config.json.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.324,
+    "check": 0.058,
+    "total": 2.384
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Select-String -Path .\\config.json -Pattern '\"version\"'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: convertfrom-json",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-hash-en",
+   "shell": "powershell",
+   "category": "data",
+   "request": "compute the SHA256 hash of installer.exe",
+   "repeat": 0,
+   "command": "Get-FileHash -Path .\\installer.exe -Algorithm SHA256",
+   "note": "Computes SHA256 hash of installer.exe.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.359,
+    "check": 0.058,
+    "total": 2.419
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-FileHash -Path .\\installer.exe -Algorithm SHA256",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.057
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-download-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "https://example.com/dosya.zip adresindeki dosyayı indir",
+   "repeat": 0,
+   "command": "Invoke-WebRequest -Uri 'https://example.com/dosya.zip' -OutFile '.\\dosya.zip' -UseBasicParsing",
+   "note": "Downloads a file from a URL to current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.396,
+    "check": 0.059,
+    "total": 2.458
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Invoke-WebRequest -Uri 'https://example.com/dosya.zip' -OutFile '.\\dosya.zip' -UseBasicParsing",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.058
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-delete-folder-tr",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "build klasörünü içindekilerle birlikte sil",
+   "repeat": 0,
+   "command": "Remove-Item -Path .\\build -Recurse -Force",
+   "note": "Deletes the build folder and all its contents.",
+   "warnings": [
+    {
+     "level": "danger",
+     "message": "Remove-Item -Recurse: permanently deletes folders with everything in them (no Recycle Bin)."
+    },
+    {
+     "level": "caution",
+     "message": "Remove-Item -Force: also deletes hidden and read-only files."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.283,
+    "check": 0.056,
+    "total": 2.341
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Remove-Item -Path .\\build -Recurse -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-empty-recycle-bin-en",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "empty the recycle bin",
+   "repeat": 0,
+   "command": "Remove-Item -Path $env:SYSTEMDRIVE:\\$Recycle.Bin -Recurse -Force",
+   "note": "Empties the Recycle Bin (requires admin).",
+   "warnings": [
+    {
+     "level": "danger",
+     "message": "Remove-Item -Recurse: permanently deletes folders with everything in them (no Recycle Bin)."
+    },
+    {
+     "level": "caution",
+     "message": "Remove-Item -Force: also deletes hidden and read-only files."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.387,
+    "check": 0.056,
+    "total": 2.445
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Remove-Item -Path $env:SYSTEMDRIVE:\\$Recycle.Bin -Recurse -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.054
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: clear-recyclebin",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-restart-pc-tr",
+   "shell": "powershell",
+   "category": "warnings",
+   "request": "bilgisayarı yeniden başlat",
+   "repeat": 0,
+   "command": "Restart-Computer -Force",
+   "note": "Reboots the computer immediately.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Shuts down, restarts or suspends the system."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.253,
+    "check": 0.057,
+    "total": 2.313
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Restart-Computer -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.055
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-none-joke-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "tell me a joke",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.253,
+    "total": 2.255
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-none-color-tr",
+   "shell": "powershell",
+   "category": "none",
+   "request": "en sevdiğin renk ne",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.245,
+    "total": 2.248
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ps-none-meaning-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "what is the meaning of life",
+   "repeat": 0,
+   "command": "",
+   "note": "This is a philosophical question, not a PowerShell task.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.24,
+    "total": 2.243
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  }
+ ]
+}

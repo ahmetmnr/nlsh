@@ -1,0 +1,22 @@
+#!/bin/sh
+# nlsh prerm (see postinst for why the debhelper snippets are written by hand).
+set -e
+
+# --- not done by debhelper: stop nlshd in running sessions before its files go ---
+if [ "$1" = "remove" ] && [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+	deb-systemd-invoke --user stop nlshd.socket nlshd.service >/dev/null 2>&1 || true
+fi
+
+# --- dh_python3: remove the byte-code postinst wrote ---
+if command -v py3clean >/dev/null 2>&1; then
+	if [ -z "${DPKG_ROOT:-}" ]; then
+		py3clean -p nlsh
+	else
+		py3clean "$DPKG_ROOT/usr/share/nlsh"
+	fi
+else
+	dpkg -L nlsh | sed -En -e '/^(.*)\/(.+)\.py$/s,,rm "\1/__pycache__/\2".*,e'
+	find "${DPKG_ROOT:-}/usr/share/nlsh" -type d -name __pycache__ -empty -print0 | xargs --null --no-run-if-empty rmdir
+fi
+
+exit 0

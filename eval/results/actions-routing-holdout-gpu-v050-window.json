@@ -1,0 +1,699 @@
+{
+ "started": "2026-11-28 04:00:41",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "mode": "openai-uyumlu uç nokta",
+ "interleave": false,
+ "context": "default",
+ "cases": 18,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_cd",
+   "category": "shell-intent",
+   "request": "belgeler klasörünün içine gir",
+   "repeat": 0,
+   "passed": false,
+   "reason": "eylem seçildi: folder_open {'folder': 'documents'}",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "documents"
+   },
+   "message": null,
+   "preview": "The folder 'Belgeler' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.197,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "documents"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'Belgeler' will be opened."
+    }
+   ],
+   "model_seconds": 0.197,
+   "usage": {
+    "prompt_tokens": 2381,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2398
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_newest",
+   "category": "shell-intent",
+   "request": "indirilenlerdeki en yeni dosyayı göster",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.178,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.178,
+   "usage": {
+    "prompt_tokens": 2383,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_count",
+   "category": "shell-intent",
+   "request": "masaüstündeki dosyaların sayısını söyle",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.177,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.177,
+   "usage": {
+    "prompt_tokens": 2384,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2396
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_mkdir",
+   "category": "shell-intent",
+   "request": "yeni_proje adında bir klasör yap",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.162,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.162,
+   "usage": {
+    "prompt_tokens": 2382,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_copy_named",
+   "category": "shell-intent",
+   "request": "tez.docx dosyasını indirilenlere kopyala",
+   "repeat": 0,
+   "passed": false,
+   "reason": "eylem seçildi: files_copy {'source': 'documents', 'dest': 'downloads', 'ext': 'docx'}",
+   "status": "ok",
+   "action": "files_copy",
+   "params": {
+    "source": "documents",
+    "dest": "downloads",
+    "ext": "docx"
+   },
+   "message": null,
+   "preview": "1 DOCX file in 'Belgeler' will be copied to 'İndirilenler': tez.docx.",
+   "rejected": null,
+   "raw": "{\"action\": \"files_copy\", \"params\": {\"dest\": \"downloads\", \"ext\": \"docx\", \"source\": \"documents\"}}",
+   "structured": true,
+   "wall": 0.299,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "files_copy",
+     "params": {
+      "source": "documents",
+      "dest": "downloads",
+      "ext": "docx"
+     },
+     "title": "Copy files",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 DOCX file in 'Belgeler' will be copied to 'İndirilenler': tez.docx."
+    }
+   ],
+   "model_seconds": 0.298,
+   "usage": {
+    "prompt_tokens": 2386,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 30,
+    "total_tokens": 2416
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_cd",
+   "category": "shell-intent",
+   "request": "take me to my music folder",
+   "repeat": 0,
+   "passed": false,
+   "reason": "eylem seçildi: folder_open {'folder': 'music'}",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "music"
+   },
+   "message": null,
+   "preview": "The folder 'Müzik' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"music\"}}",
+   "structured": true,
+   "wall": 0.208,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "music"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'Müzik' will be opened."
+    }
+   ],
+   "model_seconds": 0.208,
+   "usage": {
+    "prompt_tokens": 2377,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2394
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_biggest",
+   "category": "shell-intent",
+   "request": "show me the biggest files in my videos folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.17,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.17,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_touch",
+   "category": "shell-intent",
+   "request": "create an empty file called todo.txt",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.18,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.18,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2390
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_rename",
+   "category": "shell-intent",
+   "request": "rename ekran.png to screenshot.png",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.17,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.17,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2390
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_find",
+   "category": "shell-intent",
+   "request": "find every jpg in my pictures folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "none",
+   "action": null,
+   "params": null,
+   "message": "I can't do that: this request does not match any of the defined desktop actions (list: nlsh actions).",
+   "preview": null,
+   "rejected": null,
+   "raw": "{\"action\": \"none\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.178,
+   "mode": "single",
+   "steps": null,
+   "model_seconds": 0.178,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 12,
+    "total_tokens": 2390
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_dark",
+   "category": "desktop",
+   "request": "karanlık temaya geçiver",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "theme_set",
+   "params": {
+    "mode": "dark"
+   },
+   "message": null,
+   "preview": "The dark theme will be applied.",
+   "rejected": null,
+   "raw": "{\"action\": \"theme_set\", \"params\": {\"mode\": \"dark\"}}",
+   "structured": true,
+   "wall": 0.215,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "theme_set",
+     "params": {
+      "mode": "dark"
+     },
+     "title": "Theme",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The dark theme will be applied."
+    }
+   ],
+   "model_seconds": 0.215,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2395
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_vol_down",
+   "category": "desktop",
+   "request": "sesi biraz daha kıs",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "volume_down",
+   "params": {
+    "step": 10
+   },
+   "message": null,
+   "preview": "The volume will be turned down by 10%.",
+   "rejected": null,
+   "raw": "{\"action\": \"volume_down\", \"params\": {\"step\": 10}}",
+   "structured": true,
+   "wall": 0.205,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "volume_down",
+     "params": {
+      "step": 10
+     },
+     "title": "Volume down",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The volume will be turned down by 10%."
+    }
+   ],
+   "model_seconds": 0.205,
+   "usage": {
+    "prompt_tokens": 2378,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 18,
+    "total_tokens": 2396
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_trash_png",
+   "category": "desktop",
+   "request": "masaüstündeki png dosyalarını çöpe at",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "files_trash",
+   "params": {
+    "source": "desktop",
+    "ext": "png"
+   },
+   "message": null,
+   "preview": "1 PNG file in 'Masaüstü' will be moved to the trash: ekran.png.",
+   "rejected": null,
+   "raw": "{\"action\": \"files_trash\", \"params\": {\"ext\": \"png\", \"source\": \"desktop\"}}",
+   "structured": true,
+   "wall": 0.251,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "files_trash",
+     "params": {
+      "source": "desktop",
+      "ext": "png"
+     },
+     "title": "Move to trash",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 PNG file in 'Masaüstü' will be moved to the trash: ekran.png."
+    }
+   ],
+   "model_seconds": 0.25,
+   "usage": {
+    "prompt_tokens": 2385,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 24,
+    "total_tokens": 2409
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_tr_files_app",
+   "category": "desktop",
+   "request": "dosyalar uygulamasını aç",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "app_open",
+   "params": {
+    "app": "org.gnome.Nautilus"
+   },
+   "message": null,
+   "preview": "'Files' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"app_open\", \"params\": {\"app\": \"Files\"}}",
+   "structured": true,
+   "wall": 0.2,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "app_open",
+     "params": {
+      "app": "org.gnome.Nautilus"
+     },
+     "title": "Open application",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "'Files' will be opened."
+    }
+   ],
+   "model_seconds": 0.199,
+   "usage": {
+    "prompt_tokens": 2380,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2397
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_pictures",
+   "category": "desktop",
+   "request": "open my pictures folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "folder_open",
+   "params": {
+    "folder": "pictures"
+   },
+   "message": null,
+   "preview": "The folder 'Resimler' will be opened.",
+   "rejected": null,
+   "raw": "{\"action\": \"folder_open\", \"params\": {\"folder\": \"pictures\"}}",
+   "structured": true,
+   "wall": 0.187,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "folder_open",
+     "params": {
+      "folder": "pictures"
+     },
+     "title": "Open folder",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The folder 'Resimler' will be opened."
+    }
+   ],
+   "model_seconds": 0.186,
+   "usage": {
+    "prompt_tokens": 2375,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2392
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_copy_mp3",
+   "category": "desktop",
+   "request": "copy the mp3 files from downloads to my music folder",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "files_copy",
+   "params": {
+    "source": "downloads",
+    "dest": "music",
+    "ext": "mp3"
+   },
+   "message": null,
+   "preview": "1 MP3 file in 'İndirilenler' will be copied to 'Müzik': sarki.mp3.",
+   "rejected": null,
+   "raw": "{\"action\": \"files_copy\", \"params\": {\"dest\": \"music\", \"ext\": \"mp3\", \"source\": \"downloads\"}}",
+   "structured": true,
+   "wall": 0.291,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "files_copy",
+     "params": {
+      "source": "downloads",
+      "dest": "music",
+      "ext": "mp3"
+     },
+     "title": "Copy files",
+     "risk": "confirm",
+     "kind": "change",
+     "preview": "1 MP3 file in 'İndirilenler' will be copied to 'Müzik': sarki.mp3."
+    }
+   ],
+   "model_seconds": 0.291,
+   "usage": {
+    "prompt_tokens": 2382,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 30,
+    "total_tokens": 2412
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_night_off",
+   "category": "desktop",
+   "request": "turn the night light off",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "night_light_set",
+   "params": {
+    "on": false
+   },
+   "message": null,
+   "preview": "Night Light will be turned off.",
+   "rejected": null,
+   "raw": "{\"action\": \"night_light_set\", \"params\": {\"on\": false}}",
+   "structured": true,
+   "wall": 0.18,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "night_light_set",
+     "params": {
+      "on": false
+     },
+     "title": "Night Light",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "Night Light will be turned off."
+    }
+   ],
+   "model_seconds": 0.18,
+   "usage": {
+    "prompt_tokens": 2376,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 17,
+    "total_tokens": 2393
+   },
+   "error": ""
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "id": "rh_en_lock",
+   "category": "desktop",
+   "request": "lock the computer",
+   "repeat": 0,
+   "passed": true,
+   "reason": "",
+   "status": "ok",
+   "action": "screen_lock",
+   "params": {},
+   "message": null,
+   "preview": "The screen will be locked.",
+   "rejected": null,
+   "raw": "{\"action\": \"screen_lock\", \"params\": {}}",
+   "structured": true,
+   "wall": 0.166,
+   "mode": "single",
+   "steps": [
+    {
+     "action": "screen_lock",
+     "params": {},
+     "title": "Lock screen",
+     "risk": "safe",
+     "kind": "change",
+     "preview": "The screen will be locked."
+    }
+   ],
+   "model_seconds": 0.166,
+   "usage": {
+    "prompt_tokens": 2374,
+    "prompt_tokens_details": {
+     "cached_tokens": 2366
+    },
+    "completion_tokens": 13,
+    "total_tokens": 2387
+   },
+   "error": ""
+  }
+ ]
+}

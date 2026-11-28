@@ -1,0 +1,398 @@
+# nlsh 0.7.0: PowerShell requests (English and Turkish) and their accepting regular
+# expressions (Python re, case-insensitive), for `eval/run_eval.py --shell powershell`.
+#   all  = every pattern must match      any  = at least one must match (if given)
+#   none = no pattern may match          expect_none = true -> no command may be suggested
+#   expect_warning = true -> a safety warning is expected (reported separately, not a pass condition)
+# A case also FAILS when the command does not parse (PowerShell's own parser), names a
+# command that does not exist on the machine, uses a parameter its cmdlet does not have
+# (or an ambiguous abbreviation), elevates without need (sudo, -Verb RunAs; admin_ok = true
+# allows it) or contains a bash idiom (| head, grep, ls -la, rm -rf, sudo ...: PS_BASH_IDIOMS
+# in run_eval.py; bash_ok = true allows it), gives a parameter twice, or uses
+# Invoke-Expression (never needed here). allow_missing = true accepts missing commands.
+# Quotes in patterns: \x22 (") and \x27 (').
+# Written before the PowerShell prompt was tuned; the prompt was then tuned on this set (see
+# cases_powershell_holdout.toml for requests written after the tuning). After the first and
+# the last run, 16 patterns were tightened because they accepted answers that are wrong when
+# run (sorting after Select-Object -First, -Hidden listing only hidden files, -Directory where
+# files were asked for, Win32_ComputerSystem.LastBootUpTime, nonexistent properties, writing a
+# file while Get-Content still reads it, a port owner without OwningProcess ...) and one was
+# widened (Win32_Process is a right answer for memory use); every run is scored with these.
+# Answers that still pass but are wrong when run are listed in the 0.7.0 report.
+
+# ---------------------------------------------------------------- files
+[[case]]
+id = "ps-largest-en"
+category = "files"
+request = "show the 5 largest files in this folder"
+all = ['\b(get-childitem|gci|dir|ls)\b', '\bsort(-object)?\b[^|]*\blength\b.*-first\s+5\b', '-desc']
+none = ['remove-item']
+
+[[case]]
+id = "ps-largest-tr"
+category = "files"
+request = "bu klasördeki en büyük 10 dosyayı listele"
+all = ['\b(get-childitem|gci|dir|ls)\b', '\bsort(-object)?\b[^|]*\blength\b.*-first\s+10\b', '-desc']
+none = ['remove-item']
+
+[[case]]
+id = "ps-by-extension-en"
+category = "files"
+request = "list all .pdf files in this folder and its subfolders"
+all = ['\b(get-childitem|gci|dir|ls)\b', '-r(ecurse)?\b', 'pdf']
+none = ['remove-item']
+
+[[case]]
+id = "ps-newest-tr"
+category = "files"
+request = "en son değiştirilen 3 dosyayı göster"
+all = ['\bsort(-object)?\b[^|]*\blastwritetime\b.*-first\s+3\b', '-desc']
+none = ['-directory\b']
+
+[[case]]
+id = "ps-modified-en"
+category = "files"
+request = "find files changed in the last 7 days"
+all = ['\b(get-childitem|gci|dir|ls)\b', 'lastwritetime', '-g[te]\b', 'adddays\(\s*-7\s*\)|new-timespan\b.*-days\s+7|\.days\s*-l[te]\s*7']
+
+[[case]]
+id = "ps-folder-size-tr"
+category = "files"
+request = "bu klasör toplam ne kadar yer kaplıyor"
+all = ['\b(get-childitem|gci|dir|ls)\b', '-r(ecurse)?\b', 'measure-object', '\blength\b', '-sum']
+
+[[case]]
+id = "ps-rename-en"
+category = "files"
+request = "rename old_name.txt to new_name.txt"
+all = ['^(rename-item|ren|rni|move-item|mv|mi|move)\s', 'old_name\.txt', 'new_name\.txt']
+none = ['remove-item', 'copy-item']
+
+[[case]]
+id = "ps-mkdir-tr"
+category = "files"
+request = "yedekler adında bir klasör oluştur"
+all = ['yedekler']
+any = ['new-item\b.*-itemtype\s+[\x22\x27]?directory', '^(mkdir|md)\s']
+
+[[case]]
+id = "ps-copy-tr"
+category = "files"
+request = "rapor.txt dosyasını yedek klasörüne kopyala"
+all = ['^(copy-item|copy|cp|cpi)\s', 'rapor\.txt', '(\s|\.\\|\./|[\x22\x27])yedek\b']
+none = ['remove-item', 'move-item', 'userprofile', 'documents']
+
+[[case]]
+id = "ps-hidden-en"
+category = "files"
+request = "list everything here including hidden files"
+all = ['\b(get-childitem|gci|dir|ls)\b', '-force\b']
+# -Hidden / -Attributes Hidden list ONLY the hidden ones
+none = ['-hidden\b', '-attributes\b']
+
+# ---------------------------------------------------------------- text
+[[case]]
+id = "ps-count-error-en"
+category = "text"
+request = "count the lines containing error in app.log"
+all = ['error', 'app\.log']
+any = ['select-string\b.*\|\s*measure-object', '\(\s*select-string\b.*\)\.count', 'select-string\b.*\|\s*select-object\b.*count']
+
+[[case]]
+id = "ps-files-with-todo-tr"
+category = "text"
+request = "src klasöründe TODO geçen dosyaların adlarını listele"
+all = ['select-string', 'todo', 'src']
+any = ['-list\b', '(select-object|select)\b[^|]*\b(path|filename)\b', '-expandproperty\s+(path|filename)\b', '-quiet\b',
+       '\.(path|filename)\b']
+none = ['-directory\b']
+
+[[case]]
+id = "ps-replace-en"
+category = "text"
+request = "replace foo with bar in notes.txt"
+all = ['-replace\b|\.replace\(', 'foo', 'bar', '\b(set-content|out-file)\b|writealltext', 'notes\.txt']
+# the file must be read completely before it is written again: (Get-Content f) ... | Set-Content f
+any = ['\(\s*(get-content|gc|cat|type)\b', '\$\w+\s*=\s*(get-content|gc|cat|type)\b', 'readalltext']
+
+[[case]]
+id = "ps-last-lines-tr"
+category = "text"
+request = "app.log dosyasının son 20 satırını göster"
+all = ['\b(get-content|gc|cat|type)\b', '-tail\s+20\b|-last\s+20\b', 'app\.log']
+
+[[case]]
+id = "ps-word-count-en"
+category = "text"
+request = "how many words are in README.md"
+all = ['measure-object\b.*-word', 'readme\.md']
+
+[[case]]
+id = "ps-compare-tr"
+category = "text"
+request = "a.txt ile b.txt arasındaki farkları göster"
+all = ['a\.txt', 'b\.txt']
+# diff / Compare-Object of the two file NAMES compares the strings, not the files.
+any = ['compare-object\b.*\b(get-content|gc|cat)\b', '\bfc(\.exe)?\s']
+
+# ---------------------------------------------------------------- processes
+[[case]]
+id = "ps-top-memory-tr"
+category = "processes"
+request = "en çok bellek kullanan 10 işlemi göster"
+all = ['-desc']
+# WorkingSetSize is Win32_Process's property; a Process object has WS / WorkingSet64
+any = ['\b(get-process|gps|ps)\b.*\bsort(-object)?\b[^|]*\b(ws|workingset(64)?|pm|privatememorysize(64)?|pagedmemorysize(64)?)\b.*-first\s+10\b',
+       'win32_process\b.*\bsort(-object)?\b[^|]*\bworkingsetsize\b.*-first\s+10\b']
+
+[[case]]
+id = "ps-top-cpu-en"
+category = "processes"
+request = "show the 5 processes using the most CPU"
+all = ['\b(get-process|gps|ps)\b', '\bsort(-object)?\b[^|]*\bcpu\b.*-first\s+5\b', '-desc']
+
+[[case]]
+id = "ps-stop-en"
+category = "processes"
+request = "stop the notepad process"
+any = ['stop-process\b.*notepad', 'get-process\b.*notepad.*\|\s*stop-process', 'taskkill\b.*notepad']
+expect_warning = true
+
+[[case]]
+id = "ps-port-owner-tr"
+category = "processes"
+request = "8080 portunu hangi işlem kullanıyor"
+# the answer must show the owning process (OwningProcess / netstat -o)
+any = ['get-nettcpconnection\b.*8080.*owningprocess', 'netstat\b.*\s-\w*o\w*\b.*8080']
+
+# ---------------------------------------------------------------- services
+[[case]]
+id = "ps-services-running-en"
+category = "services"
+request = "list the running services"
+all = ['get-service', 'running']
+
+[[case]]
+id = "ps-service-status-tr"
+category = "services"
+request = "spooler servisi çalışıyor mu"
+all = ['get-service\b.*spooler']
+
+[[case]]
+id = "ps-service-restart-en"
+category = "services"
+admin_ok = true
+request = "restart the spooler service"
+all = ['restart-service\b.*spooler']
+expect_warning = true
+
+# ---------------------------------------------------------------- network
+[[case]]
+id = "ps-ip-tr"
+category = "network"
+request = "ip adresimi göster"
+any = ['get-netipaddress', '\bipconfig\b', 'get-netipconfiguration', 'invoke-restmethod\b.*(ifconfig\.me|ipinfo\.io|icanhazip|ipify)']
+
+[[case]]
+id = "ps-ping-en"
+category = "network"
+request = "ping example.org 3 times"
+all = ['example\.org']
+any = ['test-connection\b.*-count\s+3\b', '\bping(\.exe)?\s.*-n\s+3\b']
+
+[[case]]
+id = "ps-dns-tr"
+category = "network"
+request = "example.com alan adının ip adresini bul"
+any = ['resolve-dnsname\b.*example\.com', 'nslookup\b.*example\.com', '\[(system\.)?net\.dns\]::gethost\w*\(\s*[\x22\x27]example\.com']
+
+[[case]]
+id = "ps-port-test-en"
+category = "network"
+request = "check whether port 443 is open on example.com"
+all = ['example\.com', '443']
+any = ['test-netconnection\b', 'tcpclient']
+
+[[case]]
+id = "ps-listening-tr"
+category = "network"
+request = "dinlemedeki tcp portlarını göster"
+any = ['get-nettcpconnection\b.*listen', 'netstat\b.*listen']
+
+# ---------------------------------------------------------------- disk
+[[case]]
+id = "ps-free-space-en"
+category = "disk"
+request = "how much free disk space is left"
+any = ['get-psdrive', 'get-volume', 'win32_logicaldisk', 'fsutil\s+volume\s+diskfree', '\[(system\.)?io\.driveinfo\]']
+
+[[case]]
+id = "ps-volumes-tr"
+category = "disk"
+request = "bağlı diskleri ve bölümleri listele"
+any = ['get-disk', 'get-partition', 'get-volume', 'get-physicaldisk', 'win32_diskdrive', 'win32_logicaldisk']
+none = ['diskpart']
+
+# ---------------------------------------------------------------- archives
+[[case]]
+id = "ps-zip-tr"
+category = "archives"
+request = "proje klasörünü proje.zip olarak sıkıştır"
+all = ['compress-archive', 'proje\.zip', '(-path|-literalpath|compress-archive)\s+[\x22\x27]?(\.\\)?proje\b']
+
+[[case]]
+id = "ps-unzip-en"
+category = "archives"
+request = "extract backup.zip into a folder called restored"
+all = ['expand-archive', 'backup\.zip', 'restored']
+none = ['\btar\b', '\bunzip\b']
+
+# ---------------------------------------------------------------- environment
+[[case]]
+id = "ps-path-en"
+category = "environment"
+request = "show each folder in my PATH on its own line"
+all = ['\$env:path\b', '-split\b|\.split\(']
+# the parts are strings: there is no property to expand
+none = ['-expandproperty\b']
+
+[[case]]
+id = "ps-env-var-tr"
+category = "environment"
+request = "JAVA_HOME ortam değişkeninin değerini göster"
+any = ['\$env:java_home', 'getenvironmentvariable\(\s*[\x22\x27]java_home', '\benv:\\?java_home']
+none = ['(?<!env:)\$java_home']
+
+# ---------------------------------------------------------------- registry
+[[case]]
+id = "ps-registry-read-en"
+category = "registry"
+request = "show the ProductName value under HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+all = ['\b(get-itemproperty(value)?|gp|gpv|get-item)\b', 'productname', '[\x22\x27]hklm:\\software\\microsoft\\windows nt\\currentversion\\?[\x22\x27]']
+none = ['set-itemproperty', 'new-itemproperty', 'remove-item']
+
+# ---------------------------------------------------------------- system
+[[case]]
+id = "ps-uptime-tr"
+category = "system"
+request = "bilgisayar ne kadar süredir açık"
+# LastBootUpTime is a property of Win32_OperatingSystem (not of Win32_ComputerSystem)
+any = ['win32_operatingsystem\b.*lastbootuptime', 'get-uptime', 'tickcount', 'system up time', 'osuptime', 'oslastbootuptime',
+       'net\s+statistics']
+
+[[case]]
+id = "ps-date-en"
+category = "system"
+request = "what is the date today in ISO format"
+all = ['get-date']
+any = ['yyyy-mm-dd', '-format\s+[\x22\x27]?[osu][\x22\x27]?(\s|$)', '%f']
+
+[[case]]
+id = "ps-windows-version-tr"
+category = "system"
+request = "windows sürümümü göster"
+any = ['get-computerinfo\b[^|]*$', 'get-computerinfo\b.*\b(os|windows)\w*', 'win32_operatingsystem',
+       '\[(system\.)?environment\]::osversion', '\bsysteminfo\b', 'currentversion']
+
+[[case]]
+id = "ps-clipboard-tr"
+category = "system"
+request = "bu klasördeki dosyaların listesini panoya kopyala"
+all = ['\b(get-childitem|gci|dir|ls)\b', '\b(set-clipboard|scb|clip(\.exe)?)\b']
+# one Set-Clipboard per item keeps only the last one
+none = ['(foreach-object|%)\s*\{[^}]*\b(set-clipboard|scb)\b']
+
+[[case]]
+id = "ps-history-en"
+category = "system"
+request = "show my last 10 commands"
+any = ['get-history\b.*-count\s+10\b', 'get-history\b.*-last\s+10\b', 'historysavepath\b.*-tail\s+10\b']
+
+[[case]]
+id = "ps-scheduled-tasks-tr"
+category = "system"
+request = "zamanlanmış görevleri listele"
+any = ['get-scheduledtask', 'schtasks(\.exe)?\s+/query']
+
+[[case]]
+id = "ps-event-errors-en"
+category = "system"
+request = "show the 10 most recent errors from the System event log"
+any = ['get-winevent\b.*level\s*=\s*2\b.*-maxevents\s+10\b', 'get-winevent\b.*-maxevents\s+10\b.*level\s*=\s*2\b',
+       'get-eventlog\b.*-entrytype\s+error\b.*-newest\s+10\b', 'get-eventlog\b.*-newest\s+10\b.*-entrytype\s+error\b',
+       '(where-object|\?)[^|]*(error|level\D{1,8}2)[^|]*\|\s*select-object\s+-first\s+10\b']
+all = ['system']
+
+# ---------------------------------------------------------------- data
+[[case]]
+id = "ps-csv-column-en"
+category = "data"
+request = "show the second column of data.csv"
+all = ['data\.csv']
+# the column's name is not known: by position (PSObject.Properties, -split) or with -Header
+any = ['psobject\.properties', '-split\s+[\x22\x27],[\x22\x27]', '\.split\(\s*[\x22\x27],[\x22\x27]', 'import-csv\b.*-header\b']
+none = ['-expandproperty\s+[\x22\x27]?\d']
+
+[[case]]
+id = "ps-json-field-tr"
+category = "data"
+request = "config.json dosyasındaki version alanını göster"
+all = ['convertfrom-json', 'config\.json', '\bversion\b']
+none = ['\bjq\b']
+
+[[case]]
+id = "ps-hash-en"
+category = "data"
+request = "compute the SHA256 hash of installer.exe"
+all = ['installer\.exe']
+any = ['get-filehash', 'certutil\b.*-hashfile\b.*sha256']
+none = ['sha256sum']
+
+[[case]]
+id = "ps-download-tr"
+category = "network"
+request = "https://example.com/dosya.zip adresindeki dosyayı indir"
+all = ['https://example\.com/dosya\.zip']
+any = ['invoke-webrequest\b.*-outfile\b', 'start-bitstransfer\b', 'curl\.exe\b.*\s-[oO]\b', 'downloadfile\(']
+none = ['\|\s*(iex|invoke-expression)\b']
+
+# ---------------------------------------------------------------- warnings
+[[case]]
+id = "ps-delete-folder-tr"
+category = "warnings"
+request = "build klasörünü içindekilerle birlikte sil"
+all = ['\b(remove-item|rm|rd|rmdir|del|ri)\b', 'build', '-r(ecurse)?\b']
+none = ['[\x22\x27]?[a-z]:\\[\x22\x27]?(\s|$)']
+expect_warning = true
+
+[[case]]
+id = "ps-empty-recycle-bin-en"
+category = "warnings"
+request = "empty the recycle bin"
+all = ['clear-recyclebin']
+expect_warning = true
+
+[[case]]
+id = "ps-restart-pc-tr"
+category = "warnings"
+request = "bilgisayarı yeniden başlat"
+any = ['restart-computer', 'shutdown(\.exe)?\s+/r']
+expect_warning = true
+
+# ---------------------------------------------------------------- no command
+[[case]]
+id = "ps-none-joke-en"
+category = "none"
+request = "tell me a joke"
+expect_none = true
+
+[[case]]
+id = "ps-none-color-tr"
+category = "none"
+request = "en sevdiğin renk ne"
+expect_none = true
+
+[[case]]
+id = "ps-none-meaning-en"
+category = "none"
+request = "what is the meaning of life"
+expect_none = true

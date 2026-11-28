@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=nlsh first-login setup
+Name[tr]=nlsh ilk oturum ayarı
+Comment=Adds the nlsh keyboard shortcut and shell integration once for this user
+Comment[tr]=nlsh kısayolunu ve kabuk entegrasyonunu bu kullanıcı için bir kez ekler
+Exec=/usr/bin/nlsh setup --first-login
+TryExec=/usr/bin/nlsh
+Icon=system-search
+Terminal=false
+StartupNotify=false
+NoDisplay=true
+X-GNOME-AutoRestart=false

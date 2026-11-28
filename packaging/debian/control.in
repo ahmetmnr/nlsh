@@ -1,0 +1,23 @@
+Package: nlsh
+Version: @VERSION@
+Architecture: all
+Maintainer: ahmetmnr <ahmetmnr@users.noreply.github.com>
+Installed-Size: @INSTALLED_SIZE@
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, libglib2.0-bin, init-system-helpers (>= 1.61)
+Recommends: man-db
+Suggests: tmux
+Section: utils
+Priority: optional
+Homepage: https://github.com/ahmetmnr/nlsh
+Vcs-Browser: https://github.com/ahmetmnr/nlsh
+Vcs-Git: https://github.com/ahmetmnr/nlsh.git
+Description: natural language as a layer of the shell and the GNOME desktop
+ nlsh turns a sentence typed in bash (English or Turkish) into a shell command
+ that is placed on the prompt for the user to edit and run, explains the last
+ command that returned a non-zero exit status, and maps desktop requests
+ ("turn off wifi") onto a fixed list of permitted actions run by a per-user
+ service (nlshd). The short command "ai" is the same program. Everything runs
+ offline with a small local language model.
+ .
+ The model server (Ollama) and the model (about 2.5 GB) are not part of this
+ package; after installing it, run "nlsh setup".

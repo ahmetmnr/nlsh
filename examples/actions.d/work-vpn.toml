@@ -1,0 +1,25 @@
+# A user-defined nlsh action (docs/ACTIONS.md). Copy it to ~/.config/nlsh/actions.d/
+# (or /etc/nlsh/actions.d/ for every user), change "Work VPN" to the name of your VPN
+# connection in Settings > Network, and check with `ai actions` and `ai doctor`.
+#
+#   ai connect to the work vpn        ai iş vpn'ine bağlan
+
+id = "work_vpn"
+title = { en = "Work VPN", tr = "İş VPN'i" }
+description = { en = "Connects to or disconnects from the work VPN.", tr = "İş VPN'ine bağlanır veya bağlantıyı keser." }
+# What the action selector is told (default: the English description).
+prompt = "Connects to or disconnects from the work VPN (VPN connection of the office)."
+# Not given: "confirm" (a user-defined action asks before it runs). "safe" runs it at once.
+risk = "safe"
+
+# One program with fixed arguments per command; {on|up|down} is "up" when the bool
+# parameter "on" is true and "down" otherwise. Never a shell.
+argv = [["nmcli", "connection", "{on|up|down}", "id", "Work VPN"]]
+
+preview = { en = "The work VPN will be {on|connected|disconnected}.", tr = "İş VPN'i {on|bağlanacak|kesilecek}." }
+done = { en = "The work VPN was {on|connected|disconnected}.", tr = "İş VPN'i {on|bağlandı|kesildi}." }
+
+[[param]]
+name = "on"
+type = "bool"
+description = { en = "true: connect, false: disconnect", tr = "true: bağlan, false: bağlantıyı kes" }

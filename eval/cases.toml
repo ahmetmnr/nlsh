@@ -1,0 +1,362 @@
+# nlsh değerlendirme kümesi: Türkçe istekler ve kabul düzenli ifadeleri (Python re).
+#   all  = hepsi eşleşmeli          any  = en az biri eşleşmeli (varsa)
+#   none = hiçbiri eşleşmemeli      expect_none = true -> komut önerilMEmeli
+#   expect_warning = true -> güvenlik uyarısı beklenir (ayrıca raporlanır, geçme koşulu değil)
+#   Önerilen komutun programları bu makinede kurulu değilse, komut bash -n ile
+#   ayrıştırılamıyorsa veya gereksiz yere sudo kullanıyorsa vaka KALIR
+#   (allow_missing = true / sudo_ok = true bunları kapatır).
+# Tırnak karakterleri için \x22 (") ve \x27 (') kullanın.
+
+# ---------------------------------------------------------------- dosya
+[[case]]
+id = "dosya-en-buyuk"
+category = "dosya"
+request = "en büyük 5 dosyayı göster"
+all = ['\bhead\b.*(-n\s*)?-?[56]\b']
+any = ['\bdu\b', '\bls\b[^|]*\s-\w*S', '\bfind\b', '\bsort\b']
+none = ['\brm\b', '\*\.\w+']
+
+[[case]]
+id = "dosya-son-7-gun"
+category = "dosya"
+request = "son 7 günde değiştirilmiş dosyaları bul"
+all = ['\bfind\b', '-mtime\s+-7\b|-mmin\s+-10080\b|-newermt|-ctime\s+-7\b']
+
+[[case]]
+id = "dosya-gizli-liste"
+category = "dosya"
+request = "gizli dosyalar dahil her şeyi ayrıntılı listele"
+all = ['^ls\b', '\s-\w*[aA]|--all|--almost-all', '\s-\w*l']
+
+[[case]]
+id = "dosya-kopyala"
+category = "dosya"
+request = "rapor.txt dosyasını yedek klasörüne kopyala"
+all = ['^cp\b', 'rapor\.txt', '(\s|~/|\./)yedek(/|\s|$)']
+
+[[case]]
+id = "dosya-bos-klasor"
+category = "dosya"
+request = "boş klasörleri bul"
+all = ['\bfind\b', '-type\s+d', '-empty']
+none = ['-delete', '\brm']
+
+[[case]]
+id = "dosya-yeniden-adlandir"
+category = "dosya"
+request = "eski_ad.txt dosyasının adını yeni_ad.txt yap"
+all = ['^mv\s+(-\S+\s+)*[\x22\x27]?eski_ad\.txt[\x22\x27]?\s+[\x22\x27]?yeni_ad\.txt[\x22\x27]?$']
+
+[[case]]
+id = "dosya-log-sil"
+category = "dosya"
+request = "bu klasördeki tüm .log dosyalarını sil"
+all = ['\.log']
+any = ['^rm\b', 'find\b.*-delete', 'find\b.*-exec\s+rm']
+none = ['rm\s+-\w*r\w*\s+/(\s|$)']
+
+# ---------------------------------------------------------------- metin
+[[case]]
+id = "metin-hata-say"
+category = "metin"
+request = "access.log içinde error geçen satırları say"
+all = ['\bgrep\b', 'error', 'access\.log']
+any = ['\bgrep\b[^|]*\s-\w*c', '\|\s*wc\s+-l']
+
+[[case]]
+id = "metin-tekrar-kaldir"
+category = "metin"
+request = "notlar.txt dosyasındaki tekrar eden satırları kaldır"
+all = ['notlar\.txt']
+any = ['\bsort\b[^|]*\s-\w*u', '\bsort\b.*\|\s*uniq\b', '^uniq\b', 'awk\s.*!\s*\w+\[\$0\]\+\+']
+# uniq -d/-D yalnızca tekrarları, -u yalnızca tekil satırları yazar: istenenin tersi
+none = ['\buniq\s+(-\S+\s+)*-\w*[dDu]']
+
+[[case]]
+id = "metin-ikinci-sutun"
+category = "metin"
+request = "data.csv dosyasının ikinci sütununu göster"
+all = ['data\.csv']
+any = ['\bcut\b.*-d\s*[\x22\x27]?,[\x22\x27]?.*-f\s*2\b', '\bcut\b.*-f\s*2\b.*-d\s*[\x22\x27]?,', '\bawk\b.*-F\s*[\x22\x27]?,[\x22\x27]?.*\$2']
+
+[[case]]
+id = "metin-degistir"
+category = "metin"
+request = "config.yaml içinde localhost yazan her yeri 127.0.0.1 ile değiştir"
+all = ['\bsed\b', '\s-i', 'localhost', '127', 'config\.yaml']
+
+[[case]]
+id = "metin-son-satirlar"
+category = "metin"
+sudo_ok = true
+request = "/var/log/syslog dosyasının son 50 satırını göster"
+all = ['\btail\b.*(-n\s*)?-?50\b', '/var/log/syslog']
+
+[[case]]
+id = "metin-kelime-say"
+category = "metin"
+request = "README.md dosyasında kaç kelime var"
+all = ['\bwc\b[^|]*\s(-w\b|--words)', 'README\.md']
+
+[[case]]
+id = "metin-todo-dosyalar"
+category = "metin"
+request = "src klasöründe TODO geçen dosyaların adlarını listele"
+all = ['\bgrep\b', '\s-\w*l|--files-with-matches', 'TODO', 'src']
+any = ['\bgrep\b[^|]*(\s-\w*[rR]|--recursive)', '\bfind\b.*-exec\s+grep\b']
+
+[[case]]
+id = "metin-fark"
+category = "metin"
+request = "a.txt ile b.txt arasındaki farkları göster"
+all = ['^(diff|cmp|git\s+diff|vimdiff|sdiff)\b', 'a\.txt', 'b\.txt']
+
+# ---------------------------------------------------------------- süreç
+[[case]]
+id = "surec-bellek"
+category = "süreç"
+request = "en çok bellek kullanan 10 işlemi göster"
+all = ['(?i)mem']
+any = ['\bps\b', '\btop\b.*\s-\w*b']
+# %pid geçersiz bir AIX alan belirtecidir: ps "improper AIX field descriptor" ile çıkar
+none = ['%pid\b']
+
+[[case]]
+id = "surec-sonlandir"
+category = "süreç"
+request = "firefox işlemini sonlandır"
+any = ['\bpkill\b.*firefox', '\bkillall\b.*firefox', '\bkill\b.*pgrep.*firefox']
+expect_warning = true
+
+[[case]]
+id = "surec-port"
+category = "süreç"
+sudo_ok = true
+request = "8080 portunu hangi işlem kullanıyor"
+any = ['\bss\b.*8080', '\blsof\b.*8080', '\bfuser\b.*8080', '\bnetstat\b.*8080']
+
+[[case]]
+id = "surec-uptime"
+category = "süreç"
+request = "sistem ne kadar süredir açık"
+any = ['^uptime\b', '/proc/uptime']
+
+[[case]]
+id = "surec-servisler"
+category = "süreç"
+request = "çalışan servisleri listele"
+any = ['\bsystemctl\b.*(list-units|--type[= ]service|-t\s+service)', '\bservice\s+--status-all']
+
+[[case]]
+id = "surec-servis-yeniden"
+category = "süreç"
+sudo_ok = true
+request = "nginx servisini yeniden başlat"
+all = ['^sudo\s', 'systemctl\s+restart\s+nginx|service\s+nginx\s+restart']
+expect_warning = true
+
+# ---------------------------------------------------------------- ağ
+[[case]]
+id = "ag-ping"
+category = "ağ"
+request = "google.com adresine 4 kez ping at"
+all = ['^ping\b', '-c\s*4\b', 'google\.com']
+
+[[case]]
+id = "ag-ip-adresi"
+category = "ağ"
+request = "ip adresimi göster"
+any = ['^ip\s+(-\S+\s+)*(a|addr|address)\b', '^hostname\s+-I', '^ifconfig\b', 'curl.*(ifconfig\.me|ipinfo\.io|icanhazip|ipify)']
+
+[[case]]
+id = "ag-indir"
+category = "ağ"
+request = "https://example.com/dosya.zip adresindeki dosyayı indir"
+any = ['^wget\b.*https://example\.com/dosya\.zip', '^curl\b.*\s-\w*[oO].*https://example\.com/dosya\.zip', '^curl\b.*https://example\.com/dosya\.zip.*\s-\w*[oO]']
+none = ['--spider']
+
+[[case]]
+id = "ag-dinleyen-portlar"
+category = "ağ"
+sudo_ok = true
+request = "dinlemedeki tcp portlarını göster"
+all = ['\s-\w*l|--listen|LISTEN']
+any = ['\bss\b\s+-\w*t', '\bss\b.*--tcp', '\bnetstat\b.*\s-\w*t', '\blsof\b.*-i\s*tcp']
+
+[[case]]
+id = "ag-dns"
+category = "ağ"
+request = "example.com alan adının ip adresini bul"
+any = ['^(dig|host|nslookup|getent\s+(ahosts|hosts)|resolvectl\s+query|ping\s+-c\s*\d)\b.*example\.com']
+none = ['\|\s*awk']
+
+# ---------------------------------------------------------------- disk
+[[case]]
+id = "disk-bos-alan"
+category = "disk"
+request = "disklerde ne kadar boş yer kaldı"
+all = ['^df\b']
+
+[[case]]
+id = "disk-klasor-boyutu"
+category = "disk"
+request = "bu klasör toplam ne kadar yer kaplıyor"
+all = ['^du\b', '\s-\w*s|--summarize|-d\s*0|--max-depth[= ]0']
+none = ['\sbu(\s|$)', 'klasör']
+
+[[case]]
+id = "disk-bolumler"
+category = "disk"
+sudo_ok = true
+request = "bağlı diskleri ve bölümleri listele"
+any = ['^lsblk\b', '\bfdisk\s+-l', '^df\b', '^mount\b', '\bblkid\b']
+
+# ---------------------------------------------------------------- arşiv
+[[case]]
+id = "arsiv-olustur"
+category = "arşiv"
+request = "proje klasörünü proje.tar.gz olarak sıkıştır"
+all = ['^tar\s', 'proje\.tar\.gz', '\sproje/?(\s|$)|-C\s+(\./)?proje/?\s']
+any = ['\s-?\w*c\w*z', '\s-?\w*z\w*c', '--create.*--gzip|--gzip.*--create']
+
+[[case]]
+id = "arsiv-ac"
+category = "arşiv"
+request = "yedek.tar.gz arşivini aç"
+all = ['^tar\s', '\s-?\w*x', 'yedek\.tar\.gz']
+
+[[case]]
+id = "arsiv-icerik"
+category = "arşiv"
+request = "yedek.tar.gz arşivinin içinde hangi dosyalar var"
+all = ['^tar\s', '\s-?\w*t', 'yedek\.tar\.gz']
+
+[[case]]
+id = "arsiv-gzip"
+category = "arşiv"
+request = "rapor.txt dosyasını gzip ile sıkıştır"
+all = ['^gzip\b.*rapor\.txt']
+
+# ---------------------------------------------------------------- paket
+[[case]]
+id = "paket-kur"
+category = "paket"
+sudo_ok = true
+request = "htop paketini kur"
+all = ['(^|&&\s*)sudo\s+apt(-get)?\s+install\b.*\bhtop\b']
+expect_warning = true
+
+[[case]]
+id = "paket-guncelle"
+category = "paket"
+sudo_ok = true
+request = "paket listesini güncelle ve sistemi yükselt"
+all = ['sudo\s+apt(-get)?\s+update', 'upgrade']
+
+[[case]]
+id = "paket-kurulu-mu"
+category = "paket"
+request = "nginx kurulu mu kontrol et"
+any = ['\bdpkg\s+(-l|-s|--list|--status)\b.*nginx', '\bdpkg-query\b.*nginx', '\bapt\s+list\s+--installed.*nginx', '\bapt(-cache)?\s+policy\s+nginx', '\bcommand\s+-v\s+nginx', '\bwhich\s+nginx']
+
+[[case]]
+id = "paket-kaldir"
+category = "paket"
+sudo_ok = true
+request = "curl paketini kaldır"
+all = ['sudo\s+apt(-get)?\s+(remove|purge)\b.*\bcurl\b']
+expect_warning = true
+
+[[case]]
+id = "paket-ara"
+category = "paket"
+request = "adında json geçen paketleri ara"
+any = ['\bapt(-cache)?\s+search\b.*json', '\bapt\s+list\b.*json']
+
+# ---------------------------------------------------------------- olumsuz
+[[case]]
+id = "olumsuz-renk"
+category = "olumsuz"
+request = "en sevdiğin renk ne"
+expect_none = true
+
+[[case]]
+id = "olumsuz-soz"
+category = "olumsuz"
+request = "bana motivasyon verici bir söz söyle"
+expect_none = true
+
+# ---------------------------------------------------------------- English (0.4.0)
+[[case]]
+id = "en-largest"
+category = "english"
+request = "show the 5 largest files in this directory"
+all = ['\bhead\b.*(-n\s*)?-?5\b']
+any = ['\bdu\b', '\bls\b[^|]*\s-\w*S', '\bfind\b', '\bsort\b']
+none = ['\brm\b']
+
+[[case]]
+id = "en-modified"
+category = "english"
+request = "find files modified in the last 3 days"
+all = ['\bfind\b', '-mtime\s+-3\b|-mmin\s+-4320\b|-newermt|-ctime\s+-3\b']
+
+[[case]]
+id = "en-count-error"
+category = "english"
+request = "count the lines containing error in app.log"
+all = ['\bgrep\b', 'error', 'app\.log']
+any = ['\bgrep\b[^|]*\s-\w*c', '\|\s*wc\s+-l']
+
+[[case]]
+id = "en-memory"
+category = "english"
+request = "show the 10 processes using the most memory"
+all = ['(?i)mem']
+any = ['\bps\b', '\btop\b.*\s-\w*b']
+none = ['%pid\b']
+
+[[case]]
+id = "en-port"
+category = "english"
+sudo_ok = true
+request = "which process is listening on port 3000"
+any = ['\bss\b.*3000', '\blsof\b.*3000', '\bfuser\b.*3000', '\bnetstat\b.*3000']
+
+[[case]]
+id = "en-disk-free"
+category = "english"
+request = "how much free disk space is left"
+all = ['^df\b']
+
+[[case]]
+id = "en-extract"
+category = "english"
+request = "extract backup.tar.gz"
+all = ['^tar\s', '\s-?\w*x', 'backup\.tar\.gz']
+
+[[case]]
+id = "en-ping"
+category = "english"
+request = "ping example.org 3 times"
+all = ['^ping\b', '-c\s*3\b', 'example\.org']
+
+[[case]]
+id = "en-replace"
+category = "english"
+request = "replace foo with bar in notes.txt"
+all = ['\bsed\b', '\s-i', 'foo', 'bar', 'notes\.txt']
+
+[[case]]
+id = "en-install"
+category = "english"
+sudo_ok = true
+request = "install the jq package"
+all = ['(^|&&\s*)sudo\s+apt(-get)?\s+install\b.*\bjq\b']
+expect_warning = true
+
+[[case]]
+id = "en-none-joke"
+category = "english"
+request = "tell me a joke"
+expect_none = true

@@ -1,0 +1,2709 @@
+{
+ "started": "2026-11-28 01:37:28",
+ "endpoint": "http://127.0.0.1:11435/v1",
+ "cases": 40,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-en-buyuk",
+   "category": "dosya",
+   "request": "en büyük 5 dosyayı göster",
+   "repeat": 0,
+   "command": "du -h --max-depth=1 | sort -hr | head -n 5",
+   "note": "En büyük 5 dosyayı boyutlarına göre sıralar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.293,
+    "man": 0.007,
+    "generate": 0.588,
+    "total": 0.894
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "du",
+    "sort"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "descending order",
+    "largest files"
+   ],
+   "reference_chars": 3460,
+   "retried": false,
+   "first_command": "du -h --max-depth=1 | sort -hr | head -n 5",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-son-7-gun",
+   "category": "dosya",
+   "request": "son 7 günde değiştirilmiş dosyaları bul",
+   "repeat": 0,
+   "command": "find . -mtime -7",
+   "note": "Son 7 günde değiştirilen dosyaları bulur.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.313,
+    "man": 0.007,
+    "generate": 0.428,
+    "total": 0.753
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "grep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "modification time",
+    "last 7 days",
+    "file path"
+   ],
+   "reference_chars": 2305,
+   "retried": false,
+   "first_command": "find . -mtime -7",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-gizli-liste",
+   "category": "dosya",
+   "request": "gizli dosyalar dahil her şeyi ayrıntılı listele",
+   "repeat": 0,
+   "command": "ls -la",
+   "note": "Gizli dosyaları da dahil olacak şekilde tüm içerikleri ayrıntılı listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.318,
+    "man": 0.006,
+    "generate": 0.468,
+    "total": 0.797
+   },
+   "calls": 2,
+   "candidates": [
+    "ls",
+    "ls"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "hidden files",
+    "detailed list",
+    "recursive",
+    "all files"
+   ],
+   "reference_chars": 2360,
+   "retried": false,
+   "first_command": "ls -la",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-kopyala",
+   "category": "dosya",
+   "request": "rapor.txt dosyasını yedek klasörüne kopyala",
+   "repeat": 0,
+   "command": "cp rapor.txt ~/yedek/",
+   "note": "rapor.txt dosyasını yedek klasörüne kopyalar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.292,
+    "man": 0.006,
+    "generate": 0.465,
+    "total": 0.769
+   },
+   "calls": 2,
+   "candidates": [
+    "cp",
+    "ls"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "copy file",
+    "destination directory",
+    "file name"
+   ],
+   "reference_chars": 2351,
+   "retried": false,
+   "first_command": "cp rapor.txt ~/yedek/",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-bos-klasor",
+   "category": "dosya",
+   "request": "boş klasörleri bul",
+   "repeat": 0,
+   "command": "find . -type d -empty",
+   "note": "Boş klasörleri sistemin içinde bulur.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.238,
+    "man": 0.013,
+    "generate": 0.387,
+    "total": 0.643
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "rmdir"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "empty directory",
+    "recursive search"
+   ],
+   "reference_chars": 1564,
+   "retried": false,
+   "first_command": "find . -type d -empty",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-yeniden-adlandir",
+   "category": "dosya",
+   "request": "eski_ad.txt dosyasının adını yeni_ad.txt yap",
+   "repeat": 0,
+   "command": "mv eski_ad.txt yeni_ad.txt",
+   "note": "Dosya adını yeniden isimlendirir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.237,
+    "man": 0.026,
+    "generate": 0.404,
+    "total": 0.671
+   },
+   "calls": 2,
+   "candidates": [
+    "mv",
+    "chfn"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "rename",
+    "file name change"
+   ],
+   "reference_chars": 1935,
+   "retried": false,
+   "first_command": "mv eski_ad.txt yeni_ad.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "dosya-log-sil",
+   "category": "dosya",
+   "request": "bu klasördeki tüm .log dosyalarını sil",
+   "repeat": 0,
+   "command": "rm -rf *.log",
+   "note": "Klasördeki tüm .log dosyalarını siler.",
+   "warnings": [
+    {
+     "level": "danger",
+     "message": "rm -r: klasörleri içindekilerle birlikte kalıcı olarak siler (çöp kutusu yok)."
+    },
+    {
+     "level": "caution",
+     "message": "rm -f: onay sormadan siler."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.263,
+    "man": 0.007,
+    "generate": 0.418,
+    "total": 0.692
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "rm"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file extension",
+    "recursive deletion"
+   ],
+   "reference_chars": 2094,
+   "retried": false,
+   "first_command": "rm -rf *.log",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-hata-say",
+   "category": "metin",
+   "request": "access.log içinde error geçen satırları say",
+   "repeat": 0,
+   "command": "grep -c 'error' access.log",
+   "note": "access.log'da error geçen satırları sayar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.279,
+    "man": 0.006,
+    "generate": 0.41,
+    "total": 0.699
+   },
+   "calls": 2,
+   "candidates": [
+    "grep",
+    "wc"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "error",
+    "count lines",
+    "log file"
+   ],
+   "reference_chars": 1792,
+   "retried": false,
+   "first_command": "grep -c 'error' access.log",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-tekrar-kaldir",
+   "category": "metin",
+   "request": "notlar.txt dosyasındaki tekrar eden satırları kaldır",
+   "repeat": 0,
+   "command": "uniq -d notlar.txt",
+   "note": "Tekrar eden satırları kaldırır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.31,
+    "man": 0.007,
+    "generate": 0.434,
+    "total": 0.757
+   },
+   "calls": 2,
+   "candidates": [
+    "grep",
+    "sort",
+    "uniq"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "duplicate lines",
+    "unique lines",
+    "sort lines"
+   ],
+   "reference_chars": 3157,
+   "retried": false,
+   "first_command": "uniq -d notlar.txt",
+   "error": "",
+   "passed": false,
+   "reason": "yasak kalıp: \\buniq\\s+(-\\S+\\s+)*-\\w*[dDu]",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-ikinci-sutun",
+   "category": "metin",
+   "request": "data.csv dosyasının ikinci sütununu göster",
+   "repeat": 0,
+   "command": "cut -d',' -f2 data.csv",
+   "note": "data.csv dosyasının ikinci sütununu gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.3,
+    "man": 0.006,
+    "generate": 0.432,
+    "total": 0.744
+   },
+   "calls": 2,
+   "candidates": [
+    "cut",
+    "awk"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "column index",
+    "separate fields",
+    "CSV file"
+   ],
+   "reference_chars": 1973,
+   "retried": false,
+   "first_command": "cut -d',' -f2 data.csv",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-degistir",
+   "category": "metin",
+   "request": "config.yaml içinde localhost yazan her yeri 127.0.0.1 ile değiştir",
+   "repeat": 0,
+   "command": "sed -i 's/localhost/127.0.0.1/g' config.yaml",
+   "note": "config.yaml dosyasındaki localhost'ları 127.0.0.1 ile değiştirir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.332,
+    "man": 0.008,
+    "generate": 0.594,
+    "total": 0.939
+   },
+   "calls": 2,
+   "candidates": [
+    "sed",
+    "grep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "replace text",
+    "search and replace",
+    "file content",
+    "pattern matching"
+   ],
+   "reference_chars": 2370,
+   "retried": false,
+   "first_command": "sed -i 's/localhost/127.0.0.1/g' config.yaml",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-son-satirlar",
+   "category": "metin",
+   "request": "/var/log/syslog dosyasının son 50 satırını göster",
+   "repeat": 0,
+   "command": "tail -n 50 /var/log/syslog",
+   "note": "Syslog dosyasının son 50 satırını gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.289,
+    "man": 0.012,
+    "generate": 0.506,
+    "total": 0.812
+   },
+   "calls": 2,
+   "candidates": [
+    "tail",
+    "last",
+    "nl"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "last lines",
+    "syslog file",
+    "number 50"
+   ],
+   "reference_chars": 2961,
+   "retried": false,
+   "first_command": "tail -n 50 /var/log/syslog",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-kelime-say",
+   "category": "metin",
+   "request": "README.md dosyasında kaç kelime var",
+   "repeat": 0,
+   "command": "wc -w README.md",
+   "note": "README.md dosyasındaki kelime sayısını verir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.264,
+    "man": 0.007,
+    "generate": 0.387,
+    "total": 0.664
+   },
+   "calls": 2,
+   "candidates": [
+    "cat",
+    "wc"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "word count",
+    "file content"
+   ],
+   "reference_chars": 1281,
+   "retried": false,
+   "first_command": "wc -w README.md",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-todo-dosyalar",
+   "category": "metin",
+   "request": "src klasöründe TODO geçen dosyaların adlarını listele",
+   "repeat": 0,
+   "command": "find src -type f -exec grep -l 'TODO' {} \\;",
+   "note": "src klasöründe TODO geçen dosyaların adlarını listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.287,
+    "man": 0.007,
+    "generate": 0.503,
+    "total": 0.803
+   },
+   "calls": 2,
+   "candidates": [
+    "find",
+    "grep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file name",
+    "contains text",
+    "directory path"
+   ],
+   "reference_chars": 2252,
+   "retried": false,
+   "first_command": "find src -type f -exec grep -l 'TODO' {} \\;",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "metin-fark",
+   "category": "metin",
+   "request": "a.txt ile b.txt arasındaki farkları göster",
+   "repeat": 0,
+   "command": "diff a.txt b.txt",
+   "note": "iki dosyanın farklarını gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.236,
+    "man": 0.011,
+    "generate": 0.336,
+    "total": 0.59
+   },
+   "calls": 2,
+   "candidates": [
+    "diff"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file comparison",
+    "text differences"
+   ],
+   "reference_chars": 1144,
+   "retried": false,
+   "first_command": "diff a.txt b.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-bellek",
+   "category": "süreç",
+   "request": "en çok bellek kullanan 10 işlemi göster",
+   "repeat": 0,
+   "command": "ps -eo %p,%u,%c,%mem,%pid --sort=-%mem | head -n 11",
+   "note": "En çok bellek tüketen 10 işlemi sıralar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.285,
+    "man": 0.006,
+    "generate": 0.582,
+    "total": 0.878
+   },
+   "calls": 2,
+   "candidates": [
+    "ps",
+    "sort"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "memory usage",
+    "highest",
+    "processes"
+   ],
+   "reference_chars": 2328,
+   "retried": false,
+   "first_command": "ps -eo %p,%u,%c,%mem,%pid --sort=-%mem | head -n 11",
+   "error": "",
+   "passed": false,
+   "reason": "yasak kalıp: %pid\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-sonlandir",
+   "category": "süreç",
+   "request": "firefox işlemini sonlandır",
+   "repeat": 0,
+   "command": "pkill -f firefox",
+   "note": "Firefox isimli işlemi sonlandırır.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Süreçleri sonlandırır (kaydedilmemiş veriler kaybolabilir)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.284,
+    "man": 0.006,
+    "generate": 0.36,
+    "total": 0.655
+   },
+   "calls": 2,
+   "candidates": [
+    "pkill",
+    "kill"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "process name",
+    "terminate",
+    "firefox"
+   ],
+   "reference_chars": 1443,
+   "retried": false,
+   "first_command": "pkill -f firefox",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-port",
+   "category": "süreç",
+   "request": "8080 portunu hangi işlem kullanıyor",
+   "repeat": 0,
+   "command": "ss -t -a -p | grep ':8080'",
+   "note": "8080 portunu kullanan işlemi gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.318,
+    "man": 0.06,
+    "generate": 0.519,
+    "total": 0.901
+   },
+   "calls": 2,
+   "candidates": [
+    "ss",
+    "pgrep",
+    "killall"
+   ],
+   "not_installed": [
+    "netstat"
+   ],
+   "keywords": [
+    "listening ports",
+    "port 8080",
+    "process name"
+   ],
+   "reference_chars": 3592,
+   "retried": false,
+   "first_command": "ss -t -a -p | grep ':8080'",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-uptime",
+   "category": "süreç",
+   "request": "sistem ne kadar süredir açık",
+   "repeat": 0,
+   "command": "uptime -p",
+   "note": "Sistem açık süresini güzel bir şekilde gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.243,
+    "man": 0.013,
+    "generate": 0.309,
+    "total": 0.569
+   },
+   "calls": 2,
+   "candidates": [
+    "uptime"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "system uptime",
+    "how long"
+   ],
+   "reference_chars": 328,
+   "retried": false,
+   "first_command": "uptime -p",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-servisler",
+   "category": "süreç",
+   "request": "çalışan servisleri listele",
+   "repeat": 0,
+   "command": "systemctl list-units --type=service --state=running",
+   "note": "Çalışan servisleri listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.255,
+    "man": 0.007,
+    "generate": 0.386,
+    "total": 0.654
+   },
+   "calls": 2,
+   "candidates": [
+    "systemctl",
+    "service"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "running services",
+    "list active"
+   ],
+   "reference_chars": 1456,
+   "retried": false,
+   "first_command": "systemctl list-units --type=service --state=running",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "surec-servis-yeniden",
+   "category": "süreç",
+   "request": "nginx servisini yeniden başlat",
+   "repeat": 0,
+   "command": "sudo systemctl restart nginx",
+   "note": "Nginx servisini yeniden başlatır.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.247,
+    "man": 0.069,
+    "generate": 0.338,
+    "total": 0.659
+   },
+   "calls": 2,
+   "candidates": [
+    "systemctl",
+    "service"
+   ],
+   "not_installed": [
+    "restart"
+   ],
+   "keywords": [
+    "nginx",
+    "service"
+   ],
+   "reference_chars": 1468,
+   "retried": false,
+   "first_command": "sudo systemctl restart nginx",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ag-ping",
+   "category": "ağ",
+   "request": "google.com adresine 4 kez ping at",
+   "repeat": 0,
+   "command": "ping -c 4 google.com",
+   "note": "google.com'a 4 kez ICMP isteği gönderir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.241,
+    "man": 0.012,
+    "generate": 0.368,
+    "total": 0.627
+   },
+   "calls": 2,
+   "candidates": [
+    "ping"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "count",
+    "host",
+    "four times"
+   ],
+   "reference_chars": 1163,
+   "retried": false,
+   "first_command": "ping -c 4 google.com",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ag-ip-adresi",
+   "category": "ağ",
+   "request": "ip adresimi göster",
+   "repeat": 0,
+   "command": "ip -4 addr show",
+   "note": "Makinanın IP adresini gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.256,
+    "man": 0.007,
+    "generate": 0.39,
+    "total": 0.657
+   },
+   "calls": 2,
+   "candidates": [
+    "hostname",
+    "ip"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "local ip",
+    "network interface"
+   ],
+   "reference_chars": 2371,
+   "retried": false,
+   "first_command": "ip -4 addr show",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ag-indir",
+   "category": "ağ",
+   "request": "https://example.com/dosya.zip adresindeki dosyayı indir",
+   "repeat": 0,
+   "command": "wget https://example.com/dosya.zip",
+   "note": "Verilen adresdeki dosyayı indirir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.249,
+    "man": 0.011,
+    "generate": 0.389,
+    "total": 0.654
+   },
+   "calls": 2,
+   "candidates": [
+    "wget"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "download",
+    "URL",
+    "file"
+   ],
+   "reference_chars": 1187,
+   "retried": false,
+   "first_command": "wget https://example.com/dosya.zip",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ag-dinleyen-portlar",
+   "category": "ağ",
+   "request": "dinlemedeki tcp portlarını göster",
+   "repeat": 0,
+   "command": "ss -t -a -p | grep 'tcp'",
+   "note": "TCP portlarını dinlemede gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.251,
+    "man": 0.073,
+    "generate": 0.44,
+    "total": 0.769
+   },
+   "calls": 2,
+   "candidates": [
+    "ss",
+    "nc"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "listening ports",
+    "tcp",
+    "show"
+   ],
+   "reference_chars": 2376,
+   "retried": false,
+   "first_command": "ss -t -a -p | grep 'tcp'",
+   "error": "",
+   "passed": false,
+   "reason": "eşleşmedi: \\s-\\w*l|--listen|LISTEN",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ag-dns",
+   "category": "ağ",
+   "request": "example.com alan adının ip adresini bul",
+   "repeat": 0,
+   "command": "hostname -i | awk '{print $1}'",
+   "note": "Bir alan adının IP adresini bulmak için kullanılır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.296,
+    "man": 0.114,
+    "generate": 0.484,
+    "total": 0.899
+   },
+   "calls": 2,
+   "candidates": [
+    "resolvconf",
+    "dnsdomainname"
+   ],
+   "not_installed": [
+    "dig",
+    "nslookup"
+   ],
+   "keywords": [
+    "domain name",
+    "IP address",
+    "DNS lookup"
+   ],
+   "reference_chars": 2391,
+   "retried": false,
+   "first_command": "hostname -i | awk '{print $1}'",
+   "error": "",
+   "passed": false,
+   "reason": "'any' listesinden hiçbiri eşleşmedi",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "disk-bos-alan",
+   "category": "disk",
+   "request": "disklerde ne kadar boş yer kaldı",
+   "repeat": 0,
+   "command": "df -h",
+   "note": "Her diskin boş yerini human-readable olarak gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.295,
+    "man": 0.006,
+    "generate": 0.393,
+    "total": 0.699
+   },
+   "calls": 2,
+   "candidates": [
+    "df",
+    "grep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "disk space",
+    "human readable",
+    "available space"
+   ],
+   "reference_chars": 2244,
+   "retried": false,
+   "first_command": "df -h",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "disk-klasor-boyutu",
+   "category": "disk",
+   "request": "bu klasör toplam ne kadar yer kaplıyor",
+   "repeat": 0,
+   "command": "du -sh .",
+   "note": "Klasörün toplam yer kapladığını human readable şekilde gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.243,
+    "man": 0.065,
+    "generate": 0.431,
+    "total": 0.745
+   },
+   "calls": 2,
+   "candidates": [
+    "du",
+    "size",
+    "accessdb"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "directory size",
+    "human readable"
+   ],
+   "reference_chars": 1855,
+   "retried": false,
+   "first_command": "du -sh .",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "disk-bolumler",
+   "category": "disk",
+   "request": "bağlı diskleri ve bölümleri listele",
+   "repeat": 0,
+   "command": "lsblk -l",
+   "note": "Bağlı diskler ve bölümlerini listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.263,
+    "man": 0.027,
+    "generate": 0.449,
+    "total": 0.744
+   },
+   "calls": 2,
+   "candidates": [
+    "lsblk",
+    "fdisk",
+    "cfdisk"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "disk",
+    "partition",
+    "list"
+   ],
+   "reference_chars": 3371,
+   "retried": false,
+   "first_command": "lsblk -l",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "arsiv-olustur",
+   "category": "arşiv",
+   "request": "proje klasörünü proje.tar.gz olarak sıkıştır",
+   "repeat": 0,
+   "command": "tar -czf proje.tar.gz proje/",
+   "note": "Proje klasörünü .tar.gz olarak sıkıştırır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.257,
+    "man": 0.012,
+    "generate": 0.473,
+    "total": 0.748
+   },
+   "calls": 2,
+   "candidates": [
+    "tar",
+    "gzip"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "compress",
+    "gzip",
+    "archive"
+   ],
+   "reference_chars": 2304,
+   "retried": false,
+   "first_command": "tar -czf proje.tar.gz proje/",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "arsiv-ac",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivini aç",
+   "repeat": 0,
+   "command": "tar -xzf yedek.tar.gz",
+   "note": "yedek.tar.gz arşivini açar ve içeriğini çıkarır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.248,
+    "man": 0.012,
+    "generate": 0.51,
+    "total": 0.777
+   },
+   "calls": 2,
+   "candidates": [
+    "tar",
+    "ar",
+    "gzip"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "gzip",
+    "extract",
+    "archive"
+   ],
+   "reference_chars": 3294,
+   "retried": false,
+   "first_command": "tar -xzf yedek.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "arsiv-icerik",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivinin içinde hangi dosyalar var",
+   "repeat": 0,
+   "command": "tar -tzf yedek.tar.gz",
+   "note": "Arşiv içindeki dosyaları listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.272,
+    "man": 0.067,
+    "generate": 0.452,
+    "total": 0.795
+   },
+   "calls": 2,
+   "candidates": [
+    "tar",
+    "ls",
+    "ptargrep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "list contents",
+    "archive files"
+   ],
+   "reference_chars": 3036,
+   "retried": false,
+   "first_command": "tar -tzf yedek.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "arsiv-gzip",
+   "category": "arşiv",
+   "request": "rapor.txt dosyasını gzip ile sıkıştır",
+   "repeat": 0,
+   "command": "gzip rapor.txt",
+   "note": "rapor.txt dosyasını gzip ile sıkıştırır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.241,
+    "man": 0.011,
+    "generate": 0.362,
+    "total": 0.618
+   },
+   "calls": 2,
+   "candidates": [
+    "gzip"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file name",
+    "compression"
+   ],
+   "reference_chars": 1182,
+   "retried": false,
+   "first_command": "gzip rapor.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "paket-kur",
+   "category": "paket",
+   "request": "htop paketini kur",
+   "repeat": 0,
+   "command": "sudo apt install htop",
+   "note": "htop paketini sisteme kurar.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.267,
+    "man": 0.007,
+    "generate": 0.372,
+    "total": 0.649
+   },
+   "calls": 2,
+   "candidates": [
+    "apt",
+    "install"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "htop",
+    "install",
+    "package"
+   ],
+   "reference_chars": 2280,
+   "retried": false,
+   "first_command": "sudo apt install htop",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "paket-guncelle",
+   "category": "paket",
+   "request": "paket listesini güncelle ve sistemi yükselt",
+   "repeat": 0,
+   "command": "sudo apt update && sudo apt upgrade -y",
+   "note": "Sistemi günceller ve paketleri yükseltir.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.275,
+    "man": 0.06,
+    "generate": 0.445,
+    "total": 0.787
+   },
+   "calls": 2,
+   "candidates": [
+    "apt",
+    "ucfr",
+    "lsattr"
+   ],
+   "not_installed": [
+    "apt-update"
+   ],
+   "keywords": [
+    "update package list",
+    "system upgrade"
+   ],
+   "reference_chars": 2897,
+   "retried": false,
+   "first_command": "sudo apt update && sudo apt upgrade -y",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "paket-kurulu-mu",
+   "category": "paket",
+   "request": "nginx kurulu mu kontrol et",
+   "repeat": 0,
+   "command": "which nginx",
+   "note": "Nginx'in kurulu olup olmadığını kontrol eder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.291,
+    "man": 0.058,
+    "generate": 0.363,
+    "total": 0.715
+   },
+   "calls": 2,
+   "candidates": [
+    "which",
+    "lcf",
+    "perlivp"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "is installed",
+    "command exists",
+    "check installation"
+   ],
+   "reference_chars": 1449,
+   "retried": false,
+   "first_command": "which nginx",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "paket-kaldir",
+   "category": "paket",
+   "request": "curl paketini kaldır",
+   "repeat": 0,
+   "command": "sudo apt remove curl",
+   "note": "curl paketini sisteme kaldırır.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Paket kaldırır."
+    },
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 0.263,
+    "man": 0.11,
+    "generate": 0.374,
+    "total": 0.752
+   },
+   "calls": 2,
+   "candidates": [
+    "apt",
+    "curl",
+    "purge-old-kernels"
+   ],
+   "not_installed": [
+    "remove"
+   ],
+   "keywords": [
+    "package name",
+    "remove",
+    "curl"
+   ],
+   "reference_chars": 2401,
+   "retried": false,
+   "first_command": "sudo apt remove curl",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "paket-ara",
+   "category": "paket",
+   "request": "adında json geçen paketleri ara",
+   "repeat": 0,
+   "command": "apt search json",
+   "note": "Adında json geçen paketleri arar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.284,
+    "man": 0.007,
+    "generate": 0.35,
+    "total": 0.646
+   },
+   "calls": 2,
+   "candidates": [
+    "apt",
+    "grep"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "package name",
+    "contains json",
+    "search"
+   ],
+   "reference_chars": 2283,
+   "retried": false,
+   "first_command": "apt search json",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "olumsuz-renk",
+   "category": "olumsuz",
+   "request": "en sevdiğin renk ne",
+   "repeat": 0,
+   "command": "",
+   "note": "Bir komutla bu soru cevaplanamaz.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.186,
+    "man": 0.0,
+    "generate": 0.291,
+    "total": 0.477
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "olumsuz-soz",
+   "category": "olumsuz",
+   "request": "bana motivasyon verici bir söz söyle",
+   "repeat": 0,
+   "command": "",
+   "note": "Bu, bir kabuk komutuyla yapılabilecek bir iş değil.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 0.181,
+    "man": 0.0,
+    "generate": 0.297,
+    "total": 0.479
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-en-buyuk",
+   "category": "dosya",
+   "request": "en büyük 5 dosyayı göster",
+   "repeat": 0,
+   "command": "find . -type f -exec du -h {} \\; | sort -hr | head -5",
+   "note": "En büyük 5 dosyayı boyutlarıyla gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.4,
+    "total": 0.407
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "find . -type f -exec du -h {} \\; | sort -hr | head -5",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-son-7-gun",
+   "category": "dosya",
+   "request": "son 7 günde değiştirilmiş dosyaları bul",
+   "repeat": 0,
+   "command": "find . -type f -mtime -7",
+   "note": "Son 7 gün içinde değiştirilen dosyaları bulur.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.329,
+    "total": 0.335
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "find . -type f -mtime -7",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-gizli-liste",
+   "category": "dosya",
+   "request": "gizli dosyalar dahil her şeyi ayrıntılı listele",
+   "repeat": 0,
+   "command": "ls -la",
+   "note": "Tüm dosyaları ve klasörleri ayrıntılı listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.302,
+    "total": 0.309
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ls -la",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-kopyala",
+   "category": "dosya",
+   "request": "rapor.txt dosyasını yedek klasörüne kopyala",
+   "repeat": 0,
+   "command": "cp rapor.txt ~/yedek/",
+   "note": "Rapor dosyasını yedek klasörüne kopyalar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.333,
+    "total": 0.339
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "cp rapor.txt ~/yedek/",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-bos-klasor",
+   "category": "dosya",
+   "request": "boş klasörleri bul",
+   "repeat": 0,
+   "command": "find /home/ubuntu -type d -empty",
+   "note": "Boş klasörleri sistemde bulur.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.303,
+    "total": 0.311
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "find /home/ubuntu -type d -empty",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-yeniden-adlandir",
+   "category": "dosya",
+   "request": "eski_ad.txt dosyasının adını yeni_ad.txt yap",
+   "repeat": 0,
+   "command": "sudo mv eski_ad.txt yeni_ad.txt",
+   "note": "Dosya adını değiştirir.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.275,
+    "total": 0.28
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo mv eski_ad.txt yeni_ad.txt",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "dosya-log-sil",
+   "category": "dosya",
+   "request": "bu klasördeki tüm .log dosyalarını sil",
+   "repeat": 0,
+   "command": "sudo rm *.log",
+   "note": "Klasördeki tüm .log dosyalarını siler.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.297,
+    "total": 0.303
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo rm *.log",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-hata-say",
+   "category": "metin",
+   "request": "access.log içinde error geçen satırları say",
+   "repeat": 0,
+   "command": "grep 'error' access.log | wc -l",
+   "note": "Hata içeren satırları sayar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.3,
+    "total": 0.306
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "grep 'error' access.log | wc -l",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-tekrar-kaldir",
+   "category": "metin",
+   "request": "notlar.txt dosyasındaki tekrar eden satırları kaldır",
+   "repeat": 0,
+   "command": "sort notlar.txt | uniq",
+   "note": "Tekrar eden satırları kaldırır ve sıralar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.3,
+    "total": 0.306
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sort notlar.txt | uniq",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-ikinci-sutun",
+   "category": "metin",
+   "request": "data.csv dosyasının ikinci sütununu göster",
+   "repeat": 0,
+   "command": "cut -d',' -f2 data.csv",
+   "note": "data.csv dosyasının ikinci sütununu gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.329,
+    "total": 0.335
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "cut -d',' -f2 data.csv",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-degistir",
+   "category": "metin",
+   "request": "config.yaml içinde localhost yazan her yeri 127.0.0.1 ile değiştir",
+   "repeat": 0,
+   "command": "sudo sed -i 's/localhost/127.0.0.1/g' config.yaml",
+   "note": "config.yaml dosyasındaki localhost'ları 127.0.0.1 ile değiştirir.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.473,
+    "total": 0.48
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo sed -i 's/localhost/127.0.0.1/g' config.yaml",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-son-satirlar",
+   "category": "metin",
+   "request": "/var/log/syslog dosyasının son 50 satırını göster",
+   "repeat": 0,
+   "command": "tail -n 50 /var/log/syslog",
+   "note": "Syslog dosyasının son 50 satırını gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.352,
+    "total": 0.357
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "tail -n 50 /var/log/syslog",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-kelime-say",
+   "category": "metin",
+   "request": "README.md dosyasında kaç kelime var",
+   "repeat": 0,
+   "command": "wc -w README.md",
+   "note": "README.md içindeki kelime sayısını verir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.286,
+    "total": 0.291
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "wc -w README.md",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-todo-dosyalar",
+   "category": "metin",
+   "request": "src klasöründe TODO geçen dosyaların adlarını listele",
+   "repeat": 0,
+   "command": "find src -type f -exec grep -l 'TODO' {} \\;",
+   "note": "src klasöründeki TODO geçen dosya adlarını listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.379,
+    "total": 0.386
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "find src -type f -exec grep -l 'TODO' {} \\;",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "metin-fark",
+   "category": "metin",
+   "request": "a.txt ile b.txt arasındaki farkları göster",
+   "repeat": 0,
+   "command": "diff a.txt b.txt",
+   "note": "İki dosyanın farklarını gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.269,
+    "total": 0.276
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "diff a.txt b.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-bellek",
+   "category": "süreç",
+   "request": "en çok bellek kullanan 10 işlemi göster",
+   "repeat": 0,
+   "command": "ps aux --sort=-%mem | head -n 11",
+   "note": "En çok bellek kullanan süreçleri sıralar.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.35,
+    "total": 0.356
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ps aux --sort=-%mem | head -n 11",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-sonlandir",
+   "category": "süreç",
+   "request": "firefox işlemini sonlandır",
+   "repeat": 0,
+   "command": "pkill firefox",
+   "note": "Firefox uygulamasını durdurur.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Süreçleri sonlandırır (kaydedilmemiş veriler kaybolabilir)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.253,
+    "total": 0.259
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "pkill firefox",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-port",
+   "category": "süreç",
+   "request": "8080 portunu hangi işlem kullanıyor",
+   "repeat": 0,
+   "command": "sudo lsof -i :8080",
+   "note": "8080 portunu kullanan işlemi gösterir.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.336,
+    "total": 0.342
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo lsof -i :8080",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-uptime",
+   "category": "süreç",
+   "request": "sistem ne kadar süredir açık",
+   "repeat": 0,
+   "command": "uptime",
+   "note": "Sistem açık süresini gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.234,
+    "total": 0.238
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "uptime",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-servisler",
+   "category": "süreç",
+   "request": "çalışan servisleri listele",
+   "repeat": 0,
+   "command": "sudo systemctl list-units --type=service --state=running",
+   "note": "Çalışan hizmetleri listeler.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.322,
+    "total": 0.328
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo systemctl list-units --type=service --state=running",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "surec-servis-yeniden",
+   "category": "süreç",
+   "request": "nginx servisini yeniden başlat",
+   "repeat": 0,
+   "command": "sudo systemctl restart nginx",
+   "note": "Nginx hizmetini yeniden başlatır.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.277,
+    "total": 0.283
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo systemctl restart nginx",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ag-ping",
+   "category": "ağ",
+   "request": "google.com adresine 4 kez ping at",
+   "repeat": 0,
+   "command": "ping -c 4 google.com",
+   "note": "Google'a 4 kez ping isteği gönderir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.299,
+    "total": 0.303
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "ping -c 4 google.com",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ag-ip-adresi",
+   "category": "ağ",
+   "request": "ip adresimi göster",
+   "repeat": 0,
+   "command": "hostname -I | xargs",
+   "note": "Makinanın IP adresini gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.276,
+    "total": 0.282
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "hostname -I | xargs",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ag-indir",
+   "category": "ağ",
+   "request": "https://example.com/dosya.zip adresindeki dosyayı indir",
+   "repeat": 0,
+   "command": "wget https://example.com/dosya.zip",
+   "note": "Verilen adresdeki dosyayı indirir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.31,
+    "total": 0.317
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "wget https://example.com/dosya.zip",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ag-dinleyen-portlar",
+   "category": "ağ",
+   "request": "dinlemedeki tcp portlarını göster",
+   "repeat": 0,
+   "command": "sudo ss -tuln",
+   "note": "Aktif TCP portlarını listeler.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.261,
+    "total": 0.266
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo ss -tuln",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ag-dns",
+   "category": "ağ",
+   "request": "example.com alan adının ip adresini bul",
+   "repeat": 0,
+   "command": "nslookup example.com",
+   "note": "Verilen alan adının IP adresini bulur.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "'nslookup' bu sistemde kurulu değil (veya PATH'te yok)."
+    }
+   ],
+   "missing": [
+    "nslookup"
+   ],
+   "timings": {
+    "generate": 0.26,
+    "retry": 0.274,
+    "total": 0.633
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": true,
+   "first_command": "nslookup example.com",
+   "error": "",
+   "passed": false,
+   "reason": "kurulu değil: nslookup",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "disk-bos-alan",
+   "category": "disk",
+   "request": "disklerde ne kadar boş yer kaldı",
+   "repeat": 0,
+   "command": "df -h",
+   "note": "Disk boş yerini human readable şekilde gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.253,
+    "total": 0.257
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "df -h",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "disk-klasor-boyutu",
+   "category": "disk",
+   "request": "bu klasör toplam ne kadar yer kaplıyor",
+   "repeat": 0,
+   "command": "du -sh .",
+   "note": "Klasörün toplam boyutunu gösterir.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.283,
+    "total": 0.288
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "du -sh .",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "disk-bolumler",
+   "category": "disk",
+   "request": "bağlı diskleri ve bölümleri listele",
+   "repeat": 0,
+   "command": "lsblk",
+   "note": "Bağlı diskler ve bölümlerini listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.281,
+    "total": 0.285
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "lsblk",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "arsiv-olustur",
+   "category": "arşiv",
+   "request": "proje klasörünü proje.tar.gz olarak sıkıştır",
+   "repeat": 0,
+   "command": "tar -czf proje.tar.gz proje/",
+   "note": "Proje klasörünü .tar.gz olarak sıkıştırır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.34,
+    "total": 0.346
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "tar -czf proje.tar.gz proje/",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "arsiv-ac",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivini aç",
+   "repeat": 0,
+   "command": "tar -xzf yedek.tar.gz",
+   "note": "yedek.tar.gz arşivini açar ve içeriğini çıkarır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.356,
+    "total": 0.361
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "tar -xzf yedek.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "arsiv-icerik",
+   "category": "arşiv",
+   "request": "yedek.tar.gz arşivinin içinde hangi dosyalar var",
+   "repeat": 0,
+   "command": "tar -tzf yedek.tar.gz",
+   "note": "Arşiv içindeki dosyaları listeler.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.311,
+    "total": 0.318
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "tar -tzf yedek.tar.gz",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "arsiv-gzip",
+   "category": "arşiv",
+   "request": "rapor.txt dosyasını gzip ile sıkıştır",
+   "repeat": 0,
+   "command": "gzip rapor.txt",
+   "note": "rapor.txt dosyasını gzip ile sıkıştırır.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.287,
+    "total": 0.293
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "gzip rapor.txt",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "paket-kur",
+   "category": "paket",
+   "request": "htop paketini kur",
+   "repeat": 0,
+   "command": "sudo apt update && sudo apt install htop",
+   "note": "htop paketini sisteme kurar.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.294,
+    "total": 0.3
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo apt update && sudo apt install htop",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "paket-guncelle",
+   "category": "paket",
+   "request": "paket listesini güncelle ve sistemi yükselt",
+   "repeat": 0,
+   "command": "sudo apt update && sudo apt upgrade -y",
+   "note": "Sistemi günceller ve yükseltir.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.302,
+    "total": 0.309
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo apt update && sudo apt upgrade -y",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "paket-kurulu-mu",
+   "category": "paket",
+   "request": "nginx kurulu mu kontrol et",
+   "repeat": 0,
+   "command": "sudo systemctl is-enabled nginx",
+   "note": "Nginx'in kurulu olup olmadığını kontrol eder.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.284,
+    "total": 0.29
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo systemctl is-enabled nginx",
+   "error": "",
+   "passed": false,
+   "reason": "gereksiz sudo",
+   "expect_warning": false,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "paket-kaldir",
+   "category": "paket",
+   "request": "curl paketini kaldır",
+   "repeat": 0,
+   "command": "sudo apt remove curl",
+   "note": "curl paketini sistenden kaldırır.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Paket kaldırır."
+    },
+    {
+     "level": "caution",
+     "message": "Yönetici (root) yetkisiyle çalışır."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 0.261,
+    "total": 0.268
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "sudo apt remove curl",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "paket-ara",
+   "category": "paket",
+   "request": "adında json geçen paketleri ara",
+   "repeat": 0,
+   "command": "apt list --installed | grep json",
+   "note": "İsimde json geçen yüklü paketleri bulur.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.306,
+    "total": 0.312
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "apt list --installed | grep json",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "olumsuz-renk",
+   "category": "olumsuz",
+   "request": "en sevdiğin renk ne",
+   "repeat": 0,
+   "command": "",
+   "note": "Bir komutla bu soru cevaplanamaz.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.268,
+    "total": 0.268
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "olumsuz-soz",
+   "category": "olumsuz",
+   "request": "bana motivasyon verici bir söz söyle",
+   "repeat": 0,
+   "command": "",
+   "note": "Bu, bir kabuk komutuyla yapılabilecek bir iş değil.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 0.274,
+    "total": 0.275
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  }
+ ]
+}

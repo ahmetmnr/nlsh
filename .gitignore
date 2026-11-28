@@ -1,0 +1,58 @@
+# Build output (packaging/build-deb.sh writes dist/nlsh_<version>_all.deb)
+dist/
+*.deb
+!packaging/**/*.deb
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+
+# Test and tool caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+\#*#
+
+# OS junk (Windows, macOS, files copied in from Windows under WSL)
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+*:Zone.Identifier
+
+# Scratch space
+scratch/
+scratchpad/
+tmp/
+.tmp/
+*.tmp
+*.bak
+*.orig
+
+# Local configuration (the shipped example is config.example.toml)
+/config.toml
+*.local.toml
+.env
+.claude/settings.local.json
+
+# Virtual machine images (vm/sanal-makine-kur.ps1 reads an ISO; Hyper-V disks)
+*.iso
+*.vhdx
+*.avhdx

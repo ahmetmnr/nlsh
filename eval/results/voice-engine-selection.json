@@ -1,0 +1,4580 @@
+{
+ "what": "Engine and model selection for voice control (0.6.0): 24 TTS clips of eval/voice.toml (12 en, 12 tr), one engine run per clip (model load included), 4 CPU threads unless noted. Windows 11, Intel Core Ultra 9 285HX; 'linux' = the Linux builds in WSL2 Ubuntu 24.04 on the same machine. exact: transcript equals the sentence after normalising case, punctuation, number words (eval/run_voice.py). peak_mb: peak working set (Windows) / max RSS (Linux). 'auto' rows here are the engine's own language detection without nlsh's retry unless marked nlsh-retry.",
+ "configs": [
+  {
+   "config": "wcpp-tiny",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 13,
+   "exact_en": 10,
+   "exact_tr": 2,
+   "median_s": 0.62,
+   "max_s": 0.7,
+   "peak_mb": 204.2,
+   "note": "summary from the run's own log (WER 0.235); one per-clip line was not parseable",
+   "records": [
+    {
+     "id": "en02",
+     "seconds": 0.6,
+     "peak_mb": 203.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 0.59,
+     "peak_mb": 203.1,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 0.6,
+     "peak_mb": 203.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 0.59,
+     "peak_mb": 202.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 0.61,
+     "peak_mb": 203.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 0.62,
+     "peak_mb": 203.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 0.61,
+     "peak_mb": 203.4,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.62,
+     "peak_mb": 203.6,
+     "detected": "en",
+     "exact": false,
+     "text": "OpenGitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 0.62,
+     "peak_mb": 203.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the ten largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 0.63,
+     "peak_mb": 204.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 0.63,
+     "peak_mb": 203.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 0.61,
+     "peak_mb": 203.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.62,
+     "peak_mb": 203.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi yüzde eleye yerler."
+    },
+    {
+     "id": "tr03",
+     "seconds": 0.61,
+     "peak_mb": 203.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.64,
+     "peak_mb": 204.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenler klas örünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 0.67,
+     "peak_mb": 203.7,
+     "detected": "zh",
+     "exact": false,
+     "text": "隨時都沒有辦法"
+    },
+    {
+     "id": "tr06",
+     "seconds": 0.62,
+     "peak_mb": 203.5,
+     "detected": "ro",
+     "exact": false,
+     "text": "Nu-i tot va."
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.61,
+     "peak_mb": 203.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gezi uşun aç."
+    },
+    {
+     "id": "tr08",
+     "seconds": 0.65,
+     "peak_mb": 204.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "İnternette İstanbul havadurumunlara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 0.66,
+     "peak_mb": 203.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük on dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.63,
+     "peak_mb": 204.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 0.7,
+     "peak_mb": 204.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndiril annerdik ipi edefi dosyalarını belgeleri taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.63,
+     "peak_mb": 203.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "On da keyka sonra cayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-base",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 15,
+   "exact_en": 12,
+   "exact_tr": 3,
+   "median_s": 1.32,
+   "max_s": 2.17,
+   "peak_mb": 317.5,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 1.28,
+     "peak_mb": 316.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 1.28,
+     "peak_mb": 316.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 1.25,
+     "peak_mb": 316.2,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 1.28,
+     "peak_mb": 316.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 1.25,
+     "peak_mb": 315.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 1.29,
+     "peak_mb": 316.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 1.31,
+     "peak_mb": 317.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 1.32,
+     "peak_mb": 316.9,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 1.3,
+     "peak_mb": 316.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Open GitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 1.32,
+     "peak_mb": 317.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 1.32,
+     "peak_mb": 317.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 1.31,
+     "peak_mb": 317.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 1.38,
+     "peak_mb": 316.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 2.17,
+     "peak_mb": 317.2,
+     "detected": "fr",
+     "exact": false,
+     "text": "C'est si plus d'élire, y'a alors là."
+    },
+    {
+     "id": "tr03",
+     "seconds": 1.28,
+     "peak_mb": 316.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 1.33,
+     "peak_mb": 317.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenler kulağı sorunu aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 1.4,
+     "peak_mb": 317.0,
+     "detected": "zh",
+     "exact": false,
+     "text": "請試做馬門可否"
+    },
+    {
+     "id": "tr06",
+     "seconds": 1.36,
+     "peak_mb": 317.0,
+     "detected": "pl",
+     "exact": false,
+     "text": "Lój to to, ac."
+    },
+    {
+     "id": "tr07",
+     "seconds": 1.28,
+     "peak_mb": 316.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gece usunaç."
+    },
+    {
+     "id": "tr08",
+     "seconds": 1.33,
+     "peak_mb": 317.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "İnternette İstanbul Hava Durumun var ha."
+    },
+    {
+     "id": "tr09",
+     "seconds": 1.36,
+     "peak_mb": 317.3,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 1.32,
+     "peak_mb": 316.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Displerine kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 1.42,
+     "peak_mb": 317.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenlerdeki pdf dosyalarını belgilere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 1.31,
+     "peak_mb": 317.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-base",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 15,
+   "exact_en": 12,
+   "exact_tr": 3,
+   "median_s": 0.86,
+   "max_s": 1.02,
+   "peak_mb": 318.3,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 0.76,
+     "peak_mb": 317.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 0.78,
+     "peak_mb": 317.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 0.85,
+     "peak_mb": 315.6,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 0.77,
+     "peak_mb": 316.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 0.86,
+     "peak_mb": 315.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 0.78,
+     "peak_mb": 316.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 0.92,
+     "peak_mb": 317.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 0.82,
+     "peak_mb": 317.4,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.92,
+     "peak_mb": 316.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Open GitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 0.94,
+     "peak_mb": 316.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 0.93,
+     "peak_mb": 317.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 0.84,
+     "peak_mb": 316.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 0.88,
+     "peak_mb": 316.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.94,
+     "peak_mb": 317.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi yüzde elir ya yalva."
+    },
+    {
+     "id": "tr03",
+     "seconds": 0.78,
+     "peak_mb": 316.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.83,
+     "peak_mb": 317.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenler kulağı sorunu aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 1.02,
+     "peak_mb": 317.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sizi zahmadan kapat."
+    },
+    {
+     "id": "tr06",
+     "seconds": 0.88,
+     "peak_mb": 316.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "Lui tutu aç."
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.88,
+     "peak_mb": 317.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gece usunaç."
+    },
+    {
+     "id": "tr08",
+     "seconds": 0.83,
+     "peak_mb": 317.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "İnternette İstanbul Hava Durumun var ha."
+    },
+    {
+     "id": "tr09",
+     "seconds": 0.85,
+     "peak_mb": 316.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.93,
+     "peak_mb": 316.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Displerine kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 0.91,
+     "peak_mb": 318.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenlerdeki pdf dosyalarını belgilere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.79,
+     "peak_mb": 316.8,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-base-q8_0",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 15,
+   "exact_en": 12,
+   "exact_tr": 3,
+   "median_s": 0.98,
+   "max_s": 1.14,
+   "peak_mb": 248.3,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 0.93,
+     "peak_mb": 247.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 0.93,
+     "peak_mb": 247.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 1.02,
+     "peak_mb": 247.5,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 0.93,
+     "peak_mb": 247.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 1.02,
+     "peak_mb": 247.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 0.93,
+     "peak_mb": 246.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 0.95,
+     "peak_mb": 247.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 0.98,
+     "peak_mb": 247.5,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.95,
+     "peak_mb": 247.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Open GitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 0.95,
+     "peak_mb": 247.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 0.97,
+     "peak_mb": 247.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 1.07,
+     "peak_mb": 246.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 1.05,
+     "peak_mb": 247.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.99,
+     "peak_mb": 247.7,
+     "detected": "fr",
+     "exact": false,
+     "text": "C'est si usual, il y a rien là."
+    },
+    {
+     "id": "tr03",
+     "seconds": 1.05,
+     "peak_mb": 247.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.98,
+     "peak_mb": 247.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenler kulağı sorunu aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 1.14,
+     "peak_mb": 248.1,
+     "detected": "zh",
+     "exact": false,
+     "text": "請試做馬門可否"
+    },
+    {
+     "id": "tr06",
+     "seconds": 1.09,
+     "peak_mb": 248.0,
+     "detected": "pl",
+     "exact": false,
+     "text": "Luj to to, ac."
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.97,
+     "peak_mb": 247.4,
+     "detected": "hi",
+     "exact": false,
+     "text": "گیدی اوشو ناچ"
+    },
+    {
+     "id": "tr08",
+     "seconds": 1.08,
+     "peak_mb": 248.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "İnternette İstanbul Hava Durumun var ha."
+    },
+    {
+     "id": "tr09",
+     "seconds": 1.09,
+     "peak_mb": 247.3,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.95,
+     "peak_mb": 248.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "Displenine kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 1.05,
+     "peak_mb": 248.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "İndirilenlerdeki pdf dosyalarını belgilere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.95,
+     "peak_mb": 247.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q5_1",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 4.18,
+   "max_s": 4.47,
+   "peak_mb": 504.9,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 3.98,
+     "peak_mb": 504.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 4.07,
+     "peak_mb": 504.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 4.04,
+     "peak_mb": 503.8,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 4.24,
+     "peak_mb": 504.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 3.98,
+     "peak_mb": 502.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 4.21,
+     "peak_mb": 504.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 4.17,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 4.13,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 4.14,
+     "peak_mb": 504.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 4.16,
+     "peak_mb": 504.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 4.12,
+     "peak_mb": 504.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 4.14,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 4.18,
+     "peak_mb": 503.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 4.28,
+     "peak_mb": 504.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 4.1,
+     "peak_mb": 504.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "Ekranı kilitle."
+    },
+    {
+     "id": "tr04",
+     "seconds": 4.32,
+     "peak_mb": 504.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 4.16,
+     "peak_mb": 503.8,
+     "detected": "fr",
+     "exact": false,
+     "text": "C'est si tu es ma même copotte."
+    },
+    {
+     "id": "tr06",
+     "seconds": 4.19,
+     "peak_mb": 504.0,
+     "detected": "pl",
+     "exact": false,
+     "text": "Luj to tłacz."
+    },
+    {
+     "id": "tr07",
+     "seconds": 4.26,
+     "peak_mb": 504.3,
+     "detected": "ru",
+     "exact": false,
+     "text": "Едешь и ночь."
+    },
+    {
+     "id": "tr08",
+     "seconds": 4.27,
+     "peak_mb": 504.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumu'nu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 4.27,
+     "peak_mb": 504.8,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 4.29,
+     "peak_mb": 504.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 4.47,
+     "peak_mb": 504.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 4.2,
+     "peak_mb": 504.4,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q5_1",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 2.29,
+   "max_s": 2.56,
+   "peak_mb": 504.7,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 2.21,
+     "peak_mb": 503.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 2.29,
+     "peak_mb": 503.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 2.26,
+     "peak_mb": 503.1,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 2.25,
+     "peak_mb": 504.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 2.25,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 2.31,
+     "peak_mb": 503.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 2.32,
+     "peak_mb": 504.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 2.27,
+     "peak_mb": 503.8,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 2.44,
+     "peak_mb": 504.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 2.31,
+     "peak_mb": 504.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 2.33,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 2.32,
+     "peak_mb": 504.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 2.23,
+     "peak_mb": 503.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 2.28,
+     "peak_mb": 504.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 2.21,
+     "peak_mb": 504.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "Ekranı kilitle."
+    },
+    {
+     "id": "tr04",
+     "seconds": 2.33,
+     "peak_mb": 504.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 2.28,
+     "peak_mb": 504.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sizi tamamen kapat."
+    },
+    {
+     "id": "tr06",
+     "seconds": 2.23,
+     "peak_mb": 503.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Lütfen izlediğiniz için teşekkürler."
+    },
+    {
+     "id": "tr07",
+     "seconds": 2.23,
+     "peak_mb": 503.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gidiyo şu noc."
+    },
+    {
+     "id": "tr08",
+     "seconds": 2.43,
+     "peak_mb": 504.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumu'nu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 2.47,
+     "peak_mb": 504.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 2.29,
+     "peak_mb": 503.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 2.56,
+     "peak_mb": 504.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 2.38,
+     "peak_mb": 504.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 3.15,
+   "max_s": 3.31,
+   "peak_mb": 579.2,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 3.1,
+     "peak_mb": 577.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 3.1,
+     "peak_mb": 578.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 3.2,
+     "peak_mb": 577.4,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 3.14,
+     "peak_mb": 577.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 3.09,
+     "peak_mb": 576.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 3.11,
+     "peak_mb": 576.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 3.15,
+     "peak_mb": 577.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 3.14,
+     "peak_mb": 579.1,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 3.16,
+     "peak_mb": 577.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 3.24,
+     "peak_mb": 578.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 3.14,
+     "peak_mb": 578.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 3.31,
+     "peak_mb": 578.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 3.14,
+     "peak_mb": 578.1,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 3.13,
+     "peak_mb": 578.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 3.09,
+     "peak_mb": 579.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "Ekranı kilitle."
+    },
+    {
+     "id": "tr04",
+     "seconds": 3.3,
+     "peak_mb": 578.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 3.24,
+     "peak_mb": 578.3,
+     "detected": "fr",
+     "exact": false,
+     "text": "C'est si tu es mon aménacopote."
+    },
+    {
+     "id": "tr06",
+     "seconds": 3.13,
+     "peak_mb": 578.6,
+     "detected": "pl",
+     "exact": false,
+     "text": "Luj to tłacz!"
+    },
+    {
+     "id": "tr07",
+     "seconds": 3.13,
+     "peak_mb": 577.4,
+     "detected": "ru",
+     "exact": false,
+     "text": "Едил всю ночь."
+    },
+    {
+     "id": "tr08",
+     "seconds": 3.2,
+     "peak_mb": 578.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumu'nu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 3.21,
+     "peak_mb": 578.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 3.15,
+     "peak_mb": 578.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 3.3,
+     "peak_mb": 578.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 3.15,
+     "peak_mb": 577.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 4.69,
+   "max_s": 4.84,
+   "peak_mb": 806.0,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 4.58,
+     "peak_mb": 804.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 4.61,
+     "peak_mb": 805.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 4.58,
+     "peak_mb": 804.7,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 4.7,
+     "peak_mb": 804.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 4.55,
+     "peak_mb": 804.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 4.69,
+     "peak_mb": 805.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 4.72,
+     "peak_mb": 805.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 4.78,
+     "peak_mb": 805.9,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 4.65,
+     "peak_mb": 805.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 4.68,
+     "peak_mb": 805.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 4.71,
+     "peak_mb": 805.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 4.71,
+     "peak_mb": 805.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 4.62,
+     "peak_mb": 805.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 4.66,
+     "peak_mb": 805.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 4.62,
+     "peak_mb": 805.3,
+     "detected": "tr",
+     "exact": true,
+     "text": "Ekranı kilitle."
+    },
+    {
+     "id": "tr04",
+     "seconds": 4.72,
+     "peak_mb": 806.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 4.74,
+     "peak_mb": 805.9,
+     "detected": "fr",
+     "exact": false,
+     "text": "C'est si tu es mon aménacopote."
+    },
+    {
+     "id": "tr06",
+     "seconds": 4.61,
+     "peak_mb": 805.2,
+     "detected": "pl",
+     "exact": false,
+     "text": "Luj to tłacz!"
+    },
+    {
+     "id": "tr07",
+     "seconds": 4.63,
+     "peak_mb": 805.9,
+     "detected": "ru",
+     "exact": false,
+     "text": "Едил всю ночь."
+    },
+    {
+     "id": "tr08",
+     "seconds": 4.71,
+     "peak_mb": 806.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumu'nu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 4.76,
+     "peak_mb": 806.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 4.68,
+     "peak_mb": 806.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 4.84,
+     "peak_mb": 805.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 4.7,
+     "peak_mb": 805.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 2.72,
+   "max_s": 3.04,
+   "peak_mb": 806.7,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 2.68,
+     "peak_mb": 805.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 2.64,
+     "peak_mb": 805.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 2.6,
+     "peak_mb": 804.3,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 2.62,
+     "peak_mb": 806.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 2.59,
+     "peak_mb": 804.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 2.63,
+     "peak_mb": 805.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 2.72,
+     "peak_mb": 806.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 2.72,
+     "peak_mb": 806.2,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 2.83,
+     "peak_mb": 805.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 2.73,
+     "peak_mb": 806.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 2.72,
+     "peak_mb": 806.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 2.73,
+     "peak_mb": 805.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 2.66,
+     "peak_mb": 805.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 2.7,
+     "peak_mb": 806.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 2.77,
+     "peak_mb": 805.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Ekranı kilitle."
+    },
+    {
+     "id": "tr04",
+     "seconds": 2.73,
+     "peak_mb": 805.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 3.04,
+     "peak_mb": 806.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sessizliyim."
+    },
+    {
+     "id": "tr06",
+     "seconds": 2.9,
+     "peak_mb": 805.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Lüco Tlaç"
+    },
+    {
+     "id": "tr07",
+     "seconds": 2.66,
+     "peak_mb": 805.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gidiyosu noc."
+    },
+    {
+     "id": "tr08",
+     "seconds": 2.88,
+     "peak_mb": 806.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumu'nu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 2.92,
+     "peak_mb": 805.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 2.74,
+     "peak_mb": 805.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dispte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 2.91,
+     "peak_mb": 805.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 2.7,
+     "peak_mb": 805.4,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-large-v3-turbo-q5_0",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 21,
+   "exact_en": 12,
+   "exact_tr": 9,
+   "median_s": 20.06,
+   "max_s": 20.32,
+   "peak_mb": 851.4,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 19.37,
+     "peak_mb": 849.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on Dark Mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 19.64,
+     "peak_mb": 850.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 20.05,
+     "peak_mb": 848.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 19.86,
+     "peak_mb": 850.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the Downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 19.78,
+     "peak_mb": 850.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen"
+    },
+    {
+     "id": "en06",
+     "seconds": 19.82,
+     "peak_mb": 850.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 19.72,
+     "peak_mb": 850.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 19.8,
+     "peak_mb": 850.0,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 20.13,
+     "peak_mb": 850.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 20.01,
+     "peak_mb": 850.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 20.12,
+     "peak_mb": 850.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 20.21,
+     "peak_mb": 850.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 20.1,
+     "peak_mb": 850.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 20.06,
+     "peak_mb": 850.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50'yi ayarla."
+    },
+    {
+     "id": "tr03",
+     "seconds": 19.99,
+     "peak_mb": 850.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 20.04,
+     "peak_mb": 850.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 20.04,
+     "peak_mb": 850.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "Sesi tamamen kapat."
+    },
+    {
+     "id": "tr06",
+     "seconds": 20.09,
+     "peak_mb": 850.7,
+     "detected": "pl",
+     "exact": false,
+     "text": "Lubię co tłać."
+    },
+    {
+     "id": "tr07",
+     "seconds": 20.16,
+     "peak_mb": 850.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "Gece ışığını aç."
+    },
+    {
+     "id": "tr08",
+     "seconds": 20.1,
+     "peak_mb": 851.0,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumunu ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 20.23,
+     "peak_mb": 850.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 20.15,
+     "peak_mb": 850.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Diskte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 20.32,
+     "peak_mb": 851.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 20.18,
+     "peak_mb": 851.1,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "wcpp-large-v3-turbo-q5_0",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 4,
+   "exact": 4,
+   "exact_en": 4,
+   "exact_tr": 0,
+   "median_s": 10.34,
+   "max_s": 10.41,
+   "peak_mb": 850.6,
+   "note": "stopped after 4 clips (too slow)",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 10.32,
+     "peak_mb": 850.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on Dark Mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 10.33,
+     "peak_mb": 850.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 10.34,
+     "peak_mb": 849.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 10.41,
+     "peak_mb": 850.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the Downloads folder."
+    }
+   ]
+  },
+  {
+   "config": "sherpa-small-int8",
+   "engine": "sherpa-onnx v2.0.3",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 1.631,
+   "max_s": 1.985,
+   "peak_mb": 683.1,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 1.805,
+     "peak_mb": 649.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on Dark Mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 1.529,
+     "peak_mb": 656.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 1.48,
+     "peak_mb": 646.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 1.48,
+     "peak_mb": 651.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 1.449,
+     "peak_mb": 647.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 1.542,
+     "peak_mb": 650.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 1.626,
+     "peak_mb": 658.0,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 1.631,
+     "peak_mb": 659.7,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 1.665,
+     "peak_mb": 658.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 1.636,
+     "peak_mb": 658.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 1.645,
+     "peak_mb": 681.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 1.703,
+     "peak_mb": 659.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 1.563,
+     "peak_mb": 648.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 1.599,
+     "peak_mb": 654.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50 ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 1.568,
+     "peak_mb": 648.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 1.694,
+     "peak_mb": 654.8,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 1.709,
+     "peak_mb": 652.0,
+     "detected": "my",
+     "exact": false,
+     "text": "शिस्चिता म"
+    },
+    {
+     "id": "tr06",
+     "seconds": 1.568,
+     "peak_mb": 647.6,
+     "detected": "pl",
+     "exact": false,
+     "text": "Mój to tłać."
+    },
+    {
+     "id": "tr07",
+     "seconds": 1.613,
+     "peak_mb": 646.5,
+     "detected": "ru",
+     "exact": false,
+     "text": "Едил сю на чь?"
+    },
+    {
+     "id": "tr08",
+     "seconds": 1.7,
+     "peak_mb": 658.3,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumunu Ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 1.811,
+     "peak_mb": 661.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 1.683,
+     "peak_mb": 655.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dizipte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 1.985,
+     "peak_mb": 683.1,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 1.618,
+     "peak_mb": 655.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "sherpa-small-int8",
+   "engine": "sherpa-onnx v2.0.3",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "median_s": 1.611,
+   "max_s": 1.964,
+   "peak_mb": 716.4,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 1.489,
+     "peak_mb": 680.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on Dark Mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 1.501,
+     "peak_mb": 689.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 1.448,
+     "peak_mb": 680.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 1.457,
+     "peak_mb": 685.4,
+     "detected": "en",
+     "exact": true,
+     "text": "Open the downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 1.411,
+     "peak_mb": 679.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 1.513,
+     "peak_mb": 682.9,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 1.631,
+     "peak_mb": 692.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 1.614,
+     "peak_mb": 694.0,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 1.634,
+     "peak_mb": 691.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Open github.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 1.611,
+     "peak_mb": 692.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 1.626,
+     "peak_mb": 715.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 1.659,
+     "peak_mb": 694.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 1.519,
+     "peak_mb": 683.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç."
+    },
+    {
+     "id": "tr02",
+     "seconds": 1.556,
+     "peak_mb": 687.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50 ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 1.516,
+     "peak_mb": 681.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilitli."
+    },
+    {
+     "id": "tr04",
+     "seconds": 1.646,
+     "peak_mb": 687.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 1.612,
+     "peak_mb": 684.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sizi de maalesef yapar."
+    },
+    {
+     "id": "tr06",
+     "seconds": 1.539,
+     "peak_mb": 680.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "Bu yüce tlaç."
+    },
+    {
+     "id": "tr07",
+     "seconds": 1.549,
+     "peak_mb": 681.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gidiyo şunaç."
+    },
+    {
+     "id": "tr08",
+     "seconds": 1.678,
+     "peak_mb": 693.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "İnternette İstanbul Hava Durumunu Ara."
+    },
+    {
+     "id": "tr09",
+     "seconds": 1.784,
+     "peak_mb": 695.6,
+     "detected": "tr",
+     "exact": true,
+     "text": "Bu klasördeki en büyük 10 dosyayı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 1.66,
+     "peak_mb": 689.2,
+     "detected": "tr",
+     "exact": false,
+     "text": "Dizipte ne kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 1.964,
+     "peak_mb": 716.4,
+     "detected": "tr",
+     "exact": true,
+     "text": "İndirilenlerdeki pdf dosyalarını belgelere taşı."
+    },
+    {
+     "id": "tr12",
+     "seconds": 1.56,
+     "peak_mb": 688.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "10 dakika sonra çayı hatırlat."
+    }
+   ]
+  },
+  {
+   "config": "sherpa-base-int8",
+   "engine": "sherpa-onnx v2.0.3",
+   "platform": "windows",
+   "lang": "auto",
+   "clips": 24,
+   "exact": 13,
+   "exact_en": 11,
+   "exact_tr": 2,
+   "median_s": 0.683,
+   "max_s": 0.84,
+   "peak_mb": 327.4,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 0.644,
+     "peak_mb": 326.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 0.655,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 0.623,
+     "peak_mb": 326.7,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 0.696,
+     "peak_mb": 326.8,
+     "detected": "en",
+     "exact": false,
+     "text": "Open the Downloads folder. Open the Downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 0.627,
+     "peak_mb": 326.5,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 0.652,
+     "peak_mb": 326.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 0.683,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 0.684,
+     "peak_mb": 327.2,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.676,
+     "peak_mb": 326.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Open GitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 0.677,
+     "peak_mb": 326.6,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 0.691,
+     "peak_mb": 327.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 0.705,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 0.645,
+     "peak_mb": 326.7,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç"
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.668,
+     "peak_mb": 327.4,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50 ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 0.644,
+     "peak_mb": 327.0,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilit."
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.685,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "indirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 0.706,
+     "peak_mb": 326.7,
+     "detected": "my",
+     "exact": false,
+     "text": "寫寫字 嗎 麵可"
+    },
+    {
+     "id": "tr06",
+     "seconds": 0.649,
+     "peak_mb": 327.1,
+     "detected": "pl",
+     "exact": false,
+     "text": "No i do tłacz."
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.634,
+     "peak_mb": 326.7,
+     "detected": "ru",
+     "exact": false,
+     "text": "Едился ночь"
+    },
+    {
+     "id": "tr08",
+     "seconds": 0.703,
+     "peak_mb": 326.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Internet'te İstanbul Hava durumun var."
+    },
+    {
+     "id": "tr09",
+     "seconds": 0.74,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Bu klasördeki en büyük 10 dosyağı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.693,
+     "peak_mb": 326.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Displenye kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 0.84,
+     "peak_mb": 327.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "indirilenlerdik ip-e df dosyalarını belgilere taşı indir"
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.687,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "sherpa-base-int8",
+   "engine": "sherpa-onnx v2.0.3",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 13,
+   "exact_en": 11,
+   "exact_tr": 2,
+   "median_s": 0.673,
+   "max_s": 0.814,
+   "peak_mb": 327.3,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 0.624,
+     "peak_mb": 327.3,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn on dark mode."
+    },
+    {
+     "id": "en02",
+     "seconds": 0.642,
+     "peak_mb": 327.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Set the volume to 30%."
+    },
+    {
+     "id": "en03",
+     "seconds": 0.612,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound."
+    },
+    {
+     "id": "en04",
+     "seconds": 0.691,
+     "peak_mb": 326.8,
+     "detected": "en",
+     "exact": false,
+     "text": "Open the Downloads folder. Open the Downloads folder."
+    },
+    {
+     "id": "en05",
+     "seconds": 0.622,
+     "peak_mb": 326.8,
+     "detected": "en",
+     "exact": true,
+     "text": "Lock the screen."
+    },
+    {
+     "id": "en06",
+     "seconds": 0.646,
+     "peak_mb": 327.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Turn off the Wi-Fi."
+    },
+    {
+     "id": "en07",
+     "seconds": 0.676,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Search the web for cheap flights to Berlin."
+    },
+    {
+     "id": "en08",
+     "seconds": 0.698,
+     "peak_mb": 326.6,
+     "detected": "en",
+     "exact": true,
+     "text": "How much free disk space do I have?"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.666,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Open GitHub.com in the browser."
+    },
+    {
+     "id": "en10",
+     "seconds": 0.674,
+     "peak_mb": 327.2,
+     "detected": "en",
+     "exact": true,
+     "text": "Show the 10 largest files in this folder."
+    },
+    {
+     "id": "en11",
+     "seconds": 0.695,
+     "peak_mb": 327.1,
+     "detected": "en",
+     "exact": true,
+     "text": "Move the PDF files from downloads to documents."
+    },
+    {
+     "id": "en12",
+     "seconds": 0.697,
+     "peak_mb": 326.7,
+     "detected": "en",
+     "exact": true,
+     "text": "Remind me in 10 minutes to check the oven."
+    },
+    {
+     "id": "tr01",
+     "seconds": 0.63,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": true,
+     "text": "Karanlık moda geç"
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.667,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sesi %50 ayarlı."
+    },
+    {
+     "id": "tr03",
+     "seconds": 0.638,
+     "peak_mb": 327.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "Ekranı kilit."
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.673,
+     "peak_mb": 326.8,
+     "detected": "tr",
+     "exact": true,
+     "text": "indirilenler klasörünü aç."
+    },
+    {
+     "id": "tr05",
+     "seconds": 0.659,
+     "peak_mb": 326.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "Sisi zomai man kapat."
+    },
+    {
+     "id": "tr06",
+     "seconds": 0.636,
+     "peak_mb": 326.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "Rüyü otwatch"
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.651,
+     "peak_mb": 326.6,
+     "detected": "tr",
+     "exact": false,
+     "text": "Gidilsi naci"
+    },
+    {
+     "id": "tr08",
+     "seconds": 0.691,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "Internet'te İstanbul Hava durumun var."
+    },
+    {
+     "id": "tr09",
+     "seconds": 0.734,
+     "peak_mb": 326.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "Bu klasördeki en büyük 10 dosyağı göster."
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.684,
+     "peak_mb": 327.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "Displenye kadar boş yer kaldı."
+    },
+    {
+     "id": "tr11",
+     "seconds": 0.814,
+     "peak_mb": 326.7,
+     "detected": "tr",
+     "exact": false,
+     "text": "indirilenlerdik ip-e df dosyalarını belgilere taşı indir"
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.683,
+     "peak_mb": 326.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "10 dakika sonra çayı hatırlattı."
+    }
+   ]
+  },
+  {
+   "config": "vosk-small",
+   "engine": "Vosk 0.3.45",
+   "platform": "windows",
+   "lang": "forced",
+   "clips": 24,
+   "exact": 12,
+   "exact_en": 10,
+   "exact_tr": 2,
+   "median_s": 0.708,
+   "max_s": 0.907,
+   "peak_mb": 166.8,
+   "note": "",
+   "records": [
+    {
+     "id": "en01",
+     "seconds": 0.74,
+     "peak_mb": 158.1,
+     "detected": "en",
+     "exact": true,
+     "text": "turn on dark mode"
+    },
+    {
+     "id": "en02",
+     "seconds": 0.778,
+     "peak_mb": 159.7,
+     "detected": "en",
+     "exact": true,
+     "text": "set the volume to thirty percent"
+    },
+    {
+     "id": "en03",
+     "seconds": 0.703,
+     "peak_mb": 156.1,
+     "detected": "en",
+     "exact": true,
+     "text": "mute the sound"
+    },
+    {
+     "id": "en04",
+     "seconds": 0.766,
+     "peak_mb": 161.3,
+     "detected": "en",
+     "exact": true,
+     "text": "open the downloads folder"
+    },
+    {
+     "id": "en05",
+     "seconds": 0.708,
+     "peak_mb": 155.2,
+     "detected": "en",
+     "exact": true,
+     "text": "lock the screen"
+    },
+    {
+     "id": "en06",
+     "seconds": 0.746,
+     "peak_mb": 159.0,
+     "detected": "en",
+     "exact": false,
+     "text": "turn off the why fine"
+    },
+    {
+     "id": "en07",
+     "seconds": 0.831,
+     "peak_mb": 162.7,
+     "detected": "en",
+     "exact": true,
+     "text": "search the web for cheap flights to berlin"
+    },
+    {
+     "id": "en08",
+     "seconds": 0.86,
+     "peak_mb": 166.8,
+     "detected": "en",
+     "exact": true,
+     "text": "how much free disk space do i have"
+    },
+    {
+     "id": "en09",
+     "seconds": 0.822,
+     "peak_mb": 161.9,
+     "detected": "en",
+     "exact": false,
+     "text": "open good have dot com in the browser"
+    },
+    {
+     "id": "en10",
+     "seconds": 0.852,
+     "peak_mb": 163.5,
+     "detected": "en",
+     "exact": true,
+     "text": "show the ten largest files in this folder"
+    },
+    {
+     "id": "en11",
+     "seconds": 0.907,
+     "peak_mb": 165.9,
+     "detected": "en",
+     "exact": true,
+     "text": "move the pdf files from downloads to documents"
+    },
+    {
+     "id": "en12",
+     "seconds": 0.871,
+     "peak_mb": 165.4,
+     "detected": "en",
+     "exact": true,
+     "text": "remind me in ten minutes to check the oven"
+    },
+    {
+     "id": "tr01",
+     "seconds": 0.487,
+     "peak_mb": 127.5,
+     "detected": "tr",
+     "exact": true,
+     "text": "karanlık moda geç"
+    },
+    {
+     "id": "tr02",
+     "seconds": 0.495,
+     "peak_mb": 127.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "sizi yüzde elli yi ayarla"
+    },
+    {
+     "id": "tr03",
+     "seconds": 0.506,
+     "peak_mb": 130.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "ekranı kilitli"
+    },
+    {
+     "id": "tr04",
+     "seconds": 0.721,
+     "peak_mb": 156.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "indirilen klasör sürüyor"
+    },
+    {
+     "id": "tr05",
+     "seconds": 0.489,
+     "peak_mb": 128.5,
+     "detected": "tr",
+     "exact": false,
+     "text": "sizi tamamen kapat"
+    },
+    {
+     "id": "tr06",
+     "seconds": 0.662,
+     "peak_mb": 152.3,
+     "detected": "tr",
+     "exact": false,
+     "text": "zihniyet ot var"
+    },
+    {
+     "id": "tr07",
+     "seconds": 0.493,
+     "peak_mb": 129.1,
+     "detected": "tr",
+     "exact": false,
+     "text": "gece ışığına"
+    },
+    {
+     "id": "tr08",
+     "seconds": 0.538,
+     "peak_mb": 130.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "i̇nterneti i̇stanbul hava durumları"
+    },
+    {
+     "id": "tr09",
+     "seconds": 0.604,
+     "peak_mb": 135.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "bu klasör deki en büyük on dosyayı göster"
+    },
+    {
+     "id": "tr10",
+     "seconds": 0.541,
+     "peak_mb": 131.8,
+     "detected": "tr",
+     "exact": false,
+     "text": "düzce ne kadar boş yer kaldı"
+    },
+    {
+     "id": "tr11",
+     "seconds": 0.622,
+     "peak_mb": 139.9,
+     "detected": "tr",
+     "exact": false,
+     "text": "indirilen nerede ki pdf dosyalarını belgelere taşı"
+    },
+    {
+     "id": "tr12",
+     "seconds": 0.517,
+     "peak_mb": 129.2,
+     "detected": "tr",
+     "exact": true,
+     "text": "on dakika sonra çayı hatırlat"
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "threads": 4,
+   "note": "nlsh-retry",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "wer": 0.084,
+   "median_s": 3.179,
+   "max_s": 5.06,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.05,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.194,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.082,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.097,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.057,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.126,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.164,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.155,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.169,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.166,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.189,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.179,
+     "exact": true
+    },
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.121,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.177,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitle.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.143,
+     "exact": true
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.207,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sizi tamamen kapat.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 5.06,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 4.938,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyosu noc.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 4.98,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.239,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.264,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.191,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.345,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.199,
+     "exact": false
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "en",
+   "threads": 4,
+   "note": "en only",
+   "clips": 12,
+   "exact": 12,
+   "exact_en": 12,
+   "exact_tr": 0,
+   "wer": 0.0,
+   "median_s": 1.827,
+   "max_s": 1.969,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.777,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.807,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.792,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.792,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.745,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.799,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.969,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.95,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.827,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.846,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.965,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 1.86,
+     "exact": true
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "tr",
+   "threads": 4,
+   "note": "tr only",
+   "clips": 12,
+   "exact": 6,
+   "exact_en": 0,
+   "exact_tr": 6,
+   "wer": 0.208,
+   "median_s": 1.85,
+   "max_s": 2.002,
+   "records": [
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.82,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.85,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitle.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.792,
+     "exact": true
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.884,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sizi tamamen kapat.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.812,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.812,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyosu noc.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.812,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.9,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.916,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.871,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 2.002,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.847,
+     "exact": false
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q5_1 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "threads": 4,
+   "note": "nlsh-retry",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "wer": 0.084,
+   "median_s": 4.221,
+   "max_s": 6.555,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.08,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.176,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.129,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.221,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.111,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.095,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.187,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.143,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.348,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.319,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.201,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 4.274,
+     "exact": true
+    },
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.155,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.242,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitle.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.141,
+     "exact": true
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.228,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sizi tamamen kapat.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 6.555,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 6.466,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyo şu noc.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 6.495,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.237,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.293,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.216,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.424,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 4.213,
+     "exact": false
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "auto",
+   "threads": 4,
+   "note": "nlsh-retry, greedy decoding (-bs 1)",
+   "clips": 24,
+   "exact": 18,
+   "exact_en": 12,
+   "exact_tr": 6,
+   "wer": 0.084,
+   "median_s": 3.155,
+   "max_s": 4.916,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.048,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.182,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.305,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.19,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.093,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.139,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.161,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.176,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.155,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.151,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.124,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.146,
+     "exact": true
+    },
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.297,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.263,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitli.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.134,
+     "exact": false
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.122,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sesi tamamen kapat.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 4.916,
+     "exact": true
+    },
+    {
+     "id": "tr06",
+     "heard": "Lüco Tlaç",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 4.845,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyo şu noc.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 4.856,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.129,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.149,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.198,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.15,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.073,
+     "exact": false
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "windows",
+   "lang": "tr",
+   "threads": 4,
+   "note": "tr only, vocabulary prompt",
+   "clips": 12,
+   "exact": 6,
+   "exact_en": 0,
+   "exact_tr": 6,
+   "wer": 0.271,
+   "median_s": 1.928,
+   "max_s": 2.137,
+   "records": [
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.888,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.921,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitle.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.872,
+     "exact": true
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.947,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sesitemem, en kopart.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 2.137,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "Bluetooth watch.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.84,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Geçil şu noche.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.876,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.941,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Book lasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.958,
+     "exact": false
+    },
+    {
+     "id": "tr10",
+     "heard": "Dizpte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.928,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 2.068,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlat.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 1.913,
+     "exact": true
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "linux",
+   "lang": "auto",
+   "threads": 4,
+   "note": "nlsh-retry",
+   "clips": 24,
+   "exact": 17,
+   "exact_en": 12,
+   "exact_tr": 5,
+   "wer": 0.109,
+   "median_s": 3.643,
+   "max_s": 6.274,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.556,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.511,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.466,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.626,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.76,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.592,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.635,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.624,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.606,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.629,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.709,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 3.641,
+     "exact": true
+    },
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.602,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.662,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitli.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.582,
+     "exact": false
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.655,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sessizliyim.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 6.274,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 6.003,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyo şu naç.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 5.985,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.684,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.683,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.688,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.757,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 3.643,
+     "exact": false
+    }
+   ]
+  },
+  {
+   "config": "wcpp-small-q8_0 (nlsh driver)",
+   "engine": "whisper.cpp v1.9.2",
+   "platform": "linux",
+   "lang": "auto",
+   "threads": 2,
+   "note": "nlsh-retry, 2 threads",
+   "clips": 24,
+   "exact": 17,
+   "exact_en": 12,
+   "exact_tr": 5,
+   "wer": 0.109,
+   "median_s": 6.041,
+   "max_s": 9.864,
+   "records": [
+    {
+     "id": "en01",
+     "heard": "Turn on dark mode.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.879,
+     "exact": true
+    },
+    {
+     "id": "en02",
+     "heard": "Set the volume to 30%.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.955,
+     "exact": true
+    },
+    {
+     "id": "en03",
+     "heard": "mute the sound",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.888,
+     "exact": true
+    },
+    {
+     "id": "en04",
+     "heard": "Open the downloads folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.987,
+     "exact": true
+    },
+    {
+     "id": "en05",
+     "heard": "Lock the screen.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.833,
+     "exact": true
+    },
+    {
+     "id": "en06",
+     "heard": "Turn off the Wi-Fi.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.955,
+     "exact": true
+    },
+    {
+     "id": "en07",
+     "heard": "Search the web for cheap flights to Berlin.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 6.085,
+     "exact": true
+    },
+    {
+     "id": "en08",
+     "heard": "How much free disk space do I have?",
+     "detected": "en",
+     "retried": false,
+     "seconds": 6.141,
+     "exact": true
+    },
+    {
+     "id": "en09",
+     "heard": "Open github.com in the browser.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 6.041,
+     "exact": true
+    },
+    {
+     "id": "en10",
+     "heard": "Show the 10 largest files in this folder.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 6.065,
+     "exact": true
+    },
+    {
+     "id": "en11",
+     "heard": "Move the PDF files from downloads to documents.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 6.091,
+     "exact": true
+    },
+    {
+     "id": "en12",
+     "heard": "Remind me in 10 minutes to check the oven.",
+     "detected": "en",
+     "retried": false,
+     "seconds": 5.981,
+     "exact": true
+    },
+    {
+     "id": "tr01",
+     "heard": "Karanlık moda geç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 5.883,
+     "exact": true
+    },
+    {
+     "id": "tr02",
+     "heard": "Sesi %50'yi ayarlı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 5.974,
+     "exact": false
+    },
+    {
+     "id": "tr03",
+     "heard": "Ekranı kilitli.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 5.914,
+     "exact": false
+    },
+    {
+     "id": "tr04",
+     "heard": "İndirilenler klasörünü aç.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 6.051,
+     "exact": true
+    },
+    {
+     "id": "tr05",
+     "heard": "Sessizliyim.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 9.864,
+     "exact": false
+    },
+    {
+     "id": "tr06",
+     "heard": "",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 9.415,
+     "exact": false
+    },
+    {
+     "id": "tr07",
+     "heard": "Gidiyo şu naç.",
+     "detected": "tr",
+     "retried": true,
+     "seconds": 9.468,
+     "exact": false
+    },
+    {
+     "id": "tr08",
+     "heard": "İnternette İstanbul Hava Durumu'nu ara.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 6.138,
+     "exact": true
+    },
+    {
+     "id": "tr09",
+     "heard": "Bu klasördeki en büyük 10 dosyayı göster.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 6.085,
+     "exact": true
+    },
+    {
+     "id": "tr10",
+     "heard": "Dispte ne kadar boş yer kaldı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 6.023,
+     "exact": false
+    },
+    {
+     "id": "tr11",
+     "heard": "İndirilenlerdeki pdf dosyalarını belgelere taşı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 6.264,
+     "exact": true
+    },
+    {
+     "id": "tr12",
+     "heard": "10 dakika sonra çayı hatırlattı.",
+     "detected": "tr",
+     "retried": false,
+     "seconds": 5.957,
+     "exact": false
+    }
+   ]
+  }
+ ],
+ "linux_wsl_timing": {
+  "note": "the same 24 clips, model files on the Linux disk, auto language (engine's own detection)",
+  "sherpa-onnx small int8": {
+   "threads_4": {
+    "median_s": 1.5,
+    "max_s": 4.54
+   },
+   "threads_2": {
+    "median_s": 1.57,
+    "max_s": 4.39
+   },
+   "max_rss_mb": 687,
+   "exact": "17/24 (en 12/12, tr 5/12)"
+  },
+  "whisper.cpp small-q8_0": {
+   "threads_4": {
+    "median_s": 2.93,
+    "max_s": 5.91
+   },
+   "threads_2": {
+    "median_s": 5.39,
+    "max_s": 8.57
+   },
+   "max_rss_mb": 545
+  }
+ },
+ "rejected_tuning": {
+  "whisper.cpp -ac (shortened audio context)": "small-q8_0 auto: tr 4/12 exact (repetitions, garbage) vs 6/12",
+  "whisper.cpp vocabulary --prompt": "tr WER 0.271 vs 0.208",
+  "whisper.cpp greedy": "no faster (3.16 vs 3.18 s), same accuracy"
+ }
+}

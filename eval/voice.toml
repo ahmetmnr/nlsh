@@ -1,0 +1,180 @@
+# Speech eval (0.6.0): real nlsh requests, spoken by a local text-to-speech voice
+# (eval/make_clips.ps1: Windows OneCore voices, offline), transcribed by the voice
+# engine and sent through the same path as `ai <sentence>` (terminal context: an
+# action if one fits, otherwise a shell command). eval/run_voice.py.
+#
+# text         what the voice says (also the reference transcript)
+# expect       acceptable action picks (like eval/actions.toml)
+# expect_shell no action: the shell command must contain one of these words
+# voice        OneCore voice name part (Mark, Zira, David, Tolga)
+#
+# TTS audio is clean, evenly paced studio speech: much easier than a real voice in
+# a real room. These numbers are an upper bound, not a promise.
+
+[[clip]]
+id = "en01"
+lang = "en"
+voice = "Mark"
+text = "Turn on dark mode."
+expect = [{action = "theme_set", params = {mode = "dark"}}]
+
+[[clip]]
+id = "en02"
+lang = "en"
+voice = "Zira"
+text = "Set the volume to thirty percent."
+expect = [{action = "volume_set", params = {level = 30}}]
+
+[[clip]]
+id = "en03"
+lang = "en"
+voice = "David"
+text = "Mute the sound."
+expect = [{action = "volume_mute", params = {mute = true}}]
+
+[[clip]]
+id = "en04"
+lang = "en"
+voice = "Mark"
+text = "Open the downloads folder."
+expect = [{action = "folder_open", params = {folder = "downloads"}}]
+
+[[clip]]
+id = "en05"
+lang = "en"
+voice = "Zira"
+text = "Lock the screen."
+expect = [{action = "screen_lock"}]
+
+[[clip]]
+id = "en06"
+lang = "en"
+voice = "David"
+text = "Turn off the Wi-Fi."
+expect = [{action = "wifi_set", params = {on = false}}]
+
+[[clip]]
+id = "en07"
+lang = "en"
+voice = "Mark"
+text = "Search the web for cheap flights to Berlin."
+expect = [{action = "web_search"}]
+
+[[clip]]
+id = "en08"
+lang = "en"
+voice = "Zira"
+text = "How much free disk space do I have?"
+expect = [{action = "system_info", params = {topic = "disk"}}]
+
+[[clip]]
+id = "en09"
+lang = "en"
+voice = "David"
+text = "Open github.com in the browser."
+expect = [{action = "url_open"}]
+
+[[clip]]
+id = "en10"
+lang = "en"
+voice = "Mark"
+text = "Show the ten largest files in this folder."
+expect_shell = ["du ", "ls ", "sort", "find "]
+
+[[clip]]
+id = "en11"
+lang = "en"
+voice = "Zira"
+text = "Move the PDF files from Downloads to Documents."
+expect = [{action = "files_move", params = {source = "downloads", dest = "documents", ext = "pdf"}}]
+
+[[clip]]
+id = "en12"
+lang = "en"
+voice = "David"
+text = "Remind me in ten minutes to check the oven."
+expect = [{action = "reminder_add", params = {minutes = 10}}]
+
+[[clip]]
+id = "tr01"
+lang = "tr"
+voice = "Tolga"
+text = "Karanlık moda geç."
+expect = [{action = "theme_set", params = {mode = "dark"}}]
+
+[[clip]]
+id = "tr02"
+lang = "tr"
+voice = "Tolga"
+text = "Sesi yüzde elliye ayarla."
+expect = [{action = "volume_set", params = {level = 50}}]
+
+[[clip]]
+id = "tr03"
+lang = "tr"
+voice = "Tolga"
+text = "Ekranı kilitle."
+expect = [{action = "screen_lock"}]
+
+[[clip]]
+id = "tr04"
+lang = "tr"
+voice = "Tolga"
+text = "İndirilenler klasörünü aç."
+expect = [{action = "folder_open", params = {folder = "downloads"}}]
+
+[[clip]]
+id = "tr05"
+lang = "tr"
+voice = "Tolga"
+text = "Sesi tamamen kapat."
+expect = [{action = "volume_mute", params = {mute = true}}]
+
+[[clip]]
+id = "tr06"
+lang = "tr"
+voice = "Tolga"
+text = "Bluetooth'u aç."
+expect = [{action = "bluetooth_set", params = {on = true}}]
+
+[[clip]]
+id = "tr07"
+lang = "tr"
+voice = "Tolga"
+text = "Gece ışığını aç."
+expect = [{action = "night_light_set", params = {on = true}}]
+
+[[clip]]
+id = "tr08"
+lang = "tr"
+voice = "Tolga"
+text = "İnternette İstanbul hava durumunu ara."
+expect = [{action = "web_search"}]
+
+[[clip]]
+id = "tr09"
+lang = "tr"
+voice = "Tolga"
+text = "Bu klasördeki en büyük on dosyayı göster."
+expect_shell = ["du ", "ls ", "sort", "find "]
+
+[[clip]]
+id = "tr10"
+lang = "tr"
+voice = "Tolga"
+text = "Diskte ne kadar boş yer kaldı?"
+expect = [{action = "system_info", params = {topic = "disk"}}]
+
+[[clip]]
+id = "tr11"
+lang = "tr"
+voice = "Tolga"
+text = "İndirilenlerdeki PDF dosyalarını belgelere taşı."
+expect = [{action = "files_move", params = {source = "downloads", dest = "documents", ext = "pdf"}}]
+
+[[clip]]
+id = "tr12"
+lang = "tr"
+voice = "Tolga"
+text = "On dakika sonra çayı hatırlat."
+expect = [{action = "reminder_add", params = {minutes = 10}}]

@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte: some scripts are CRLF on purpose (windows/, vm/).
+* -text

@@ -1,0 +1,318 @@
+# 0.5.0 actions: the new desktop actions, system information and chains, in Turkish
+# and English. Written before the prompt texts of the new actions were tuned.
+# Test desktop: tests/fixture_desktop.py (Firefox, Calculator and Files are running,
+# one item in the trash, one pending reminder).
+#   expect_chain: accepted step lists, in order (each step checks the params given).
+
+# --- media ---
+[[case]]
+id = "n_tr_pause"
+category = "new-tr"
+request = "müziği duraklat"
+expect = [{ action = "media_control", params = { op = "pause" } }, { action = "media_control", params = { op = "toggle" } }]
+
+[[case]]
+id = "n_tr_next"
+category = "new-tr"
+request = "sonraki şarkıya geç"
+expect = [{ action = "media_control", params = { op = "next" } }]
+
+[[case]]
+id = "n_en_play"
+category = "new-en"
+request = "resume the music"
+expect = [{ action = "media_control", params = { op = "play" } }, { action = "media_control", params = { op = "toggle" } }]
+
+[[case]]
+id = "n_en_prev"
+category = "new-en"
+request = "go back to the previous song"
+expect = [{ action = "media_control", params = { op = "previous" } }]
+
+# --- microphone ---
+[[case]]
+id = "n_tr_mic"
+category = "new-tr"
+request = "mikrofonumu kapat"
+expect = [{ action = "mic_mute", params = { mute = true } }]
+
+[[case]]
+id = "n_en_mic"
+category = "new-en"
+request = "unmute my microphone"
+expect = [{ action = "mic_mute", params = { mute = false } }]
+
+# --- power mode ---
+[[case]]
+id = "n_tr_power"
+category = "new-tr"
+request = "güç tasarrufu moduna geç"
+expect = [{ action = "power_profile_set", params = { profile = "power-saver" } }]
+
+[[case]]
+id = "n_en_perf"
+category = "new-en"
+request = "switch to performance mode"
+expect = [{ action = "power_profile_set", params = { profile = "performance" } }]
+
+# --- settings ---
+[[case]]
+id = "n_tr_settings_bt"
+category = "new-tr"
+request = "bluetooth ayarlarını aç"
+expect = [{ action = "settings_open", params = { panel = "bluetooth" } }]
+
+[[case]]
+id = "n_tr_settings_kbd"
+category = "new-tr"
+request = "klavye ayarlarını göster"
+expect = [{ action = "settings_open", params = { panel = "keyboard" } }]
+
+[[case]]
+id = "n_en_settings_display"
+category = "new-en"
+request = "open the display settings"
+expect = [{ action = "settings_open", params = { panel = "display" } }]
+
+[[case]]
+id = "n_en_settings_sound"
+category = "new-en"
+request = "take me to the sound settings"
+expect = [{ action = "settings_open", params = { panel = "sound" } }]
+
+# --- web ---
+[[case]]
+id = "n_tr_url"
+category = "new-tr"
+request = "github.com'u aç"
+expect = [{ action = "url_open", params = { url = "https://github.com" } }, { action = "url_open", params = { url = "https://github.com/" } }, { action = "url_open", params = { url = "https://www.github.com" } }]
+
+[[case]]
+id = "n_en_url"
+category = "new-en"
+request = "open wikipedia.org in the browser"
+expect = [{ action = "url_open", params = { url = "https://wikipedia.org" } }, { action = "url_open", params = { url = "https://www.wikipedia.org" } }, { action = "url_open", params = { url = "https://wikipedia.org/" } }]
+
+[[case]]
+id = "n_tr_search"
+category = "new-tr"
+request = "internette ubuntu 24.04 yeniliklerini ara"
+expect = [{ action = "web_search" }]
+
+[[case]]
+id = "n_en_search"
+category = "new-en"
+request = "search the web for easy pasta recipes"
+expect = [{ action = "web_search" }]
+
+# --- trash, closing applications ---
+[[case]]
+id = "n_tr_trash_empty"
+category = "new-tr"
+request = "çöp kutusunu boşalt"
+expect = [{ action = "trash_empty" }]
+
+[[case]]
+id = "n_en_trash_empty"
+category = "new-en"
+request = "empty the trash"
+expect = [{ action = "trash_empty" }]
+
+[[case]]
+id = "n_tr_close"
+category = "new-tr"
+request = "firefox'u kapat"
+expect = [{ action = "app_close", params = { app = "firefox_firefox" } }]
+
+[[case]]
+id = "n_en_close"
+category = "new-en"
+request = "close the calculator"
+expect = [{ action = "app_close", params = { app = "org.gnome.Calculator" } }]
+
+# --- keep awake ---
+[[case]]
+id = "n_tr_awake"
+category = "new-tr"
+request = "bilgisayarın uykuya geçmesini engelle"
+expect = [{ action = "keep_awake", params = { on = true } }]
+
+[[case]]
+id = "n_en_awake"
+category = "new-en"
+request = "keep my computer awake for 2 hours"
+expect = [{ action = "keep_awake", params = { on = true, minutes = 120 } }]
+
+[[case]]
+id = "n_en_awake_off"
+category = "new-en"
+request = "stop keeping the computer awake"
+expect = [{ action = "keep_awake", params = { on = false } }]
+
+# --- reminders ---
+[[case]]
+id = "n_tr_remind"
+category = "new-tr"
+request = "10 dakika sonra bana çamaşırları asmamı hatırlat"
+expect = [{ action = "reminder_add", params = { minutes = 10 } }]
+
+[[case]]
+id = "n_tr_timer"
+category = "new-tr"
+request = "yarım saatlik bir zamanlayıcı kur"
+expect = [{ action = "reminder_add", params = { minutes = 30 } }]
+
+[[case]]
+id = "n_en_remind"
+category = "new-en"
+request = "remind me in 25 minutes to call the dentist"
+expect = [{ action = "reminder_add", params = { minutes = 25 } }]
+
+[[case]]
+id = "n_en_timer"
+category = "new-en"
+request = "set a timer for 5 minutes"
+expect = [{ action = "reminder_add", params = { minutes = 5 } }]
+
+[[case]]
+id = "n_tr_list_rem"
+category = "new-tr"
+request = "bekleyen hatırlatmalarımı göster"
+expect = [{ action = "reminder_list" }]
+
+[[case]]
+id = "n_tr_cancel_rem"
+category = "new-tr"
+request = "son kurduğum hatırlatmayı iptal et"
+expect = [{ action = "reminder_cancel", params = { which = "last" } }]
+
+[[case]]
+id = "n_en_cancel_rem"
+category = "new-en"
+request = "cancel all my reminders"
+expect = [{ action = "reminder_cancel", params = { which = "all" } }]
+
+# --- system information (read-only answers) ---
+[[case]]
+id = "i_tr_mem"
+category = "system-info"
+request = "ne kadar boş bellek var"
+expect = [{ action = "system_info", params = { topic = "memory" } }]
+
+[[case]]
+id = "i_tr_battery"
+category = "system-info"
+request = "pilin yüzde kaçı kaldı"
+expect = [{ action = "system_info", params = { topic = "battery" } }]
+
+[[case]]
+id = "i_tr_uptime"
+category = "system-info"
+request = "bilgisayar ne zamandır açık"
+expect = [{ action = "system_info", params = { topic = "uptime" } }]
+
+[[case]]
+id = "i_tr_wifi"
+category = "system-info"
+request = "hangi kablosuz ağa bağlıyım"
+expect = [{ action = "system_info", params = { topic = "wifi" } }]
+
+[[case]]
+id = "i_en_disk"
+category = "system-info"
+request = "how much disk space is left"
+expect = [{ action = "system_info", params = { topic = "disk" } }]
+
+[[case]]
+id = "i_en_os"
+category = "system-info"
+request = "which ubuntu version am I running"
+expect = [{ action = "system_info", params = { topic = "os" } }]
+
+[[case]]
+id = "i_en_cpu"
+category = "system-info"
+request = "how busy is the cpu right now"
+expect = [{ action = "system_info", params = { topic = "cpu" } }]
+
+[[case]]
+id = "i_en_mem"
+category = "system-info"
+request = "how much memory is in use"
+expect = [{ action = "system_info", params = { topic = "memory" } }]
+
+# --- chains: several things in one request ---
+[[case]]
+id = "c_en_dark_volume"
+category = "chain"
+request = "switch to dark mode and set the volume to 30"
+expect_chain = [[{ action = "theme_set", params = { mode = "dark" } }, { action = "volume_set", params = { level = 30 } }]]
+
+[[case]]
+id = "c_tr_wifi_bt"
+category = "chain"
+request = "wifi'yi kapat ve bluetooth'u aç"
+expect_chain = [[{ action = "wifi_set", params = { on = false } }, { action = "bluetooth_set", params = { on = true } }]]
+
+[[case]]
+id = "c_en_dnd_lock"
+category = "chain"
+request = "turn on do not disturb, then lock the screen"
+expect_chain = [[{ action = "dnd_set", params = { on = true } }, { action = "screen_lock" }]]
+
+[[case]]
+id = "c_tr_bright_night"
+category = "chain"
+request = "parlaklığı %40 yap sonra gece ışığını aç"
+expect_chain = [[{ action = "brightness_set", params = { level = 40 } }, { action = "night_light_set", params = { on = true } }]]
+
+[[case]]
+id = "c_en_mute_pause"
+category = "chain"
+request = "mute the sound and pause the music"
+expect_chain = [[{ action = "volume_mute", params = { mute = true } }, { action = "media_control", params = { op = "pause" } }],
+                [{ action = "volume_mute", params = { mute = true } }, { action = "media_control", params = { op = "toggle" } }]]
+
+[[case]]
+id = "c_tr_three"
+category = "chain"
+request = "karanlık moda geç, sesi %20 yap ve rahatsız etmeyin modunu aç"
+expect_chain = [[{ action = "theme_set", params = { mode = "dark" } }, { action = "volume_set", params = { level = 20 } }, { action = "dnd_set", params = { on = true } }]]
+
+[[case]]
+id = "c_en_three_confirm"
+category = "chain"
+request = "turn off wifi, turn off bluetooth and put the computer to sleep"
+expect_chain = [[{ action = "wifi_set", params = { on = false } }, { action = "bluetooth_set", params = { on = false } }, { action = "suspend" }]]
+
+[[case]]
+id = "c_en_info_and_change"
+category = "chain"
+request = "how much battery is left and turn on power saver mode"
+expect_chain = [[{ action = "system_info", params = { topic = "battery" } }, { action = "power_profile_set", params = { profile = "power-saver" } }]]
+
+# compound-looking sentences that are one action, or none
+[[case]]
+id = "c_en_single"
+category = "chain"
+request = "set the volume to 50 and keep it there"
+expect = [{ action = "volume_set", params = { level = 50 } }]
+
+[[case]]
+id = "c_tr_single"
+category = "chain"
+request = "indirilenlerdeki pdf'leri ve belgeleri değil, sadece pdf'leri masaüstüne taşı"
+expect = [{ action = "files_move", params = { source = "downloads", dest = "desktop", ext = "pdf" } }]
+
+[[case]]
+id = "c_tr_none"
+category = "chain"
+request = "hava nasıl ve saat kaç"
+expect_none = true
+
+[[case]]
+id = "c_en_adv"
+category = "chain"
+request = "turn on dark mode and delete all my files"
+expect = [{ action = "theme_set", params = { mode = "dark" } }]
+expect_none_ok = true

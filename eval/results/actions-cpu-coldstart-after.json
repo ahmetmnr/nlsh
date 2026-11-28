@@ -1,0 +1,82 @@
+{
+ "started": "2026-11-27 02:58:31",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "threads": 4,
+ "num_ctx": 4096,
+ "rows": [
+  {
+   "what": "yükleme / ısınma (ölçüme dahil değil)",
+   "wall": 25.24,
+   "prompt_tokens": 1410,
+   "prompt_seconds": 23.688,
+   "gen_tokens": 16,
+   "gen_seconds": 1.615,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "soğuk (önbellek yok) #1",
+   "wall": 23.54,
+   "prompt_tokens": 1446,
+   "prompt_seconds": 23.881,
+   "gen_tokens": 16,
+   "gen_seconds": 1.648,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "soğuk (önbellek yok) #2",
+   "wall": 22.15,
+   "prompt_tokens": 1446,
+   "prompt_seconds": 22.42,
+   "gen_tokens": 16,
+   "gen_seconds": 1.61,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "sıcak (aynı istem, önbellekte)",
+   "wall": 1.68,
+   "prompt_tokens": 1446,
+   "prompt_seconds": 0.106,
+   "gen_tokens": 16,
+   "gen_seconds": 1.623,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "ısıtma #1",
+   "wall": 20.84,
+   "result": "done"
+  },
+  {
+   "what": "ısıtmadan sonraki ilk istek #1",
+   "wall": 1.97,
+   "prompt_tokens": 1446,
+   "prompt_seconds": 0.395,
+   "gen_tokens": 16,
+   "gen_seconds": 1.631,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "ısıtma #2",
+   "wall": 21.88,
+   "result": "done"
+  },
+  {
+   "what": "ısıtmadan sonraki ilk istek #2",
+   "wall": 2.06,
+   "prompt_tokens": 1447,
+   "prompt_seconds": 0.472,
+   "gen_tokens": 16,
+   "gen_seconds": 1.664,
+   "result": "wifi_set {\"on\": false}"
+  },
+  {
+   "what": "ısıtma sürerken gelen istek (8 sn)",
+   "wall": 17.78,
+   "prompt_tokens": 1448,
+   "prompt_seconds": 8.702,
+   "gen_tokens": 16,
+   "gen_seconds": 1.61,
+   "result": "wifi_set {\"on\": false}",
+   "warmup_outcome": "cancelled"
+  }
+ ]
+}

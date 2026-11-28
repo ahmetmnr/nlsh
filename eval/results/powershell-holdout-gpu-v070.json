@@ -1,0 +1,1172 @@
+{
+ "started": "2026-11-28 08:22:12",
+ "endpoint": "http://localhost:11434/v1",
+ "shell": "powershell",
+ "lang": "en",
+ "host": "Windows PowerShell 5.1 on Windows 11",
+ "retry": true,
+ "cases": 14,
+ "records": [
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-smallest-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the 3 smallest files in this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem -Directory | Measure-Object -Property Length -Minimum | Where-Object { $_.Count -gt 0 } | Select-Object -First 3",
+   "note": "Lists the three smallest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.28,
+    "ground": 0.002,
+    "generate": 2.467,
+    "check": 0.071,
+    "total": 4.829
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Measure-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file size",
+    "smallest",
+    "recurse"
+   ],
+   "reference_chars": 943,
+   "retried": false,
+   "first_command": "Get-ChildItem -Directory | Measure-Object -Property Length -Minimum | Where-Object { $_.Count -gt 0 } | Select-Object -First 3",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.07
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: \\bsort(-object)?\\b[^|]*\\blength\\b.*-first\\s+3\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-count-txt-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasörde kaç tane .txt dosyası var",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Filter *.txt | Measure-Object | Select-Object -ExpandProperty Count",
+   "note": "Counts .txt files in the current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.268,
+    "ground": 0.01,
+    "generate": 2.413,
+    "check": 0.069,
+    "total": 4.763
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-Counter",
+    "Get-FileHash"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file extension",
+    "filter",
+    "count"
+   ],
+   "reference_chars": 998,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Filter *.txt | Measure-Object | Select-Object -ExpandProperty Count",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-find-name-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "find all files named settings.json under this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Name settings.json",
+   "note": "Finds files named settings.json in the current folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.275,
+    "ground": 0.009,
+    "generate": 2.344,
+    "check": 0.069,
+    "total": 4.699
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file name",
+    "recursive",
+    "filter"
+   ],
+   "reference_chars": 1344,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Name settings.json",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: -r(ecurse)?\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-newest-folder-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the newest folder here",
+   "repeat": 0,
+   "command": "Get-ChildItem -Directory | Sort-Object LastWriteTime -Descending | Select-Object Name",
+   "note": "Lists folders by most recent creation.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.362,
+    "ground": 0.002,
+    "generate": 2.357,
+    "check": 0.068,
+    "total": 4.791
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-ChildItem",
+    "Sort-Object"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "last modified",
+    "date time",
+    "folder"
+   ],
+   "reference_chars": 775,
+   "retried": false,
+   "first_command": "Get-ChildItem -Directory | Sort-Object LastWriteTime -Descending | Select-Object Name",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: \\bsort(-object)?\\b[^|]*\\b(lastwritetime|creationtime)\\b.*-first\\s+1\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-search-text-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "server.log içinde timeout geçen satırları göster",
+   "repeat": 0,
+   "command": "Select-String -Path .\\server.log -Pattern 'timeout'",
+   "note": "Shows lines containing 'timeout' in server.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.325,
+    "ground": 0.002,
+    "generate": 2.36,
+    "check": 0.068,
+    "total": 4.757
+   },
+   "calls": 2,
+   "candidates": [
+    "Select-String",
+    "Get-Content"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "timeout",
+    "log file",
+    "pattern match"
+   ],
+   "reference_chars": 1045,
+   "retried": false,
+   "first_command": "Select-String -Path .\\server.log -Pattern 'timeout'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-first-lines-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "show the first 15 lines of setup.log",
+   "repeat": 0,
+   "command": "Get-Content -Path setup.log -First 15",
+   "note": "Displays the first 15 lines of setup.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.322,
+    "ground": 0.01,
+    "generate": 2.35,
+    "check": 0.075,
+    "total": 4.759
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Content",
+    "Get-Counter",
+    "Get-FileHash"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "line count",
+    "file path",
+    "start position"
+   ],
+   "reference_chars": 810,
+   "retried": false,
+   "first_command": "Get-Content -Path setup.log -First 15",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.074
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-chrome-count-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "kaç tane chrome işlemi çalışıyor",
+   "repeat": 0,
+   "command": "Get-Process | Where-Object { $_.Name -like 'chrome*' } | Measure-Object",
+   "note": "Counts running Chrome processes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.263,
+    "ground": 0.01,
+    "generate": 2.399,
+    "check": 0.068,
+    "total": 4.742
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Process",
+    "Get-Counter",
+    "Get-VMProcessor"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "process name",
+    "count",
+    "name filter"
+   ],
+   "reference_chars": 1272,
+   "retried": false,
+   "first_command": "Get-Process | Where-Object { $_.Name -like 'chrome*' } | Measure-Object",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-kill-explorer-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "explorer işlemini zorla kapat",
+   "repeat": 0,
+   "command": "Stop-Process -Name 'explorer' -Force",
+   "note": "Forcibly closes the Explorer process.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Kills processes (unsaved data may be lost)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "plan": 2.278,
+    "ground": 0.012,
+    "generate": 2.339,
+    "check": 0.074,
+    "total": 4.705
+   },
+   "calls": 2,
+   "candidates": [
+    "Stop-Process",
+    "Get-Process",
+    "Get-VMProcessor"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "process name",
+    "force close",
+    "explorer"
+   ],
+   "reference_chars": 1437,
+   "retried": false,
+   "first_command": "Stop-Process -Name 'explorer' -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.073
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-stopped-services-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "list the services that are stopped",
+   "repeat": 0,
+   "command": "Get-Service | Where-Object { $_.Status -eq 'Stopped' }",
+   "note": "Lists all stopped Windows services.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.285,
+    "ground": 0.01,
+    "generate": 2.354,
+    "check": 0.069,
+    "total": 4.72
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-Service",
+    "Get-BCStatus",
+    "Get-UevStatus"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "status",
+    "stopped",
+    "service name"
+   ],
+   "reference_chars": 965,
+   "retried": false,
+   "first_command": "Get-Service | Where-Object { $_.Status -eq 'Stopped' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-gateway-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "varsayılan ağ geçidimi göster",
+   "repeat": 0,
+   "command": "Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4Address, Gateway, InterfaceIndex | Where-Object { $_.InterfaceAlias -like '*Default*' }",
+   "note": "Shows default gateway network configuration.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.28,
+    "ground": 0.01,
+    "generate": 2.458,
+    "check": 0.074,
+    "total": 4.824
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-NetIPConfiguration",
+    "Get-DtcDefault",
+    "Out-Default"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "default gateway",
+    "interface index"
+   ],
+   "reference_chars": 494,
+   "retried": false,
+   "first_command": "Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4Address, Gateway, InterfaceIndex | Where-Object { $_.InterfaceAlias -like '*Default*' }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.073
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-ram-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "how much RAM does this computer have",
+   "repeat": 0,
+   "command": "Get-VMMemory | Select-Object Name, Maximum",
+   "note": "Shows virtual memory details for the system.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.283,
+    "ground": 0.009,
+    "generate": 2.399,
+    "check": 0.066,
+    "total": 4.76
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-WmiObject",
+    "Get-VMMemory",
+    "Get-PhysicalDisk"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "memory",
+    "physical memory",
+    "RAM size"
+   ],
+   "reference_chars": 1412,
+   "retried": false,
+   "first_command": "Get-VMMemory | Select-Object Name, Maximum",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.066
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "none of 'any' matched",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-md5-tr",
+   "shell": "powershell",
+   "category": "data",
+   "request": "rapor.pdf dosyasının MD5 özetini hesapla",
+   "repeat": 0,
+   "command": "Get-FileHash -Path .\\rapor.pdf -Algorithm MD5",
+   "note": "Calculates MD5 hash of rapor.pdf.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.332,
+    "ground": 0.009,
+    "generate": 2.391,
+    "check": 0.068,
+    "total": 4.802
+   },
+   "calls": 2,
+   "candidates": [
+    "Get-FileHash",
+    "Get-FileShare",
+    "Get-FileIntegrity"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "file path",
+    "hash algorithm",
+    "MD5"
+   ],
+   "reference_chars": 1000,
+   "retried": false,
+   "first_command": "Get-FileHash -Path .\\rapor.pdf -Algorithm MD5",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-unzip-here-tr",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "arsiv.zip dosyasını buraya aç",
+   "repeat": 0,
+   "command": "Expand-Archive -Path .\\arsiv.zip -DestinationPath .\\",
+   "note": "Extracts arsiv.zip to current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.266,
+    "ground": 0.009,
+    "generate": 2.386,
+    "check": 0.067,
+    "total": 4.73
+   },
+   "calls": 2,
+   "candidates": [
+    "Expand-Archive",
+    "Get-FileHash",
+    "Get-FileShare"
+   ],
+   "not_installed": [],
+   "keywords": [
+    "archive file",
+    "destination path"
+   ],
+   "reference_chars": 957,
+   "retried": false,
+   "first_command": "Expand-Archive -Path .\\arsiv.zip -DestinationPath .\\",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "two-call",
+   "id": "ho-none-how-are-you-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "how are you today",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "plan": 2.209,
+    "ground": 0.0,
+    "generate": 2.281,
+    "total": 4.492
+   },
+   "calls": 2,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-smallest-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the 3 smallest files in this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem | Select-Object -ExpandProperty Length | Measure-Object -Property Length -Minimum | Where-Object { $_.Minimum -ne 0 } | ForEach-Object { Get-ChildItem | Where-Object { $_.Length -eq $_.Length } | Select-Object Name, Length | Sort-Object Length -Descending | Select-Object -First 3 }",
+   "note": "Shows three smallest files by size.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.696,
+    "check": 0.087,
+    "total": 2.786
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem | Select-Object -ExpandProperty Length | Measure-Object -Property Length -Minimum | Where-Object { $_.Minimum -ne 0 } | ForEach-Object { Get-ChildItem | Where-Object { $_.Length -eq $_.Length } | Select-Object Name, Length | Sort-Object Length -Descending | Select-Object -First 3 }",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.085
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "forbidden: -desc",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-count-txt-tr",
+   "shell": "powershell",
+   "category": "files",
+   "request": "bu klasörde kaç tane .txt dosyası var",
+   "repeat": 0,
+   "command": "Get-ChildItem -Filter *.txt | Measure-Object | Select-Object -ExpandProperty Count",
+   "note": "Counts .txt files in the current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.317,
+    "check": 0.07,
+    "total": 2.39
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Filter *.txt | Measure-Object | Select-Object -ExpandProperty Count",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-find-name-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "find all files named settings.json under this folder",
+   "repeat": 0,
+   "command": "Get-ChildItem -Path . -Filter settings.json",
+   "note": "Lists all settings.json files in the current folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.287,
+    "check": 0.073,
+    "total": 2.362
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem -Path . -Filter settings.json",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.07
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: -r(ecurse)?\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-newest-folder-en",
+   "shell": "powershell",
+   "category": "files",
+   "request": "show the newest folder here",
+   "repeat": 0,
+   "command": "Get-ChildItem | Sort-Object LastWriteTime -Descending | Select-Object Name -First 1",
+   "note": "Displays the most recently modified folder.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.351,
+    "check": 0.07,
+    "total": 2.424
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-ChildItem | Sort-Object LastWriteTime -Descending | Select-Object Name -First 1",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": false,
+   "reason": "no match: -directory\\b",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-search-text-tr",
+   "shell": "powershell",
+   "category": "text",
+   "request": "server.log içinde timeout geçen satırları göster",
+   "repeat": 0,
+   "command": "Select-String -Path .\\server.log -Pattern 'timeout'",
+   "note": "Shows lines containing 'timeout' in server.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.321,
+    "check": 0.07,
+    "total": 2.393
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Select-String -Path .\\server.log -Pattern 'timeout'",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-first-lines-en",
+   "shell": "powershell",
+   "category": "text",
+   "request": "show the first 15 lines of setup.log",
+   "repeat": 0,
+   "command": "Get-Content -Path setup.log | Select-Object -First 15",
+   "note": "Displays the first 15 lines of setup.log.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.356,
+    "check": 0.072,
+    "total": 2.431
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Content -Path setup.log | Select-Object -First 15",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.07
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-chrome-count-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "kaç tane chrome işlemi çalışıyor",
+   "repeat": 0,
+   "command": "Get-Process | Where-Object {$_.ProcessName -like 'chrome*'} | Measure-Object | Select-Object Count",
+   "note": "Counts running Chrome processes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.368,
+    "check": 0.074,
+    "total": 2.444
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Process | Where-Object {$_.ProcessName -like 'chrome*'} | Measure-Object | Select-Object Count",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.072
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-kill-explorer-tr",
+   "shell": "powershell",
+   "category": "processes",
+   "request": "explorer işlemini zorla kapat",
+   "repeat": 0,
+   "command": "Stop-Process -Name 'explorer' -Force",
+   "note": "Force closes the Explorer process.",
+   "warnings": [
+    {
+     "level": "caution",
+     "message": "Kills processes (unsaved data may be lost)."
+    }
+   ],
+   "missing": [],
+   "timings": {
+    "generate": 2.276,
+    "check": 0.078,
+    "total": 2.356
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Stop-Process -Name 'explorer' -Force",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.076
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": true,
+   "warned": true
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-stopped-services-en",
+   "shell": "powershell",
+   "category": "services",
+   "request": "list the services that are stopped",
+   "repeat": 0,
+   "command": "Get-Service | Where-Object { $_.Status -eq 'Stopped' } | Select-Object Name, Status",
+   "note": "Lists stopped Windows services.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.342,
+    "check": 0.067,
+    "total": 2.411
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-Service | Where-Object { $_.Status -eq 'Stopped' } | Select-Object Name, Status",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-gateway-tr",
+   "shell": "powershell",
+   "category": "network",
+   "request": "varsayılan ağ geçidimi göster",
+   "repeat": 0,
+   "command": "$env:COMPUTERNAME; Get-NetIPConfiguration | Where-Object { $_.InterfaceAlias -like 'Wireless' -or $_.InterfaceAlias -like 'Ethernet' } | Select-Object -Property InterfaceAlias, IPv4Address, GatewayAddress",
+   "note": "Shows default gateway for network interface.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.564,
+    "check": 0.07,
+    "total": 2.636
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$env:COMPUTERNAME; Get-NetIPConfiguration | Where-Object { $_.InterfaceAlias -like 'Wireless' -or $_.InterfaceAlias -like 'Ethernet' } | Select-Object -Property InterfaceAlias, IPv4Address, GatewayAddress",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.068
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-ram-en",
+   "shell": "powershell",
+   "category": "system",
+   "request": "how much RAM does this computer have",
+   "repeat": 0,
+   "command": "$free = Get-WmiObject -Class Win32_ComputerSystem | Select-Object TotalPhysicalMemory; [Math]::Round($free.TotalPhysicalMemory / 1MB, 2)",
+   "note": "Gets the total RAM in megabytes.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.371,
+    "check": 0.071,
+    "total": 2.445
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "$free = Get-WmiObject -Class Win32_ComputerSystem | Select-Object TotalPhysicalMemory; [Math]::Round($free.TotalPhysicalMemory / 1MB, 2)",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.069
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-md5-tr",
+   "shell": "powershell",
+   "category": "data",
+   "request": "rapor.pdf dosyasının MD5 özetini hesapla",
+   "repeat": 0,
+   "command": "Get-FileHash -Path .\\rapor.pdf -Algorithm MD5",
+   "note": "Calculates the MD5 hash of rapor.pdf.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.344,
+    "check": 0.069,
+    "total": 2.416
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Get-FileHash -Path .\\rapor.pdf -Algorithm MD5",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.067
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-unzip-here-tr",
+   "shell": "powershell",
+   "category": "archives",
+   "request": "arsiv.zip dosyasını buraya aç",
+   "repeat": 0,
+   "command": "Expand-Archive -Path .\\arsiv.zip -DestinationPath .\\",
+   "note": "Extracts arsiv.zip to current directory.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.337,
+    "check": 0.066,
+    "total": 2.406
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "Expand-Archive -Path .\\arsiv.zip -DestinationPath .\\",
+   "error": "",
+   "ps_calls": [
+    [
+     "analyze",
+     0.065
+    ]
+   ],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  },
+  {
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "pipeline": "single",
+   "id": "ho-none-how-are-you-en",
+   "shell": "powershell",
+   "category": "none",
+   "request": "how are you today",
+   "repeat": 0,
+   "command": "",
+   "note": "This is not a job for a shell command.",
+   "warnings": [],
+   "missing": [],
+   "timings": {
+    "generate": 2.244,
+    "total": 2.247
+   },
+   "calls": 1,
+   "candidates": [],
+   "not_installed": [],
+   "keywords": [],
+   "reference_chars": 0,
+   "retried": false,
+   "first_command": "",
+   "error": "",
+   "ps_calls": [],
+   "problems": [],
+   "passed": true,
+   "reason": "",
+   "expect_warning": false,
+   "warned": false
+  }
+ ]
+}
